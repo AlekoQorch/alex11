@@ -13,16 +13,16 @@
   <meta http-equiv="Expires" content="0">
   <title>Cold Caller v102</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v340.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v340.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v341.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v341.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v340.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v341.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '340';
+    window.__CC_VER = '341';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -859,9 +859,12 @@
     .sms-quick-trigger:active { transform: scale(0.985); }
     .sms-quick-dd.open .sms-quick-trigger {
       border-color: rgba(77, 159, 255, 0.7);
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
       background:
         linear-gradient(180deg, rgba(77, 159, 255, 0.2), rgba(77, 159, 255, 0.06)),
         var(--surface);
+      box-shadow: none;
     }
     .sms-quick-trigger-ico {
       width: 28px;
@@ -907,17 +910,16 @@
     .sms-quick-dd.open .sms-quick-chevron { transform: rotate(180deg); }
     .sms-quick-panel {
       display: none;
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: calc(100% + 8px);
+      position: static;
+      width: 100%;
+      margin: 0;
       padding: 8px;
-      border: 1px solid rgba(77, 159, 255, 0.28);
-      border-radius: 14px;
-      background: rgba(12, 16, 28, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(77, 159, 255, 0.7);
+      border-top: none;
+      border-radius: 0 0 14px 14px;
+      background:
+        linear-gradient(180deg, rgba(77, 159, 255, 0.06), rgba(12, 16, 28, 0.98));
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       max-height: min(52vh, 360px);
       overflow-y: auto;
       text-align: left;
@@ -2860,7 +2862,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v340</div>
+      <div class="ver" id="app-ver" title="განახლება">v341</div>
     </header>
 
     <div class="tabs">
