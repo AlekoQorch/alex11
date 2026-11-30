@@ -13,16 +13,16 @@
   <meta http-equiv="Expires" content="0">
   <title>Cold Caller v102</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v336.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v336.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v337.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v337.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v336.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v337.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '336';
+    window.__CC_VER = '337';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2545,6 +2545,98 @@
       color: var(--blue);
       margin-bottom: 8px;
     }
+    .tpl-picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      min-height: 28px;
+    }
+    .tpl-picker-head .lbl {
+      flex: 1;
+      margin: 0;
+      text-align: center;
+    }
+    .tpl-picker-edit {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .tpl-picker-edit.on { color: var(--green); }
+    .tpl-picker-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tpl-picker-row .tpl-btn {
+      margin-top: 0;
+      flex: 1;
+      min-width: 0;
+    }
+    .tpl-picker-del {
+      flex: 0 0 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: inherit;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .tpl-picker-add {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tpl-picker-add-list {
+      margin-top: 8px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+    .tpl-picker-add-list .tpl-add-item {
+      width: 100%;
+      margin-top: 6px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .tpl-picker-add-list .tpl-add-item:first-child { margin-top: 0; }
+    .tpl-picker-add-empty {
+      font-size: 13px;
+      color: var(--dim);
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .box.tpl-picker.is-editing .tpl-btn { pointer-events: none; opacity: 0.92; }
     .box .go.btn-sms { background: var(--blue); color: #fff; }
     .box .go.btn-wa { background: #25d366; color: #fff; }
     .box .go.btn-viber { background: #7360f2; color: #fff; }
@@ -2610,7 +2702,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v336</div>
+      <div class="ver" id="app-ver" title="განახლება">v337</div>
     </header>
 
     <div class="tabs">
@@ -2704,18 +2796,15 @@
 
   <div class="overlay hide" id="tpl-picker-modal">
     <div class="box tpl-picker">
-      <div class="lbl">აირჩიე შაბლონი</div>
+      <div class="tpl-picker-head">
+        <div class="lbl">აირჩიე შაბლონი</div>
+        <button type="button" class="tpl-picker-edit" id="tpl-picker-edit">რედაქტირება</button>
+      </div>
       <div class="num" id="tpl-picker-num"></div>
       <div class="channel" id="tpl-picker-channel">SMS</div>
-      <button type="button" class="tpl-btn" data-tpl="aldagi">ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ</button>
-      <button type="button" class="tpl-btn" data-tpl="home">ᲑᲘᲜᲐ ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ</button>
-      <button type="button" class="tpl-btn" data-tpl="noanswer">ᲐᲠ ᲞᲐᲡᲣᲮᲝᲑᲡ</button>
-      <button type="button" class="tpl-btn" data-tpl="tariff">ᲢᲐᲠᲘᲤᲘᲡ ᲓᲐᲐᲜᲒᲐᲠᲘᲨᲔᲑᲐ</button>
-      <button type="button" class="tpl-btn" data-tpl="photos">ᲓᲐᲡᲣᲠᲐᲗᲔᲑᲘᲡ ᲘᲜᲡᲢᲠᲣᲥᲪᲘᲐ</button>
-      <button type="button" class="tpl-btn" data-tpl="intro-ka">ᲞᲐᲢᲐᲠᲐ SMS<small>ᲥᲐᲠᲗᲣᲚᲘ</small></button>
-      <button type="button" class="tpl-btn" data-tpl="intro-en">ᲞᲐᲢᲐᲠᲐ SMS<small>ᲘᲜᲒᲚᲘᲡᲣᲠᲘ</small></button>
-      <button type="button" class="tpl-btn" data-tpl="intro-both">ᲞᲐᲢᲐᲠᲐ SMS<small>ᲝᲠᲘᲕᲔ</small></button>
-      <button type="button" class="tpl-btn" data-tpl="docs">ᲓᲝᲙᲣᲛᲔᲜᲢᲔᲑᲘᲡ ᲚᲘᲜᲙᲘ</button>
+      <div id="tpl-picker-list"></div>
+      <button type="button" class="tpl-picker-add hide" id="tpl-picker-add">+ დამატება</button>
+      <div id="tpl-picker-add-list" class="tpl-picker-add-list hide"></div>
       <button type="button" class="skip" id="tpl-picker-cancel">გაუქმება</button>
     </div>
   </div>
@@ -3424,6 +3513,15 @@ ${ALDAGI_DETAILS}`;
     }
     function isSmsHidden(id) {
       return loadHiddenSms().includes(id);
+    }
+    function restoreSmsTpl(id) {
+      const hideId = pickerHideId(id);
+      saveHiddenSms(loadHiddenSms().filter(x => x !== hideId));
+    }
+    function pickerHideId(tpl) {
+      const id = String(tpl || '');
+      if (id === 'intro-ka' || id === 'intro-en' || id === 'intro-both' || id === 'intro') return 'intro';
+      return id;
     }
     function isCustomSmsId(id) {
       return String(id || '').startsWith('c_');
@@ -6036,36 +6134,106 @@ The main requirement is that the car is in a washed condition. It must be photog
       return 'SMS';
     }
 
+    const tplPickerState = { editing: false, showAdd: false };
+
+    const BUILTIN_PICKER_ENTRIES = [
+      { id: 'aldagi', hideId: 'aldagi', label: 'ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ' },
+      { id: 'home', hideId: 'home', label: 'ᲑᲘᲜᲐ ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ' },
+      { id: 'noanswer', hideId: 'noanswer', label: 'ᲐᲠ ᲞᲐᲡᲣᲮᲝᲑᲡ' },
+      { id: 'tariff', hideId: 'tariff', label: 'ᲢᲐᲠᲘᲤᲘᲡ ᲓᲐᲐᲜᲒᲐᲠᲘᲨᲔᲑᲐ' },
+      { id: 'photos', hideId: 'photos', label: 'ᲓᲐᲡᲣᲠᲐᲗᲔᲑᲘᲡ ᲘᲜᲡᲢᲠᲣᲥᲪᲘᲐ' },
+      { id: 'intro-ka', hideId: 'intro', label: 'ᲞᲐᲢᲐᲠᲐ SMS', small: 'ᲥᲐᲠᲗᲣᲚᲘ' },
+      { id: 'intro-en', hideId: 'intro', label: 'ᲞᲐᲢᲐᲠᲐ SMS', small: 'ᲘᲜᲒᲚᲘᲡᲣᲠᲘ' },
+      { id: 'intro-both', hideId: 'intro', label: 'ᲞᲐᲢᲐᲠᲐ SMS', small: 'ᲝᲠᲘᲕᲔ' },
+      { id: 'docs', hideId: 'docs', label: 'ᲓᲝᲙᲣᲛᲔᲜᲢᲔᲑᲘᲡ ᲚᲘᲜᲙᲘ' }
+    ];
+
+    const BUILTIN_ADD_ENTRIES = [
+      { id: 'aldagi', title: 'სრული შეთავაზება' },
+      { id: 'home', title: 'ბინა სრული შეთავაზება' },
+      { id: 'noanswer', title: 'არ პასუხობს' },
+      { id: 'tariff', title: 'ტარიფის დაანგარიშება' },
+      { id: 'photos', title: 'დასურათების ინსტრუქცია' },
+      { id: 'intro', title: 'პატარა SMS' },
+      { id: 'docs', title: 'დოკუმენტების ლინკი' }
+    ];
+
     function rebuildTplPickerButtons() {
       const box = document.querySelector('#tpl-picker-modal .box.tpl-picker');
-      if (!box) return;
-      const cancel = $('tpl-picker-cancel');
-      box.querySelectorAll('.tpl-btn').forEach(b => b.remove());
-      const addBtn = (tpl, label, small) => {
+      const list = $('tpl-picker-list');
+      const addBtn = $('tpl-picker-add');
+      const addList = $('tpl-picker-add-list');
+      const editBtn = $('tpl-picker-edit');
+      if (!box || !list) return;
+
+      box.classList.toggle('is-editing', !!tplPickerState.editing);
+      if (editBtn) {
+        editBtn.classList.toggle('on', !!tplPickerState.editing);
+        editBtn.textContent = tplPickerState.editing ? 'მზადაა' : 'რედაქტირება';
+      }
+      if (addBtn) addBtn.classList.toggle('hide', !tplPickerState.editing);
+      if (addList && (!tplPickerState.editing || !tplPickerState.showAdd)) {
+        addList.classList.add('hide');
+        addList.innerHTML = '';
+      }
+
+      list.innerHTML = '';
+      const addRow = (tpl, label, small, hideId) => {
+        const row = document.createElement('div');
+        row.className = 'tpl-picker-row';
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'tpl-btn';
         b.dataset.tpl = tpl;
         b.innerHTML = small ? `${label}<small>${small}</small>` : label;
-        box.insertBefore(b, cancel);
+        row.appendChild(b);
+        if (tplPickerState.editing) {
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'tpl-picker-del';
+          del.dataset.delTpl = hideId || pickerHideId(tpl);
+          del.setAttribute('aria-label', 'შაბლონის ამოშლა');
+          del.textContent = '×';
+          row.appendChild(del);
+        }
+        list.appendChild(row);
       };
-      if (!isSmsHidden('aldagi')) addBtn('aldagi', 'ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ');
-      if (!isSmsHidden('home')) addBtn('home', 'ᲑᲘᲜᲐ ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ');
-      if (!isSmsHidden('noanswer')) addBtn('noanswer', 'ᲐᲠ ᲞᲐᲡᲣᲮᲝᲑᲡ');
-      if (!isSmsHidden('tariff')) addBtn('tariff', 'ᲢᲐᲠᲘᲤᲘᲡ ᲓᲐᲐᲜᲒᲐᲠᲘᲨᲔᲑᲐ');
-      if (!isSmsHidden('photos')) addBtn('photos', 'ᲓᲐᲡᲣᲠᲐᲗᲔᲑᲘᲡ ᲘᲜᲡᲢᲠᲣᲥᲪᲘᲐ');
-      if (!isSmsHidden('intro')) {
-        addBtn('intro-ka', 'ᲞᲐᲢᲐᲠᲐ SMS', 'ᲥᲐᲠᲗᲣᲚᲘ');
-        addBtn('intro-en', 'ᲞᲐᲢᲐᲠᲐ SMS', 'ᲘᲜᲒᲚᲘᲡᲣᲠᲘ');
-        addBtn('intro-both', 'ᲞᲐᲢᲐᲠᲐ SMS', 'ᲝᲠᲘᲕᲔ');
+
+      BUILTIN_PICKER_ENTRIES.forEach(e => {
+        if (!isSmsHidden(e.hideId)) addRow(e.id, e.label, e.small, e.hideId);
+      });
+      loadCustomSms().forEach(c => addRow(c.id, escapeHtml(c.title || 'შაბლონი'), null, c.id));
+
+      if (tplPickerState.editing && tplPickerState.showAdd && addList) {
+        rebuildTplPickerAddList();
       }
-      if (!isSmsHidden('docs')) addBtn('docs', 'ᲓᲝᲙᲣᲛᲔᲜᲢᲔᲑᲘᲡ ᲚᲘᲜᲙᲘ');
-      loadCustomSms().forEach(c => addBtn(c.id, escapeHtml(c.title)));
+    }
+
+    function rebuildTplPickerAddList() {
+      const addList = $('tpl-picker-add-list');
+      if (!addList) return;
+      const available = BUILTIN_ADD_ENTRIES.filter(e => isSmsHidden(e.id));
+      addList.classList.remove('hide');
+      if (!available.length) {
+        addList.innerHTML = '<div class="tpl-picker-add-empty">დამატებისთვის შაბლონი აღარ არის — ყველა უკვე სიაშია</div>';
+        return;
+      }
+      addList.innerHTML = available.map(e =>
+        `<button type="button" class="tpl-add-item" data-add-tpl="${escapeHtml(e.id)}">+ ${escapeHtml(e.title)}</button>`
+      ).join('');
+    }
+
+    function setTplPickerEditing(on) {
+      tplPickerState.editing = !!on;
+      if (!tplPickerState.editing) tplPickerState.showAdd = false;
+      rebuildTplPickerButtons();
     }
 
     function showTemplatePicker(num, type) {
       pendingTpl.num = tel(num || '');
       pendingTpl.type = normalizeChannel(type);
+      tplPickerState.editing = false;
+      tplPickerState.showAdd = false;
       $('tpl-picker-num').textContent = formatPhoneDisplay(num);
       $('tpl-picker-channel').textContent = channelTitle(pendingTpl.type);
       rebuildTplPickerButtons();
@@ -6074,6 +6242,8 @@ The main requirement is that the car is in a washed condition. It must be photog
     }
 
     function hideTemplatePicker() {
+      tplPickerState.editing = false;
+      tplPickerState.showAdd = false;
       $('tpl-picker-modal').classList.add('hide');
       document.body.style.overflow = '';
     }
@@ -7151,6 +7321,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         if (!confirm('წავშალოთ ეს შაბლონი?')) return;
         deleteSmsTpl(id);
         renderSmsList();
+        fillBulkTplSelect();
         return;
       }
 
@@ -7657,9 +7828,50 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     $('send-cancel').onclick = closeSendModal;
     $('send-modal').onclick = e => { if (e.target === $('send-modal')) closeSendModal(); };
     $('tpl-picker-cancel').onclick = hideTemplatePicker;
+    $('tpl-picker-edit')?.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      setTplPickerEditing(!tplPickerState.editing);
+    });
+    $('tpl-picker-add')?.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      tplPickerState.showAdd = !tplPickerState.showAdd;
+      rebuildTplPickerButtons();
+    });
     $('tpl-picker-modal').onclick = e => {
-      if (e.target === $('tpl-picker-modal')) hideTemplatePicker();
-      const tplBtn = e.target.closest('[data-tpl]');
+      if (e.target === $('tpl-picker-modal')) {
+        hideTemplatePicker();
+        return;
+      }
+      const delBtn = e.target.closest('[data-del-tpl]');
+      if (delBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = delBtn.dataset.delTpl;
+        if (!id) return;
+        if (!confirm('წავშალოთ ეს შაბლონი სიიდან?')) return;
+        deleteSmsTpl(id);
+        renderSmsList();
+        fillBulkTplSelect();
+        rebuildTplPickerButtons();
+        return;
+      }
+      const addItem = e.target.closest('[data-add-tpl]');
+      if (addItem) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = addItem.dataset.addTpl;
+        if (!id) return;
+        restoreSmsTpl(id);
+        renderSmsList();
+        fillBulkTplSelect();
+        rebuildTplPickerButtons();
+        showAppToast('შაბლონი დაემატა', 1400);
+        return;
+      }
+      if (tplPickerState.editing) return;
+      const tplBtn = e.target.closest('.tpl-btn[data-tpl]');
       if (tplBtn) {
         e.preventDefault();
         pickTemplate(tplBtn.dataset.tpl);
