@@ -13,16 +13,16 @@
   <meta http-equiv="Expires" content="0">
   <title>Cold Caller v102</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v343.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v343.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v344.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v344.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v343.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v344.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '343';
+    window.__CC_VER = '344';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2574,6 +2574,35 @@
       font-size: 12px;
       color: var(--dim);
     }
+    
+    .box.tpl-fill {
+      max-width: 340px;
+      max-height: 82vh;
+      overflow-y: auto;
+      text-align: left;
+    }
+    .box.tpl-fill .num {
+      text-align: center;
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 4px 0 14px;
+    }
+    .box.tpl-fill .lbl { text-align: center; }
+    .tpl-fill-fields .field-label { margin-top: 10px; }
+    .tpl-fill-fields .field-label:first-child { margin-top: 0; }
+    .tpl-fill-fields .field-inp { width: 100%; }
+    .tpl-fill-fields .lim-pick { margin-bottom: 4px; }
+    .tpl-fill-fields .offer-check { margin-bottom: 4px; }
+    .tpl-fill-err {
+      display: none;
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--red);
+      text-align: center;
+    }
+    .tpl-fill-err.on { display: block; }
+
     .box.tpl-picker {
       max-height: 80vh;
       overflow-y: auto;
@@ -2744,7 +2773,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v343</div>
+      <div class="ver" id="app-ver" title="განახლება">v344</div>
     </header>
 
     <div class="tabs">
@@ -2851,6 +2880,18 @@
     </div>
   </div>
 
+
+
+  <div class="overlay hide" id="tpl-fill-modal">
+    <div class="box box-wide tpl-fill">
+      <div class="lbl">შეავსე ველები</div>
+      <div class="num" id="tpl-fill-title"></div>
+      <div id="tpl-fill-fields" class="tpl-fill-fields"></div>
+      <div class="tpl-fill-err" id="tpl-fill-err"></div>
+      <button class="go" type="button" id="tpl-fill-go">გაგრძელება</button>
+      <button class="skip" type="button" id="tpl-fill-cancel">გაუქმება</button>
+    </div>
+  </div>
 
   <div id="tpl-editor" class="hide" aria-hidden="true">
     <div class="tpl-ed-head">
@@ -3381,12 +3422,15 @@ These details are needed to calculate the tariff:
       };
     }
 
-    function buildHomeMsg() {
+    function buildHomeMsg(src) {
+      const property = src?.property ?? $('home-property')?.value ?? '';
+      const contents = src?.contents ?? homePick.contents;
+      const third = src?.third ?? homePick.third;
       const body = isEn('home') ? HOME_OFFER_BODY_EN : HOME_OFFER_BODY;
       return body
-        .replace('{{property}}', formatHomeLimit($('home-property')?.value))
-        .replace('{{contents}}', formatHomeLimit(homePick.contents))
-        .replace('{{third}}', formatHomeLimit(homePick.third));
+        .replace('{{property}}', formatHomeLimit(property))
+        .replace('{{contents}}', formatHomeLimit(contents))
+        .replace('{{third}}', formatHomeLimit(third));
     }
 
     function updateHomePreview(opts = {}) {
@@ -6351,14 +6395,393 @@ The main requirement is that the car is in a washed condition. It must be photog
       document.body.style.overflow = '';
     }
 
+    const pendingFill = { tpl: '', title: '', num: '', type: '', draft: {} };
+
+    function tplHasFillableFields(id) {
+      if (id === 'aldagi' || id === 'home' || id === 'intro') return true;
+      if (isCustomSmsId(id)) {
+        const c = getCustomSms(id);
+        return normalizeCustomFields(c?.fields).length > 0;
+      }
+      return false;
+    }
+
+    function limPickHtml(key, options, current) {
+      return `<div class="lim-pick" data-fill-pick="${escapeHtml(key)}">${options.map(v =>
+        `<button type="button" data-fill-k="${escapeHtml(key)}" data-val="${escapeHtml(v)}" class="${v === current ? 'on' : ''}">${escapeHtml(v)}</button>`
+      ).join('')}</div>`;
+    }
+
+    function renderTplFillFields(id) {
+      if (id === 'aldagi') {
+        const tariff = $('offer-tariff')?.value || '';
+        const car = $('offer-car')?.value || '';
+        const electric = !!$('offer-electric')?.checked;
+        pendingFill.draft = {
+          tariff, car, electric,
+          franchise: offerPick.franchise || '',
+          third: offerPick.third || '10000$',
+          health: offerPick.health || '20000$'
+        };
+        return `
+          <span class="field-label">ტარიფი ($)</span>
+          <input class="field-inp" id="fill-tariff" type="text" inputmode="decimal" value="${escapeHtml(tariff)}" placeholder="მაგ: 150$">
+          <span class="field-label">ავტომობილი ($)</span>
+          <input class="field-inp" id="fill-car" type="text" inputmode="decimal" value="${escapeHtml(car)}" placeholder="მაგ: 10000$">
+          <span class="field-label">ფრანშიზა (%)</span>
+          ${limPickHtml('franchise', OFFER_LIMITS.franchise, pendingFill.draft.franchise)}
+          <span class="field-label">მესამე პირი</span>
+          ${limPickHtml('third', OFFER_LIMITS.third, pendingFill.draft.third)}
+          <span class="field-label">მძღოლისა და მგზავრების ჯანმრთელობა</span>
+          ${limPickHtml('health', OFFER_LIMITS.health, pendingFill.draft.health)}
+          ${electricCheckHtml({ id: 'fill-electric', checked: electric, label: 'ავტომობილის ტიპი', title: 'ავტომობილი ელექტროა', hint: 'დატენვაზე 20% · EV Power' })}
+        `;
+      }
+      if (id === 'home') {
+        const property = $('home-property')?.value || '';
+        pendingFill.draft = {
+          property,
+          contents: homePick.contents || '',
+          third: homePick.third || ''
+        };
+        const cap = parseUsdAmount(property);
+        const contentOpts = HOME_CONTENTS_ALL.filter(n => !cap || n <= cap).map(n => n + '$');
+        const contentsHtml = contentOpts.length
+          ? `<select class="field-inp" id="fill-contents" aria-label="რემონტის/ავეჯის/ტექნიკის ლიმიტი">
+              <option value="">აირჩიე</option>
+              ${contentOpts.map(v => `<option value="${escapeHtml(v)}"${v === pendingFill.draft.contents ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('')}
+            </select>`
+          : `<select class="field-inp" id="fill-contents" disabled><option value="">ჯერ შეიყვანე ქონების ლიმიტი</option></select>`;
+        return `
+          <span class="field-label">ქონების, რემონტის/ავეჯის/ტექნიკის ლიმიტი ($)</span>
+          <input class="field-inp" id="fill-property" type="text" inputmode="decimal" value="${escapeHtml(property)}" placeholder="მაგ: 40000$">
+          <span class="field-label">რემონტის/ავეჯის/ტექნიკის ლიმიტი</span>
+          <div id="fill-contents-wrap">${contentsHtml}</div>
+          <span class="field-label">მესამე პირის ლიმიტი</span>
+          ${limPickHtml('homeThird', HOME_THIRD_LIMITS, pendingFill.draft.third)}
+        `;
+      }
+      if (id === 'intro') {
+        const cur = langPick.intro || 'ka';
+        pendingFill.draft = { introLang: cur };
+        return `
+          <span class="field-label">ენა</span>
+          <div class="lim-pick" data-fill-pick="introLang">
+            <button type="button" data-fill-k="introLang" data-val="ka" class="${cur === 'ka' ? 'on' : ''}">ქართული</button>
+            <button type="button" data-fill-k="introLang" data-val="en" class="${cur === 'en' ? 'on' : ''}">ინგლისური</button>
+            <button type="button" data-fill-k="introLang" data-val="both" class="${cur === 'both' ? 'on' : ''}">ორივე</button>
+          </div>
+        `;
+      }
+      if (isCustomSmsId(id)) {
+        const c = getCustomSms(id);
+        const fields = normalizeCustomFields(c?.fields);
+        const vals = getFieldVals(id);
+        pendingFill.draft = { ...vals };
+        let html = '';
+        fields.forEach(f => {
+          const v = vals[f.id] || '';
+          if (f.type === 'checkbox' || f.type === 'toggle' || f.type === 'electric') {
+            const checked = v === '1' || v === 'on' || v === true;
+            if (f.type === 'electric') {
+              html += electricCheckHtml({
+                id: 'fill-' + f.id,
+                tplId: id,
+                fieldId: f.id,
+                checked,
+                label: f.label,
+                title: f.title || f.label,
+                hint: f.hint || ''
+              }).replace(/data-custom-electric="[^"]*"/, 'data-fill-electric="1"');
+            } else {
+              html += markCheckHtml({
+                id: 'fill-' + f.id,
+                tplId: id,
+                fieldId: f.id,
+                checked,
+                label: f.label
+              }).replace(/data-custom-electric="[^"]*"/, 'data-fill-electric="1"');
+            }
+            return;
+          }
+          html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
+          if (f.type === 'dropdown' || f.type === 'percent' || f.type === 'preset' || f.type === 'choice' || f.type === 'percent_of') {
+            const opts = Array.isArray(f.options) ? f.options : [];
+            const asDropdown = f.type === 'dropdown' || f.layout === 'dropdown';
+            if (asDropdown) {
+              html += `<select class="field-inp" data-fill-inp="${escapeHtml(f.id)}">`;
+              html += `<option value="">აირჩიე</option>`;
+              opts.forEach(opt => {
+                html += `<option value="${escapeHtml(opt)}"${v === opt ? ' selected' : ''}>${escapeHtml(opt)}</option>`;
+              });
+              html += `</select>`;
+            } else {
+              html += limPickHtml(f.id, opts, v);
+            }
+          } else if (f.type === 'money' || f.type === 'currency') {
+            html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" inputmode="decimal" value="${escapeHtml(v)}" placeholder="მაგ: 1000">`;
+          } else {
+            html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" value="${escapeHtml(v)}" placeholder="${escapeHtml(f.placeholder || f.label || '')}">`;
+          }
+        });
+        return html || '<p style="color:var(--dim);font-size:13px;margin:0">შესავსები ველი არაა</p>';
+      }
+      return '';
+    }
+
+    function refreshFillHomeContents() {
+      const wrap = $('fill-contents-wrap');
+      const prop = $('fill-property');
+      if (!wrap || !prop) return;
+      const property = prop.value || '';
+      const cap = parseUsdAmount(property);
+      const contentOpts = HOME_CONTENTS_ALL.filter(n => !cap || n <= cap).map(n => n + '$');
+      if (pendingFill.draft.contents && !contentOpts.includes(pendingFill.draft.contents)) {
+        pendingFill.draft.contents = '';
+      }
+      if (!contentOpts.length) {
+        wrap.innerHTML = `<select class="field-inp" id="fill-contents" disabled><option value="">ჯერ შეიყვანე ქონების ლიმიტი</option></select>`;
+        return;
+      }
+      wrap.innerHTML = `<select class="field-inp" id="fill-contents" aria-label="რემონტის/ავეჯის/ტექნიკის ლიმიტი">
+        <option value="">აირჩიე</option>
+        ${contentOpts.map(v => `<option value="${escapeHtml(v)}"${v === pendingFill.draft.contents ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('')}
+      </select>`;
+    }
+
+    function bindTplFillEvents() {
+      const box = $('tpl-fill-fields');
+      if (!box || box.dataset.bound === '1') return;
+      box.dataset.bound = '1';
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-fill-k]');
+        if (!b || !box.contains(b)) return;
+        e.preventDefault();
+        const k = b.dataset.fillK;
+        const val = b.dataset.val;
+        const pick = b.closest('[data-fill-pick]');
+        if (k === 'franchise' && pendingFill.draft.franchise === val) {
+          pendingFill.draft.franchise = '';
+          pick?.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+          return;
+        }
+        if (k === 'homeThird') pendingFill.draft.third = val;
+        else if (k === 'introLang') pendingFill.draft.introLang = val;
+        else pendingFill.draft[k] = val;
+        pick?.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.val === val));
+      });
+      box.addEventListener('input', e => {
+        if (e.target.id === 'fill-property') {
+          pendingFill.draft.property = e.target.value || '';
+          refreshFillHomeContents();
+        }
+        if (e.target.id === 'fill-contents') pendingFill.draft.contents = e.target.value || '';
+        if (e.target.id === 'fill-tariff') pendingFill.draft.tariff = e.target.value || '';
+        if (e.target.id === 'fill-car') pendingFill.draft.car = e.target.value || '';
+        const inp = e.target.closest('[data-fill-inp]');
+        if (inp) pendingFill.draft[inp.dataset.fillInp] = inp.value || '';
+      });
+      box.addEventListener('change', e => {
+        if (e.target.id === 'fill-contents') pendingFill.draft.contents = e.target.value || '';
+        if (e.target.id === 'fill-electric') pendingFill.draft.electric = !!e.target.checked;
+        const ev = e.target.closest('[data-fill-electric]');
+        if (ev) {
+          const fid = ev.dataset.field;
+          if (fid) pendingFill.draft[fid] = ev.checked ? '1' : '';
+        }
+        const sel = e.target.closest('[data-fill-inp]');
+        if (sel && sel.tagName === 'SELECT') pendingFill.draft[sel.dataset.fillInp] = sel.value || '';
+      });
+    }
+
+    function showTplFillErr(msg) {
+      const el = $('tpl-fill-err');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.classList.toggle('on', !!msg);
+    }
+
+    function hideTplFill() {
+      $('tpl-fill-modal')?.classList.add('hide');
+      showTplFillErr('');
+      document.body.style.overflow = '';
+    }
+
+    function showTplFill(id, title) {
+      pendingFill.tpl = id;
+      pendingFill.title = title;
+      pendingFill.num = pendingTpl.num;
+      pendingFill.type = pendingTpl.type;
+      pendingFill.draft = {};
+      const fields = $('tpl-fill-fields');
+      if (fields) fields.innerHTML = renderTplFillFields(id);
+      $('tpl-fill-title').textContent = title;
+      showTplFillErr('');
+      bindTplFillEvents();
+      hideTemplatePicker();
+      $('tpl-fill-modal')?.classList.remove('hide');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function syncFillToCards(id, draft) {
+      if (id === 'aldagi') {
+        offerPick.franchise = draft.franchise || '';
+        offerPick.third = draft.third || offerPick.third;
+        offerPick.health = draft.health || offerPick.health;
+        if ($('offer-tariff')) $('offer-tariff').value = draft.tariff || '';
+        if ($('offer-car')) $('offer-car').value = draft.car || '';
+        if ($('offer-electric')) $('offer-electric').checked = !!draft.electric;
+        document.querySelectorAll('#offer-franchise button, #offer-third button, #offer-health button').forEach(b => {
+          const k = b.dataset.k;
+          b.classList.toggle('on', !!k && offerPick[k] === b.dataset.val);
+        });
+        updateAldagiPreview({ fromOffer: true });
+        return;
+      }
+      if (id === 'home') {
+        homePick.contents = draft.contents || '';
+        homePick.third = draft.third || '';
+        if ($('home-property')) $('home-property').value = draft.property || '';
+        refreshHomeContentsPick();
+        document.querySelectorAll('[data-home-k="third"]').forEach(b => {
+          b.classList.toggle('on', b.dataset.val === homePick.third);
+        });
+        updateHomePreview({ fromOffer: true });
+        return;
+      }
+      if (id === 'intro') {
+        langPick.intro = draft.introLang || 'ka';
+        document.querySelectorAll('#sms-list [data-id="intro"] [data-lang]').forEach(b => {
+          b.classList.toggle('on', b.dataset.lang === langPick.intro);
+        });
+        const ta = document.querySelector('textarea.sms-edit[data-tpl="intro"]');
+        if (ta && ta.hasAttribute('readonly')) fillSmsField('intro', ta, introMsg(langPick.intro));
+        return;
+      }
+      if (isCustomSmsId(id)) {
+        const c = getCustomSms(id);
+        const fields = normalizeCustomFields(c?.fields);
+        fields.forEach(f => {
+          if (draft[f.id] !== undefined) setFieldVal(id, f.id, draft[f.id]);
+        });
+        refreshCustomPreview(id);
+        // sync visible inputs if card exists
+        const card = document.querySelector(`.sms-card[data-id="${id}"]`);
+        if (card) {
+          fields.forEach(f => {
+            const v = draft[f.id] ?? '';
+            const inp = card.querySelector(`[data-custom-inp="${id}"][data-field="${f.id}"]`);
+            if (inp) inp.value = v;
+            const sel = card.querySelector(`[data-custom-select="${id}"][data-field="${f.id}"]`);
+            if (sel) sel.value = v;
+            const pick = card.querySelector(`[data-custom-pick="${id}"][data-field="${f.id}"]`);
+            if (pick) pick.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.val === v));
+            const ev = card.querySelector(`[data-custom-electric="${id}"][data-field="${f.id}"]`);
+            if (ev) ev.checked = v === '1' || v === 'on' || v === true;
+          });
+        }
+      }
+    }
+
+    function readTplFillDraft(id) {
+      const d = { ...pendingFill.draft };
+      if (id === 'aldagi') {
+        d.tariff = $('fill-tariff')?.value || d.tariff || '';
+        d.car = $('fill-car')?.value || d.car || '';
+        d.electric = $('fill-electric') ? !!$('fill-electric').checked : !!d.electric;
+        return d;
+      }
+      if (id === 'home') {
+        d.property = $('fill-property')?.value || d.property || '';
+        d.contents = $('fill-contents')?.value || d.contents || '';
+        return d;
+      }
+      if (isCustomSmsId(id)) {
+        $('tpl-fill-fields')?.querySelectorAll('[data-fill-inp]').forEach(el => {
+          d[el.dataset.fillInp] = el.value || '';
+        });
+        $('tpl-fill-fields')?.querySelectorAll('[data-fill-electric]').forEach(el => {
+          if (el.dataset.field) d[el.dataset.field] = el.checked ? '1' : '';
+        });
+        return d;
+      }
+      return d;
+    }
+
+    function validateTplFill(id, draft) {
+      if (id === 'aldagi') {
+        if (!String(draft.tariff || '').trim()) return 'შეიყვანე ტარიფი';
+        if (!String(draft.car || '').trim()) return 'შეიყვანე ავტომობილის ღირებულება';
+        if (!draft.third) return 'აირჩიე მესამე პირის ლიმიტი';
+        if (!draft.health) return 'აირჩიე ჯანმრთელობის ლიმიტი';
+        return '';
+      }
+      if (id === 'home') {
+        if (!String(draft.property || '').trim()) return 'შეიყვანე ქონების ლიმიტი';
+        if (!String(draft.contents || '').trim()) return 'აირჩიე რემონტის/ავეჯის ლიმიტი';
+        if (!String(draft.third || '').trim()) return 'აირჩიე მესამე პირის ლიმიტი';
+        return '';
+      }
+      if (id === 'intro') {
+        if (!draft.introLang) return 'აირჩიე ენა';
+        return '';
+      }
+      if (isCustomSmsId(id)) {
+        const c = getCustomSms(id);
+        const fields = normalizeCustomFields(c?.fields);
+        for (const f of fields) {
+          if (f.type === 'checkbox' || f.type === 'toggle' || f.type === 'electric') continue;
+          if (!String(draft[f.id] || '').trim()) return `შეავსე: ${f.label || f.id}`;
+        }
+        return '';
+      }
+      return '';
+    }
+
+    function confirmTplFill() {
+      const id = pendingFill.tpl;
+      const title = pendingFill.title;
+      const num = pendingFill.num;
+      const type = pendingFill.type;
+      const draft = readTplFillDraft(id);
+      const err = validateTplFill(id, draft);
+      if (err) {
+        showTplFillErr(err);
+        return;
+      }
+      syncFillToCards(id, draft);
+      let msg = '';
+      if (id === 'aldagi') msg = buildAldagiMsg(draft);
+      else if (id === 'home') msg = buildHomeMsg(draft);
+      else if (id === 'intro') msg = introMsg(draft.introLang || 'ka');
+      else msg = msgForTpl(id, num);
+      if (!String(msg || '').trim()) {
+        showTplFillErr('შაბლონის ტექსტი ცარიელია');
+        return;
+      }
+      hideTplFill();
+      showSendConfirm(num, msg, type, title);
+    }
+
+    function cancelTplFill() {
+      const num = pendingFill.num;
+      const type = pendingFill.type;
+      hideTplFill();
+      if (num) showTemplatePicker(num, type);
+    }
+
     function pickTemplate(tpl) {
       const num = pendingTpl.num;
       const type = pendingTpl.type;
       const id = normalizeTplId(tpl);
       const entry = listCatalogTemplates().find(x => x.id === id);
       if (!entry) return;
-      const msg = msgForTpl(id, num);
       const title = entry.label || entry.title || 'ᲒᲐᲒᲖᲐᲕᲜᲐ';
+      if (tplHasFillableFields(id)) {
+        showTplFill(id, title);
+        return;
+      }
+      const msg = msgForTpl(id, num);
       if (!String(msg || '').trim()) {
         showAppToast('შაბლონის ტექსტი ცარიელია', 1600);
         return;
@@ -7257,9 +7680,10 @@ The main requirement is that the car is in a washed condition. It must be photog
       return formatUsd(String(Math.round(car * pct / 100)));
     }
 
-    function buildFranchiseBlock(carRaw) {
-      if (!offerPick.franchise) return '';
-      const amt = franchiseUsdFromCar(carRaw, offerPick.franchise);
+    function buildFranchiseBlock(carRaw, franchise) {
+      const fr = franchise !== undefined ? franchise : offerPick.franchise;
+      if (!fr) return '';
+      const amt = franchiseUsdFromCar(carRaw, fr);
       if (isEn('aldagi')) {
         return `Deductible (your share): ${amt}
 (the company covers the rest). Deductible does not apply to third-party liability or to cases caused by someone else's fault.`;
@@ -7268,18 +7692,22 @@ The main requirement is that the car is in a washed condition. It must be photog
 (დანარჩენს კომპანია დაფარავს). ფრანშიზა არ ვრცელდება მესამე პირზე და სხვისი ბრალეულობის დროს დამდგარ შემთხვევაზე`;
     }
 
-    function buildAldagiMsg() {
-      const carRaw = $('offer-car')?.value || '';
+    function buildAldagiMsg(src) {
+      const carRaw = src?.car ?? $('offer-car')?.value ?? '';
+      const tariffRaw = src?.tariff ?? $('offer-tariff')?.value ?? '';
+      const isElectric = src?.electric != null ? !!src.electric : !!$('offer-electric')?.checked;
+      const franchise = src?.franchise !== undefined ? src.franchise : offerPick.franchise;
+      const thirdVal = src?.third ?? offerPick.third;
+      const healthVal = src?.health ?? offerPick.health;
       const extras = buildAldagiExtras(carRaw);
-      const isElectric = !!$('offer-electric')?.checked;
-      const franchiseBlock = buildFranchiseBlock(carRaw);
+      const franchiseBlock = buildFranchiseBlock(carRaw, franchise);
       const franchiseSection = franchiseBlock ? `\n${franchiseBlock}\n` : '';
       const extrasBlock = extras ? `\n${extras}` : '';
       if (isEn('aldagi')) {
-        const tariff = formatUsdEn($('offer-tariff')?.value || '');
+        const tariff = formatUsdEn(tariffRaw);
         const car = formatUsdEn(carRaw);
-        const third = formatUsdEn(offerPick.third);
-        const health = formatUsdEn(offerPick.health);
+        const third = formatUsdEn(thirdVal);
+        const health = formatUsdEn(healthVal);
         const evFranchise = isElectric ? '\n\nDeductible 20% on electric parts.' : '';
         return `${ALDAGI_HEAD_EN}
 ${franchiseSection}
@@ -7291,7 +7719,7 @@ Third Party: ${third}
 Driver and Passenger Health: ${health}${evFranchise}
 ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       }
-      const tariff = formatUsd($('offer-tariff')?.value || '');
+      const tariff = formatUsd(tariffRaw);
       const car = formatUsd(carRaw);
       const evFranchise = isElectric ? '\n\nფრანშიზა 20% ელექტრო ნაწილებზე.' : '';
       return `${ALDAGI_HEAD}
@@ -7300,8 +7728,8 @@ ${franchiseSection}
 
 ტარიფი: ${tariff}
 ავტომობილი: ${car}
-მესამე პირი: ${offerPick.third}
-მძღოლისა და მგზავრების ჯანმრთელობა: ${offerPick.health}${evFranchise}
+მესამე პირი: ${thirdVal}
+მძღოლისა და მგზავრების ჯანმრთელობა: ${healthVal}${evFranchise}
 ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     }
 
@@ -7930,6 +8358,9 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     $('send-go').onclick = confirmSend;
     $('send-cancel').onclick = closeSendModal;
     $('send-modal').onclick = e => { if (e.target === $('send-modal')) closeSendModal(); };
+    $('tpl-fill-go')?.addEventListener('click', e => { e.preventDefault(); confirmTplFill(); });
+    $('tpl-fill-cancel')?.addEventListener('click', e => { e.preventDefault(); cancelTplFill(); });
+    $('tpl-fill-modal')?.addEventListener('click', e => { if (e.target === $('tpl-fill-modal')) cancelTplFill(); });
     $('tpl-picker-cancel').onclick = hideTemplatePicker;
     $('tpl-picker-edit')?.addEventListener('click', e => {
       e.preventDefault();
