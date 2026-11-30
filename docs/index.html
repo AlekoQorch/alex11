@@ -13,16 +13,16 @@
   <meta http-equiv="Expires" content="0">
   <title>Cold Caller v102</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v338.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v338.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v339.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v339.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v338.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v339.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '338';
+    window.__CC_VER = '339';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -818,31 +818,71 @@
       padding-left: 36px;
       padding-right: 36px;
     }
-    .sms-picker-mark {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: auto;
-      min-width: 0;
-      padding: 5px 8px;
+    .sms-quick-group {
+      margin: 0 0 14px;
+      padding: 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--dim);
-      font-size: 11px;
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .sms-quick-head { margin-bottom: 10px; }
+    .sms-quick-title {
+      font-size: 14px;
       font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .sms-quick-sub {
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.35;
+    }
+    .sms-quick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sms-quick-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
       font-family: inherit;
-      line-height: 1.1;
-      z-index: 2;
       cursor: pointer;
+      user-select: none;
     }
-    .sms-picker-mark.on {
-      border-color: rgba(77, 159, 255, 0.55);
-      background: rgba(77, 159, 255, 0.16);
-      color: #4d9fff;
+    .sms-quick-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: #4d9fff;
+      flex: 0 0 auto;
     }
-    .sms-card-head.has-del.has-picker-mark {
-      padding-right: 72px;
+    .sms-quick-item span {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      line-height: 1.3;
+    }
+    .sms-quick-empty {
+      font-size: 13px;
+      color: var(--dim);
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .tpl-picker-empty {
+      margin-top: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.4;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
     }
     .sms-card-title-inp {
       width: 100%;
@@ -2728,7 +2768,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v338</div>
+      <div class="ver" id="app-ver" title="განახლება">v339</div>
     </header>
 
     <div class="tabs">
@@ -2761,7 +2801,14 @@
             <button type="button" data-msg-lang="en">EN</button>
           </div>
         </div>
-        <p class="sms-hint">შაბლონები შეგიძლია დაამატო ან წაშალო. «სწრაფი» — რომელი გამოჩნდეს გაგზავნის ფანჯარაში.</p>
+        <p class="sms-hint">შაბლონები შეგიძლია დაამატო ან წაშალო.</p>
+        <div class="sms-quick-group" id="sms-quick-group">
+          <div class="sms-quick-head">
+            <div class="sms-quick-title">სწრაფი გაგზავნა</div>
+            <div class="sms-quick-sub">მონიშნე რომელი შაბლონი გამოჩნდეს გაგზავნის ფანჯარაში</div>
+          </div>
+          <div class="sms-quick-list" id="sms-quick-list"></div>
+        </div>
         <div id="sms-list"></div>
         <button type="button" id="sms-add-tpl" class="sms-add-btn">+ შაბლონის დამატება</button>
       </div>
@@ -3605,20 +3652,36 @@ ${ALDAGI_DETAILS}`;
     function setInPicker(id, on) {
       const tid = normalizeTplId(id);
       const catalog = [...catalogIdSet()];
-      if (!catalog.includes(tid)) return;
       let ids = loadPickerIds();
       if (ids == null) ids = catalog.slice();
-      else ids = ids.map(normalizeTplId).filter(x => catalog.includes(x));
+      else ids = ids.map(normalizeTplId);
       if (on) {
+        if (!catalog.includes(tid)) return;
         if (!ids.includes(tid)) ids.push(tid);
       } else {
         ids = ids.filter(x => x !== tid);
       }
-      savePickerIds(ids);
+      savePickerIds(ids.filter(x => catalog.includes(x)));
     }
-    function smsPickerMarkBtn(id) {
-      const on = isInPicker(id);
-      return `<button type="button" class="sms-picker-mark${on ? ' on' : ''}" data-picker-mark="${id}" aria-pressed="${on ? 'true' : 'false'}" title="სწრაფ გაგზავნაში გამოჩენა">სწრაფი</button>`;
+    function renderQuickGroup() {
+      const wrap = $('sms-quick-list');
+      const box = $('sms-quick-group');
+      if (!wrap || !box) return;
+      const catalog = listCatalogTemplates();
+      if (!catalog.length) {
+        box.classList.add('hide');
+        wrap.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hide');
+      const picked = new Set(ensurePickerIds());
+      wrap.innerHTML = catalog.map(e => {
+        const on = picked.has(e.id);
+        return `<label class="sms-quick-item">
+          <input type="checkbox" data-quick-id="${escapeHtml(e.id)}" ${on ? 'checked' : ''}>
+          <span>${escapeHtml(e.title)}</span>
+        </label>`;
+      }).join('');
     }
     function isCustomSmsId(id) {
       return String(id || '').startsWith('c_');
@@ -6256,6 +6319,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       list.innerHTML = '';
       const catalog = listCatalogTemplates();
       const inPicker = new Set(ensurePickerIds());
+      const visible = catalog.filter(e => inPicker.has(e.id));
       const addRow = (tpl, label) => {
         const row = document.createElement('div');
         row.className = 'tpl-picker-row';
@@ -6263,7 +6327,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         b.type = 'button';
         b.className = 'tpl-btn';
         b.dataset.tpl = tpl;
-        b.innerHTML = label;
+        b.textContent = label;
         row.appendChild(b);
         if (tplPickerState.editing) {
           const del = document.createElement('button');
@@ -6277,10 +6341,11 @@ The main requirement is that the car is in a washed condition. It must be photog
         list.appendChild(row);
       };
 
-      catalog.forEach(e => {
-        if (!inPicker.has(e.id)) return;
-        addRow(e.id, escapeHtml(e.label || e.title));
-      });
+      if (!visible.length && !tplPickerState.editing) {
+        list.innerHTML = '<div class="tpl-picker-empty">სწრაფი გაგზავნის შაბლონი არაა მონიშნული.<br>შაბლონებში ჩართე ჯგუფი „სწრაფი გაგზავნა“, ან დააჭირე რედაქტირებას.</div>';
+      } else {
+        visible.forEach(e => addRow(e.id, e.label || e.title));
+      }
 
       if (tplPickerState.editing && tplPickerState.showAdd && addList) {
         rebuildTplPickerAddList();
@@ -6336,25 +6401,14 @@ The main requirement is that the car is in a washed condition. It must be photog
       const num = pendingTpl.num;
       const type = pendingTpl.type;
       const id = normalizeTplId(tpl);
-      let msg = '';
-      let title = '';
-      if (id === 'intro') {
-        const lang = langPick.intro || (msgLang() === 'en' ? 'en' : 'ka');
-        msg = getSmsEdit('intro') ?? introMsg(lang);
-        title = 'ᲞᲐᲢᲐᲠᲐ SMS';
+      const entry = listCatalogTemplates().find(x => x.id === id);
+      if (!entry) return;
+      const msg = msgForTpl(id, num);
+      const title = entry.label || entry.title || 'ᲒᲐᲒᲖᲐᲕᲜᲐ';
+      if (!String(msg || '').trim()) {
+        showAppToast('შაბლონის ტექსტი ცარიელია', 1600);
+        return;
       }
-      else if (id === 'noanswer') { msg = getSmsEdit('noanswer') ?? noAnswerMsg(); title = 'ᲐᲠ ᲞᲐᲡᲣᲮᲝᲑᲡ'; }
-      else if (id === 'tariff') { msg = getSmsEdit('tariff') ?? tariffMsg(); title = 'ᲢᲐᲠᲘᲤᲘᲡ ᲓᲐᲐᲜᲒᲐᲠᲘᲨᲔᲑᲐ'; }
-      else if (id === 'aldagi') { msg = getSmsEdit('aldagi') ?? buildAldagiMsg(); title = 'ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ'; }
-      else if (id === 'home') { msg = getSmsEdit('home') ?? buildHomeMsg(); title = 'ᲑᲘᲜᲐ ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ'; }
-      else if (id === 'docs') { msg = getSmsEdit('docs') ?? buildDocsLinkMsg(num); title = 'ᲓᲝᲙᲣᲛᲔᲜᲢᲔᲑᲘᲡ ᲚᲘᲜᲙᲘ'; }
-      else if (id === 'photos') { msg = getSmsEdit('photos') ?? buildPhotosInstrMsg(); title = 'ᲓᲐᲡᲣᲠᲐᲗᲔᲑᲘᲡ ᲘᲜᲡᲢᲠᲣᲥᲪᲘᲐ'; }
-      else if (isCustomSmsId(id)) {
-        const c = getCustomSms(id);
-        msg = getSmsEdit(id) ?? '';
-        title = c?.title || 'შაბლონი';
-      }
-      else return;
       hideTemplatePicker();
       showSendConfirm(num, msg, type, title);
     }
@@ -6996,9 +7050,8 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('aldagi')) {
         parts.push(`
         <div class="sms-card" data-id="aldagi">
-          <div class="sms-card-head has-del has-picker-mark">
+          <div class="sms-card-head has-del">
             ${smsDelBtn('aldagi')}
-            ${smsPickerMarkBtn('aldagi')}
             <h3>ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
           </div>
@@ -7044,9 +7097,8 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('home')) {
         parts.push(`
         <div class="sms-card" data-id="home">
-          <div class="sms-card-head has-del has-picker-mark">
+          <div class="sms-card-head has-del">
             ${smsDelBtn('home')}
-            ${smsPickerMarkBtn('home')}
             <h3>ᲑᲘᲜᲐ ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
           </div>
@@ -7072,9 +7124,8 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('noanswer')) {
         parts.push(`
         <div class="sms-card" data-id="noanswer">
-          <div class="sms-card-head has-del has-picker-mark">
+          <div class="sms-card-head has-del">
             ${smsDelBtn('noanswer')}
-            ${smsPickerMarkBtn('noanswer')}
             <h3>ᲐᲠ ᲞᲐᲡᲣᲮᲝᲑᲡ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
           </div>
@@ -7088,9 +7139,8 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('tariff')) {
         parts.push(`
         <div class="sms-card" data-id="tariff">
-          <div class="sms-card-head has-del has-picker-mark">
+          <div class="sms-card-head has-del">
             ${smsDelBtn('tariff')}
-            ${smsPickerMarkBtn('tariff')}
             <h3>ᲢᲐᲠᲘᲤᲘᲡ ᲓᲐᲐᲜᲒᲐᲠᲘᲨᲔᲑᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
           </div>
@@ -7104,9 +7154,8 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('photos')) {
         parts.push(`
         <div class="sms-card" data-id="photos">
-          <div class="sms-card-head has-del has-picker-mark">
+          <div class="sms-card-head has-del">
             ${smsDelBtn('photos')}
-            ${smsPickerMarkBtn('photos')}
             <h3>ᲓᲐᲡᲣᲠᲐᲗᲔᲑᲘᲡ ᲘᲜᲡᲢᲠᲣᲥᲪᲘᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
           </div>
@@ -7120,9 +7169,8 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('intro')) {
         parts.push(`
         <div class="sms-card" data-id="intro">
-          <div class="sms-card-head has-del has-picker-mark">
+          <div class="sms-card-head has-del">
             ${smsDelBtn('intro')}
-            ${smsPickerMarkBtn('intro')}
             <h3>ᲞᲐᲢᲐᲠᲐ SMS-ᲘᲡ ᲓᲐᲢᲝᲕᲔᲑᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
           </div>
@@ -7141,9 +7189,8 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('docs')) {
         parts.push(`
         <div class="sms-card" data-id="docs">
-          <div class="sms-card-head has-del has-picker-mark">
+          <div class="sms-card-head has-del">
             ${smsDelBtn('docs')}
-            ${smsPickerMarkBtn('docs')}
             <h3>ᲓᲝᲙᲣᲛᲔᲜᲢᲔᲑᲘᲡ ᲚᲘᲜᲙᲘ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
           </div>
@@ -7162,9 +7209,8 @@ The main requirement is that the car is in a washed condition. It must be photog
       loadCustomSms().forEach(c => {
         parts.push(`
         <div class="sms-card" data-id="${c.id}" data-custom="1">
-          <div class="sms-card-head has-del has-picker-mark">
+          <div class="sms-card-head has-del">
             ${smsDelBtn(c.id)}
-            ${smsPickerMarkBtn(c.id)}
             <h3>${escapeHtml(c.title || 'ახალი შაბლონი')}</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
           </div>
@@ -7205,6 +7251,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       initOfferFields();
       initHomeFields();
       syncMsgLangToggle();
+      renderQuickGroup();
     }
 
     function updateDocsPreview() {
@@ -7391,17 +7438,13 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       onCustomFieldValueChange(sel.dataset.customSelect, sel.dataset.field, sel.value, sel.closest('.sms-card'));
     });
 
+    $('sms-quick-list')?.addEventListener('change', e => {
+      const inp = e.target.closest('input[data-quick-id]');
+      if (!inp) return;
+      setInPicker(inp.dataset.quickId, !!inp.checked);
+      renderQuickGroup();
+    });
     $('sms-list').addEventListener('click', e => {
-      const markBtn = e.target.closest('[data-picker-mark]');
-      if (markBtn) {
-        e.preventDefault();
-        e.stopPropagation();
-        const id = markBtn.dataset.pickerMark;
-        if (!id) return;
-        setInPicker(id, !isInPicker(id));
-        renderSmsList();
-        return;
-      }
       const delBtn = e.target.closest('.sms-del-btn');
       if (delBtn) {
         e.preventDefault();
@@ -7942,7 +7985,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         const id = delBtn.dataset.delPicker;
         if (!id) return;
         setInPicker(id, false);
-        renderSmsList();
+        renderQuickGroup();
         rebuildTplPickerButtons();
         showAppToast('სწრაფი გაგზავნიდან ამოიშალა', 1400);
         return;
@@ -7954,7 +7997,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         const id = addItem.dataset.addTpl;
         if (!id) return;
         setInPicker(id, true);
-        renderSmsList();
+        renderQuickGroup();
         rebuildTplPickerButtons();
         showAppToast('სწრაფ გაგზავნაში დაემატა', 1400);
         return;
