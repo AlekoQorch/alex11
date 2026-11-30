@@ -13,16 +13,16 @@
   <meta http-equiv="Expires" content="0">
   <title>Cold Caller v102</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v346.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v346.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v347.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v347.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v346.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v347.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '346';
+    window.__CC_VER = '347';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2643,31 +2643,31 @@
       margin-bottom: 8px;
     }
     .tpl-picker-head {
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      position: relative;
+      gap: 8px;
       min-height: 28px;
     }
     .tpl-picker-head .lbl {
-      flex: 1;
+      grid-column: 2;
       margin: 0;
       text-align: center;
+      white-space: nowrap;
     }
     .tpl-picker-edit {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
+      grid-column: 3;
+      justify-self: end;
       border: none;
       background: none;
       color: var(--blue);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       font-family: inherit;
-      padding: 4px 2px;
+      padding: 4px 0;
       cursor: pointer;
+      line-height: 1.2;
+      text-align: right;
     }
     .tpl-picker-edit.on { color: var(--green); }
     .tpl-picker-row {
@@ -2799,7 +2799,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v346</div>
+      <div class="ver" id="app-ver" title="განახლება">v347</div>
     </header>
 
     <div class="tabs">
@@ -6691,7 +6691,6 @@ The main requirement is that the car is in a washed condition. It must be photog
 
     function validateTplFill(id, draft) {
       if (id === 'aldagi') {
-        if (!String(draft.tariff || '').trim()) return 'შეიყვანე ტარიფი';
         if (!String(draft.car || '').trim()) return 'შეიყვანე ავტომობილის ღირებულება';
         if (!draft.third) return 'აირჩიე მესამე პირის ლიმიტი';
         if (!draft.health) return 'აირჩიე ჯანმრთელობის ლიმიტი';
