@@ -13,16 +13,16 @@
   <meta http-equiv="Expires" content="0">
   <title>Cold Caller v102</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v339.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v339.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v340.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v340.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v339.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v340.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '339';
+    window.__CC_VER = '340';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -819,46 +819,138 @@
       padding-right: 36px;
     }
     .sms-quick-group {
-      margin: 0 0 14px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: var(--surface);
+      margin: 0 auto 18px;
+      max-width: 320px;
+      text-align: center;
+      position: relative;
+      z-index: 5;
     }
-    .sms-quick-head { margin-bottom: 10px; }
-    .sms-quick-title {
+    .sms-quick-label {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--dim);
+    }
+    .sms-quick-dd {
+      position: relative;
+      width: 100%;
+    }
+    .sms-quick-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid rgba(77, 159, 255, 0.35);
+      border-radius: 14px;
+      background:
+        linear-gradient(180deg, rgba(77, 159, 255, 0.14), rgba(77, 159, 255, 0.04)),
+        var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .sms-quick-trigger:active { transform: scale(0.985); }
+    .sms-quick-dd.open .sms-quick-trigger {
+      border-color: rgba(77, 159, 255, 0.7);
+      background:
+        linear-gradient(180deg, rgba(77, 159, 255, 0.2), rgba(77, 159, 255, 0.06)),
+        var(--surface);
+    }
+    .sms-quick-trigger-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: rgba(77, 159, 255, 0.18);
+      color: #4d9fff;
+      flex: 0 0 auto;
+    }
+    .sms-quick-trigger-ico svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+    .sms-quick-trigger-text {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sms-quick-trigger-title {
       font-size: 14px;
       font-weight: 700;
-      color: var(--text);
-      margin: 0 0 4px;
+      line-height: 1.2;
     }
-    .sms-quick-sub {
-      font-size: 12px;
+    .sms-quick-trigger-meta {
+      font-size: 11px;
+      font-weight: 500;
       color: var(--dim);
-      line-height: 1.35;
+      line-height: 1.2;
     }
+    .sms-quick-chevron {
+      width: 18px;
+      height: 18px;
+      color: #4d9fff;
+      flex: 0 0 auto;
+      transition: transform 0.18s ease;
+    }
+    .sms-quick-dd.open .sms-quick-chevron { transform: rotate(180deg); }
+    .sms-quick-panel {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 8px);
+      padding: 8px;
+      border: 1px solid rgba(77, 159, 255, 0.28);
+      border-radius: 14px;
+      background: rgba(12, 16, 28, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      max-height: min(52vh, 360px);
+      overflow-y: auto;
+      text-align: left;
+    }
+    .sms-quick-dd.open .sms-quick-panel { display: block; }
     .sms-quick-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
     .sms-quick-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
+      padding: 11px 12px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      background: transparent;
       color: var(--text);
       font-size: 13px;
       font-family: inherit;
       cursor: pointer;
       user-select: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .sms-quick-item:hover,
+    .sms-quick-item.on {
+      background: rgba(77, 159, 255, 0.1);
+      border-color: rgba(77, 159, 255, 0.22);
     }
     .sms-quick-item input {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       accent-color: #4d9fff;
       flex: 0 0 auto;
     }
@@ -872,7 +964,7 @@
       font-size: 13px;
       color: var(--dim);
       text-align: center;
-      padding: 8px 4px;
+      padding: 14px 8px;
     }
     .tpl-picker-empty {
       margin-top: 12px;
@@ -2768,7 +2860,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v339</div>
+      <div class="ver" id="app-ver" title="განახლება">v340</div>
     </header>
 
     <div class="tabs">
@@ -2803,11 +2895,24 @@
         </div>
         <p class="sms-hint">შაბლონები შეგიძლია დაამატო ან წაშალო.</p>
         <div class="sms-quick-group" id="sms-quick-group">
-          <div class="sms-quick-head">
-            <div class="sms-quick-title">სწრაფი გაგზავნა</div>
-            <div class="sms-quick-sub">მონიშნე რომელი შაბლონი გამოჩნდეს გაგზავნის ფანჯარაში</div>
+          <span class="sms-quick-label">გაგზავნის ფანჯარა</span>
+          <div class="sms-quick-dd" id="sms-quick-dd">
+            <button type="button" class="sms-quick-trigger" id="sms-quick-trigger" aria-expanded="false" aria-controls="sms-quick-panel">
+              <span class="sms-quick-trigger-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="sms-quick-trigger-text">
+                <span class="sms-quick-trigger-title">სწრაფი გაგზავნა</span>
+                <span class="sms-quick-trigger-meta" id="sms-quick-meta">აირჩიე შაბლონები</span>
+              </span>
+              <svg class="sms-quick-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="sms-quick-panel" id="sms-quick-panel" hidden>
+              <div class="sms-quick-list" id="sms-quick-list"></div>
+            </div>
           </div>
-          <div class="sms-quick-list" id="sms-quick-list"></div>
         </div>
         <div id="sms-list"></div>
         <button type="button" id="sms-add-tpl" class="sms-add-btn">+ შაბლონის დამატება</button>
@@ -3663,25 +3768,44 @@ ${ALDAGI_DETAILS}`;
       }
       savePickerIds(ids.filter(x => catalog.includes(x)));
     }
+    function setQuickDropdownOpen(on) {
+      const dd = $('sms-quick-dd');
+      const trigger = $('sms-quick-trigger');
+      const panel = $('sms-quick-panel');
+      if (!dd || !trigger || !panel) return;
+      const open = !!on;
+      dd.classList.toggle('open', open);
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) panel.removeAttribute('hidden');
+      else panel.setAttribute('hidden', '');
+    }
     function renderQuickGroup() {
       const wrap = $('sms-quick-list');
       const box = $('sms-quick-group');
+      const meta = $('sms-quick-meta');
       if (!wrap || !box) return;
       const catalog = listCatalogTemplates();
       if (!catalog.length) {
         box.classList.add('hide');
         wrap.innerHTML = '';
+        setQuickDropdownOpen(false);
         return;
       }
       box.classList.remove('hide');
       const picked = new Set(ensurePickerIds());
+      const n = catalog.reduce((acc, e) => acc + (picked.has(e.id) ? 1 : 0), 0);
+      if (meta) {
+        meta.textContent = n
+          ? `${n} შაბლონი გაგზავნის ფანჯარაში`
+          : 'არცერთი არ არის მონიშნული';
+      }
       wrap.innerHTML = catalog.map(e => {
         const on = picked.has(e.id);
-        return `<label class="sms-quick-item">
+        return `<label class="sms-quick-item${on ? ' on' : ''}">
           <input type="checkbox" data-quick-id="${escapeHtml(e.id)}" ${on ? 'checked' : ''}>
           <span>${escapeHtml(e.title)}</span>
         </label>`;
-      }).join('');
+      }).join('') || '<div class="sms-quick-empty">შაბლონი არაა</div>';
     }
     function isCustomSmsId(id) {
       return String(id || '').startsWith('c_');
@@ -7438,11 +7562,22 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       onCustomFieldValueChange(sel.dataset.customSelect, sel.dataset.field, sel.value, sel.closest('.sms-card'));
     });
 
+    $('sms-quick-trigger')?.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const dd = $('sms-quick-dd');
+      setQuickDropdownOpen(!(dd && dd.classList.contains('open')));
+    });
     $('sms-quick-list')?.addEventListener('change', e => {
       const inp = e.target.closest('input[data-quick-id]');
       if (!inp) return;
       setInPicker(inp.dataset.quickId, !!inp.checked);
       renderQuickGroup();
+    });
+    $('sms-quick-list')?.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('click', e => {
+      if (e.target.closest('#sms-quick-dd')) return;
+      setQuickDropdownOpen(false);
     });
     $('sms-list').addEventListener('click', e => {
       const delBtn = e.target.closest('.sms-del-btn');
