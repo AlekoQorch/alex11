@@ -13,16 +13,16 @@
   <meta http-equiv="Expires" content="0">
   <title>Cold Caller v102</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v344.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v344.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v345.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v345.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v344.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v345.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '344';
+    window.__CC_VER = '345';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2592,8 +2592,34 @@
     .tpl-fill-fields .field-label { margin-top: 10px; }
     .tpl-fill-fields .field-label:first-child { margin-top: 0; }
     .tpl-fill-fields .field-inp { width: 100%; }
-    .tpl-fill-fields .lim-pick { margin-bottom: 4px; }
+    .tpl-fill-fields .lim-pick {
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+      padding-bottom: 8px;
+    }
+    .tpl-fill-fields .lim-pick button {
+      flex: 1 1 calc(33.333% - 4px);
+      min-width: 64px;
+    }
     .tpl-fill-fields .offer-check { margin-bottom: 4px; }
+    .lim-pick.lim-pick-wrap {
+      flex-wrap: wrap;
+    }
+    .lim-pick.lim-pick-wrap button {
+      flex: 1 1 calc(33.333% - 4px);
+      min-width: 72px;
+      max-width: 100%;
+    }
+    .lim-pick-hint {
+      width: 100%;
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      color: var(--dim);
+      font-size: 13px;
+      text-align: center;
+    }
     .tpl-fill-err {
       display: none;
       margin: 8px 0 0;
@@ -2773,7 +2799,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v344</div>
+      <div class="ver" id="app-ver" title="განახლება">v345</div>
     </header>
 
     <div class="tabs">
@@ -3382,20 +3408,14 @@ These details are needed to calculate the tariff:
         .map(n => n + '$');
     }
 
-    function homeContentsSelectHtml() {
+    function homeContentsPickHtml() {
       const opts = homeContentsOptions();
       if (!opts.length) {
-        return `<select class="field-inp" id="home-contents" disabled aria-label="${uiT('needProperty')}">
-              <option value="">${uiT('needProperty')}</option>
-            </select>`;
+        return `<div class="lim-pick-hint" id="home-contents-hint">${uiT('needProperty')}</div>`;
       }
-      const options = [`<option value="">${uiT('pickLimit')}</option>`]
-        .concat(opts.map(v =>
-          `<option value="${v}"${v === homePick.contents ? ' selected' : ''}>${v}</option>`
-        ));
-      return `<select class="field-inp" id="home-contents" aria-label="${uiT('pickLimit')}">
-              ${options.join('')}
-            </select>`;
+      return `<div class="lim-pick lim-pick-wrap" id="home-contents-pick" role="group" aria-label="${uiT('pickLimit')}">${opts.map(v =>
+        `<button type="button" data-home-k="contents" data-val="${v}" class="${v === homePick.contents ? 'on' : ''}">${v}</button>`
+      ).join('')}</div>`;
     }
 
     function homeThirdPickHtml() {
@@ -3409,17 +3429,7 @@ These details are needed to calculate the tariff:
       if (!wrap) return;
       const opts = homeContentsOptions();
       if (homePick.contents && !opts.includes(homePick.contents)) homePick.contents = '';
-      wrap.innerHTML = homeContentsSelectHtml();
-      bindHomeContentsSelect();
-    }
-
-    function bindHomeContentsSelect() {
-      const sel = $('home-contents');
-      if (!sel) return;
-      sel.onchange = () => {
-        homePick.contents = sel.value || '';
-        updateHomePreview({ fromOffer: true });
-      };
+      wrap.innerHTML = homeContentsPickHtml();
     }
 
     function buildHomeMsg(src) {
@@ -3454,7 +3464,6 @@ These details are needed to calculate the tariff:
           updateHomePreview({ fromOffer: true });
         };
       }
-      bindHomeContentsSelect();
       const card = document.querySelector('.sms-card[data-id="home"]');
       if (!card || card.dataset.homeBound === '1') return;
       card.dataset.homeBound = '1';
@@ -3979,24 +3988,14 @@ ${ALDAGI_DETAILS}`;
         } else if (f.type === 'dropdown' || f.type === 'percent' || f.type === 'preset' || f.type === 'choice' || f.type === 'percent_of') {
           html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
           const opts = Array.isArray(f.options) ? f.options : [];
-          const asDropdown = f.type === 'dropdown' || f.layout === 'dropdown';
           const cur = vals[f.id] || '';
-          if (asDropdown) {
-            html += `<select class="field-inp" data-custom-select="${c.id}" data-field="${f.id}" aria-label="${escapeHtml(f.label || f.id)}">`;
-            html += `<option value="">აირჩიე</option>`;
-            opts.forEach(opt => {
-              const sel = cur === opt ? ' selected' : '';
-              html += `<option value="${escapeHtml(opt)}"${sel}>${escapeHtml(opt)}</option>`;
-            });
-            html += `</select>`;
-          } else {
-            html += `<div class="lim-pick" data-custom-pick="${c.id}" data-field="${f.id}">`;
-            opts.forEach(opt => {
-              const on = cur === opt ? ' on' : '';
-              html += `<button type="button" class="${on.trim()}" data-custom-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
-            });
-            html += `</div>`;
-          }
+          const col = f.layout === 'col' ? ' lim-pick-col' : '';
+          html += `<div class="lim-pick${col}" data-custom-pick="${c.id}" data-field="${f.id}">`;
+          opts.forEach(opt => {
+            const on = cur === opt ? ' on' : '';
+            html += `<button type="button" class="${on.trim()}" data-custom-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+          });
+          html += `</div>`;
         } else if (f.type === 'currency' || f.type === 'money') {
           html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
           const v = vals[f.id] || '';
@@ -6447,11 +6446,8 @@ The main requirement is that the car is in a washed condition. It must be photog
         const cap = parseUsdAmount(property);
         const contentOpts = HOME_CONTENTS_ALL.filter(n => !cap || n <= cap).map(n => n + '$');
         const contentsHtml = contentOpts.length
-          ? `<select class="field-inp" id="fill-contents" aria-label="რემონტის/ავეჯის/ტექნიკის ლიმიტი">
-              <option value="">აირჩიე</option>
-              ${contentOpts.map(v => `<option value="${escapeHtml(v)}"${v === pendingFill.draft.contents ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('')}
-            </select>`
-          : `<select class="field-inp" id="fill-contents" disabled><option value="">ჯერ შეიყვანე ქონების ლიმიტი</option></select>`;
+          ? limPickHtml('homeContents', contentOpts, pendingFill.draft.contents)
+          : `<div class="lim-pick-hint">ჯერ შეიყვანე ქონების ლიმიტი</div>`;
         return `
           <span class="field-label">ქონების, რემონტის/ავეჯის/ტექნიკის ლიმიტი ($)</span>
           <input class="field-inp" id="fill-property" type="text" inputmode="decimal" value="${escapeHtml(property)}" placeholder="მაგ: 40000$">
@@ -6507,17 +6503,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
           if (f.type === 'dropdown' || f.type === 'percent' || f.type === 'preset' || f.type === 'choice' || f.type === 'percent_of') {
             const opts = Array.isArray(f.options) ? f.options : [];
-            const asDropdown = f.type === 'dropdown' || f.layout === 'dropdown';
-            if (asDropdown) {
-              html += `<select class="field-inp" data-fill-inp="${escapeHtml(f.id)}">`;
-              html += `<option value="">აირჩიე</option>`;
-              opts.forEach(opt => {
-                html += `<option value="${escapeHtml(opt)}"${v === opt ? ' selected' : ''}>${escapeHtml(opt)}</option>`;
-              });
-              html += `</select>`;
-            } else {
-              html += limPickHtml(f.id, opts, v);
-            }
+            html += limPickHtml(f.id, opts, v);
           } else if (f.type === 'money' || f.type === 'currency') {
             html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" inputmode="decimal" value="${escapeHtml(v)}" placeholder="მაგ: 1000">`;
           } else {
@@ -6540,13 +6526,10 @@ The main requirement is that the car is in a washed condition. It must be photog
         pendingFill.draft.contents = '';
       }
       if (!contentOpts.length) {
-        wrap.innerHTML = `<select class="field-inp" id="fill-contents" disabled><option value="">ჯერ შეიყვანე ქონების ლიმიტი</option></select>`;
+        wrap.innerHTML = `<div class="lim-pick-hint">ჯერ შეიყვანე ქონების ლიმიტი</div>`;
         return;
       }
-      wrap.innerHTML = `<select class="field-inp" id="fill-contents" aria-label="რემონტის/ავეჯის/ტექნიკის ლიმიტი">
-        <option value="">აირჩიე</option>
-        ${contentOpts.map(v => `<option value="${escapeHtml(v)}"${v === pendingFill.draft.contents ? ' selected' : ''}>${escapeHtml(v)}</option>`).join('')}
-      </select>`;
+      wrap.innerHTML = limPickHtml('homeContents', contentOpts, pendingFill.draft.contents);
     }
 
     function bindTplFillEvents() {
@@ -6566,6 +6549,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           return;
         }
         if (k === 'homeThird') pendingFill.draft.third = val;
+        else if (k === 'homeContents') pendingFill.draft.contents = val;
         else if (k === 'introLang') pendingFill.draft.introLang = val;
         else pendingFill.draft[k] = val;
         pick?.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.val === val));
@@ -6575,14 +6559,12 @@ The main requirement is that the car is in a washed condition. It must be photog
           pendingFill.draft.property = e.target.value || '';
           refreshFillHomeContents();
         }
-        if (e.target.id === 'fill-contents') pendingFill.draft.contents = e.target.value || '';
         if (e.target.id === 'fill-tariff') pendingFill.draft.tariff = e.target.value || '';
         if (e.target.id === 'fill-car') pendingFill.draft.car = e.target.value || '';
         const inp = e.target.closest('[data-fill-inp]');
         if (inp) pendingFill.draft[inp.dataset.fillInp] = inp.value || '';
       });
       box.addEventListener('change', e => {
-        if (e.target.id === 'fill-contents') pendingFill.draft.contents = e.target.value || '';
         if (e.target.id === 'fill-electric') pendingFill.draft.electric = !!e.target.checked;
         const ev = e.target.closest('[data-fill-electric]');
         if (ev) {
@@ -6693,7 +6675,6 @@ The main requirement is that the car is in a washed condition. It must be photog
       }
       if (id === 'home') {
         d.property = $('fill-property')?.value || d.property || '';
-        d.contents = $('fill-contents')?.value || d.contents || '';
         return d;
       }
       if (isCustomSmsId(id)) {
@@ -7486,7 +7467,7 @@ The main requirement is that the car is in a washed condition. It must be photog
             <input class="field-inp" id="home-property" type="text" inputmode="decimal" placeholder="მაგ: 40000$">
             <span class="field-label">რემონტის/ავეჯის/ტექნიკის ლიმიტი</span>
             <div id="home-contents-wrap">
-              ${homeContentsSelectHtml()}
+              ${homeContentsPickHtml()}
             </div>
             <span class="field-label">მესამე პირის ლიმიტი</span>
             <div class="lim-pick" id="home-third-pick">
