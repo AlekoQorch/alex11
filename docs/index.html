@@ -12,18 +12,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v352</title>
+  <title>Cold Caller v353</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v352.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v352.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v353.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v353.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v352.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v353.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '352';
+    window.__CC_VER = '353';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2656,6 +2656,59 @@
       text-align: center;
     }
     .tpl-fill-err.on { display: block; }
+    .tpl-fill-prev {
+      margin: 12px 0 4px;
+    }
+    .tpl-fill-prev-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--dim);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tpl-fill-prev-toggle[aria-expanded="true"] {
+      color: #fff;
+      border-color: rgba(77, 159, 255, 0.45);
+      background: rgba(77, 159, 255, 0.10);
+    }
+    .tpl-fill-prev-chev {
+      flex-shrink: 0;
+      font-size: 12px;
+      transition: transform 0.15s ease;
+      opacity: 0.75;
+    }
+    .tpl-fill-prev-toggle[aria-expanded="true"] .tpl-fill-prev-chev {
+      transform: rotate(180deg);
+    }
+    .tpl-fill-prev-body {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      max-height: 28vh;
+      overflow: auto;
+    }
+    .tpl-fill-prev-body.hide { display: none; }
+    .tpl-fill-prev-text {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--dim);
+    }
 
     .box.tpl-picker {
       max-width: 320px;
@@ -2843,7 +2896,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v352</div>
+      <div class="ver" id="app-ver" title="განახლება">v353</div>
     </header>
 
     <div class="tabs">
@@ -2958,6 +3011,15 @@
       <div class="lbl">შეავსე ველები</div>
       <div class="num" id="tpl-fill-title"></div>
       <div id="tpl-fill-fields" class="tpl-fill-fields"></div>
+      <div class="tpl-fill-prev" id="tpl-fill-prev">
+        <button type="button" class="tpl-fill-prev-toggle" id="tpl-fill-prev-toggle" aria-expanded="false" aria-controls="tpl-fill-prev-body">
+          <span>ტექსტის ნახვა</span>
+          <span class="tpl-fill-prev-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="tpl-fill-prev-body hide" id="tpl-fill-prev-body">
+          <pre class="tpl-fill-prev-text" id="tpl-fill-prev-text"></pre>
+        </div>
+      </div>
       <div class="tpl-fill-err" id="tpl-fill-err"></div>
       <button class="go" type="button" id="tpl-fill-go">გაგრძელება</button>
       <button class="skip" type="button" id="tpl-fill-cancel">გაუქმება</button>
@@ -6596,6 +6658,52 @@ The main requirement is that the car is in a washed condition. It must be photog
       wrap.innerHTML = limPickHtml('homeContents', contentOpts, pendingFill.draft.contents);
     }
 
+    function applyTemplateFieldsFromDraft(body, tplId, draft) {
+      const c = getCustomSms(tplId);
+      const fields = normalizeCustomFields(c?.fields);
+      if (!fields.length) return String(body || '');
+      const vals = { ...getFieldVals(tplId), ...(draft || {}) };
+      return String(body || '').replace(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g, (m, id) => {
+        const field = fields.find(f => f.id === id);
+        if (!field) return m;
+        const v = fieldDisplayValue(field, vals, fields);
+        return v || '';
+      });
+    }
+
+    function buildTplFillPreviewMsg() {
+      const id = pendingFill.tpl;
+      const num = pendingFill.num;
+      if (!id) return '';
+      const draft = readTplFillDraft(id);
+      if (id === 'aldagi') return buildAldagiMsg(draft);
+      if (id === 'home') return buildHomeMsg(draft);
+      if (id === 'intro') return introMsg(draft.introLang || 'ka');
+      if (isCustomSmsId(id)) return applyTemplateFieldsFromDraft(rawCustomMsg(id), id, draft);
+      return msgForTpl(id, num);
+    }
+
+    function isTplFillPreviewOpen() {
+      return $('tpl-fill-prev-toggle')?.getAttribute('aria-expanded') === 'true';
+    }
+
+    function setTplFillPreviewOpen(open) {
+      const btn = $('tpl-fill-prev-toggle');
+      const body = $('tpl-fill-prev-body');
+      if (!btn || !body) return;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.classList.toggle('hide', !open);
+      if (open) updateTplFillPreview();
+    }
+
+    function updateTplFillPreview() {
+      const el = $('tpl-fill-prev-text');
+      if (!el) return;
+      if (!isTplFillPreviewOpen()) return;
+      const msg = buildTplFillPreviewMsg();
+      el.textContent = String(msg || '').trim() || 'ტექსტი ჯერ ცარიელია — შეავსე ველები';
+    }
+
     function bindTplFillEvents() {
       const box = $('tpl-fill-fields');
       if (!box || box.dataset.bound === '1') return;
@@ -6610,6 +6718,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         if (k === 'franchise' && pendingFill.draft.franchise === val) {
           pendingFill.draft.franchise = '';
           pick?.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+          updateTplFillPreview();
           return;
         }
         if (k === 'homeThird') pendingFill.draft.third = val;
@@ -6617,6 +6726,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         else if (k === 'introLang') pendingFill.draft.introLang = val;
         else pendingFill.draft[k] = val;
         pick?.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.val === val));
+        updateTplFillPreview();
       });
       box.addEventListener('input', e => {
         if (e.target.id === 'fill-property') {
@@ -6627,6 +6737,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         if (e.target.id === 'fill-car') pendingFill.draft.car = e.target.value || '';
         const inp = e.target.closest('[data-fill-inp]');
         if (inp) pendingFill.draft[inp.dataset.fillInp] = inp.value || '';
+        updateTplFillPreview();
       });
       box.addEventListener('change', e => {
         if (e.target.id === 'fill-electric') pendingFill.draft.electric = !!e.target.checked;
@@ -6637,6 +6748,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         }
         const sel = e.target.closest('[data-fill-inp]');
         if (sel && sel.tagName === 'SELECT') pendingFill.draft[sel.dataset.fillInp] = sel.value || '';
+        updateTplFillPreview();
       });
     }
 
@@ -6663,6 +6775,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (fields) fields.innerHTML = renderTplFillFields(id);
       $('tpl-fill-title').textContent = title;
       showTplFillErr('');
+      setTplFillPreviewOpen(false);
+      const prevText = $('tpl-fill-prev-text');
+      if (prevText) prevText.textContent = '';
       bindTplFillEvents();
       hideTemplatePicker();
       $('tpl-fill-modal')?.classList.remove('hide');
@@ -8515,6 +8630,10 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     $('send-modal').onclick = e => { if (e.target === $('send-modal')) closeSendModal(); };
     $('tpl-fill-go')?.addEventListener('click', e => { e.preventDefault(); confirmTplFill(); });
     $('tpl-fill-cancel')?.addEventListener('click', e => { e.preventDefault(); cancelTplFill(); });
+    $('tpl-fill-prev-toggle')?.addEventListener('click', e => {
+      e.preventDefault();
+      setTplFillPreviewOpen(!isTplFillPreviewOpen());
+    });
     $('tpl-fill-modal')?.addEventListener('click', e => { if (e.target === $('tpl-fill-modal')) cancelTplFill(); });
     $('tpl-picker-cancel').onclick = hideTemplatePicker;
     $('tpl-picker-edit')?.addEventListener('click', e => {
