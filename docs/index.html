@@ -13,16 +13,16 @@
   <meta http-equiv="Expires" content="0">
   <title>Cold Caller v102</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v349.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v349.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v350.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v350.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v349.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v350.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '349';
+    window.__CC_VER = '350';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -136,7 +136,7 @@
       display: flex;
       flex-direction: column;
       padding-top: 0;
-      padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom, 0px) + 24px);
+      padding-bottom: calc(var(--bar) + 24px);
     }
 
     .brand {
@@ -2495,14 +2495,10 @@
       bottom: 0;
       z-index: 200;
       padding: 12px 16px;
-      padding-bottom: calc(12px + constant(safe-area-inset-bottom));
-      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
       background: var(--bg);
       border-top: 1px solid rgba(77, 159, 255, 0.12);
-      /* visualViewport pin after rotate — prevents up/down jump on iOS */
-      transform: translate3d(0, var(--bar-shift, 0px), 0);
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
+      /* stable: no visualViewport transform — avoids up/down jump */
     }
     .bar .go {
       width: 100%;
@@ -2815,7 +2811,7 @@
   <div class="app">
     <header class="brand">
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v349</div>
+      <div class="ver" id="app-ver" title="განახლება">v350</div>
     </header>
 
     <div class="tabs">
@@ -8556,40 +8552,28 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       }
     }
 
-    /* iOS: after rotate, fixed bottom bar can jump — pin to visualViewport */
-    (function pinActionBar() {
+    /* Measure bottom bar height for content padding only — no viewport shift */
+    (function measureActionBar() {
       const root = document.documentElement;
       const bar = document.getElementById('action-bar');
       if (!bar) return;
-      let timers = [];
+      let t = 0;
       function measure() {
+        if (bar.classList.contains('hide')) return;
         const h = bar.offsetHeight;
         if (h > 0) root.style.setProperty('--bar', Math.ceil(h) + 'px');
-        const vv = window.visualViewport;
-        let shift = 0;
-        if (vv) {
-          /* Gap below visual viewport inside layout viewport — move bar up by that amount */
-          const gap = window.innerHeight - vv.height - vv.offsetTop;
-          shift = -Math.max(0, Math.round(gap));
-        }
-        root.style.setProperty('--bar-shift', shift + 'px');
       }
       function settle() {
         measure();
-        timers.forEach(clearTimeout);
-        timers = [50, 120, 300, 600, 1000].map(ms => setTimeout(measure, ms));
+        clearTimeout(t);
+        t = setTimeout(measure, 180);
       }
       window.addEventListener('resize', settle);
       window.addEventListener('orientationchange', settle);
       window.addEventListener('pageshow', settle);
-      if (window.visualViewport) {
-        visualViewport.addEventListener('resize', settle);
-        visualViewport.addEventListener('scroll', measure);
+      if (window.ResizeObserver) {
+        try { new ResizeObserver(measure).observe(bar); } catch (_) {}
       }
-      /* after Safari URL bar show/hide */
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible') settle();
-      });
       settle();
     })();
 
