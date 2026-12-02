@@ -25,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v370</title>
+  <title>Cold Caller v371</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v370.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v370.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v371.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v371.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v370.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v371.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '370';
+    window.__CC_VER = '371';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -163,6 +163,9 @@
       --focus-ring: rgba(77, 159, 255, 0.18);
       --toast-bg: rgba(28, 28, 32, 0.94);
       --toast-fg: #ffffff;
+      --menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --ghost-btn: rgba(255, 255, 255, 0.06);
+      --ghost-btn-2: rgba(255, 255, 255, 0.12);
     }
     html[data-theme="light"] {
       /* White page + dark-like blue chrome (ver / active tab / brand glow) */
@@ -213,6 +216,9 @@
       --focus-ring: rgba(11, 87, 208, 0.16);
       --toast-bg: rgba(17, 17, 19, 0.92);
       --toast-fg: #ffffff;
+      --menu-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --ghost-btn: #eef1f6;
+      --ghost-btn-2: #e4e9f1;
     }
     html {
       height: 100%;
@@ -861,7 +867,7 @@
       font-weight: 600;
       font-family: inherit;
       letter-spacing: 0.01em;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--menu-shadow);
       opacity: 0;
       pointer-events: none;
       transition: opacity .18s ease, transform .18s ease;
@@ -1186,8 +1192,8 @@
       font-family: inherit;
     }
     .tpl-ed-save-top {
-      border-color: rgba(52, 199, 89, 0.55);
-      background: rgba(52, 199, 89, 0.16);
+      border-color: #1faa52;
+      background: #25d366;
       color: #fff;
     }
     .tpl-ed-steps {
@@ -1371,15 +1377,15 @@
       margin: -6px -4px 0 0;
       border: 0;
       border-radius: 10px;
-      background: rgba(255,255,255,0.06);
-      color: #fff;
+      background: var(--ghost-btn);
+      color: var(--text);
       font-size: 22px;
       line-height: 1;
       font-family: inherit;
       cursor: pointer;
     }
     .tpl-field-name-x:active {
-      background: rgba(255,255,255,0.12);
+      background: var(--ghost-btn-2);
     }
     .tpl-field-name-box .tpl-ed-inp { margin: 0 0 12px; }
     .tpl-field-name-actions {
@@ -1391,7 +1397,7 @@
       min-height: 44px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06);
+      background: var(--ghost-btn);
       color: var(--text);
       font: inherit;
       font-weight: 600;
@@ -1592,7 +1598,7 @@
       flex: 0 0 auto;
       padding: 4px 8px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.06);
+      background: var(--ghost-btn);
       color: var(--dim);
       font-size: 11px;
       font-weight: 700;
@@ -1620,7 +1626,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       background: var(--elevated);
-      color: #fff;
+      color: var(--text);
       font-size: 15px;
       font-weight: 700;
       font-family: inherit;
@@ -1923,7 +1929,7 @@
       outline: none;
     }
     .tpl-ed-sms-card .lim-pick button.tpl-ed-lim-btn input:focus {
-      color: #fff;
+      color: var(--text);
     }
     .tpl-ed-sms-card .lim-pick button.tpl-ed-lim-add {
       border-style: dashed;
@@ -2276,7 +2282,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0,0,0,.45);
+      box-shadow: var(--menu-shadow);
     }
     .chat-dd-menu::before {
       content: "";
@@ -2874,7 +2880,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--bg);
-      color: #fff;
+      color: var(--red);
       font-size: 18px;
       font-weight: 700;
       font-family: inherit;
@@ -3091,6 +3097,104 @@
       line-height: 1.4;
     }
 
+    /* —— Light mode: fix dark-glass details that look wrong on white —— */
+    html[data-theme="light"] .tpl-field-name-box,
+    html[data-theme="light"] .tpl-field-place-box,
+    html[data-theme="light"] .tpl-field-swap-box,
+    html[data-theme="light"] .tpl-field-pick-box {
+      background: var(--surface);
+      box-shadow: var(--menu-shadow);
+    }
+    html[data-theme="light"] .tpl-ed-field-card {
+      background: var(--surface);
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .tpl-demo-chip,
+    html[data-theme="light"] .tpl-ed-step {
+      background: var(--soft-fill);
+      color: var(--dim);
+    }
+    html[data-theme="light"] .chat-dd-menu {
+      box-shadow: var(--menu-shadow);
+    }
+    html[data-theme="light"] .sms-saved-toast {
+      box-shadow: var(--menu-shadow);
+    }
+    html[data-theme="light"] .offer-check {
+      background: var(--surface);
+    }
+    html[data-theme="light"] .lim-pick button {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    html[data-theme="light"] .lim-pick button.on {
+      background: var(--chip-on-bg);
+      border-color: var(--chip-on-bd);
+      color: var(--chip-on-fg);
+    }
+    html[data-theme="light"] .tpl-cur-units button {
+      background: var(--surface);
+      color: var(--text);
+    }
+    html[data-theme="light"] .tpl-cur-units button.on {
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+      border-color: var(--chip-on-bd);
+    }
+    html[data-theme="light"] .lang-pick button {
+      background: var(--surface);
+      color: var(--text);
+    }
+    html[data-theme="light"] .lang-pick button.on {
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+      border-color: var(--chip-on-bd);
+    }
+    html[data-theme="light"] .bulk-channel {
+      background: var(--soft-fill);
+    }
+    html[data-theme="light"] .bulk-channel button {
+      color: var(--dim);
+    }
+    html[data-theme="light"] .bulk-channel button.on {
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+    }
+    html[data-theme="light"] .bulk-channel button.on[data-bulk-ch="wa"] {
+      background: #1faa52;
+      color: #fff;
+    }
+    html[data-theme="light"] .sms-text,
+    html[data-theme="light"] textarea.sms-edit {
+      background: var(--soft-fill);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    html[data-theme="light"] .num-list,
+    html[data-theme="light"] .sms-card,
+    html[data-theme="light"] .settings-card,
+    html[data-theme="light"] .tabs {
+      background: var(--surface);
+      border-color: var(--card-border);
+    }
+    html[data-theme="light"] .tools .tool-btns button:not(.red) {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .brand-settings {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .brand-settings.on {
+      background: var(--tab-on-bg);
+      color: var(--tab-on);
+      border-color: var(--tab-on-bd);
+    }
+
+
   </style>
 </head>
 <body>
@@ -3103,7 +3207,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v370</div>
+      <div class="ver" id="app-ver" title="განახლება">v371</div>
     </header>
 
     <div class="tabs">
@@ -3197,7 +3301,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v370</span>
+            <span id="settings-ver">v371</span>
           </div>
         </section>
       </div>
