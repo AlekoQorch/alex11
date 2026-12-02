@@ -25,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v360</title>
+  <title>Cold Caller v361</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v360.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v360.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v361.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v361.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v360.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v361.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '360';
+    window.__CC_VER = '361';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -159,47 +159,47 @@
       --card-border: #3c3c42;
     }
     html[data-theme="light"] {
-      --bg: #f9fafb;
+      --bg: #f7f8fa;
       --surface: #ffffff;
-      --line: #c5cad3;
-      --border: #c5cad3;
+      --line: #e6e8ec;
+      --border: #e0e3e8;
       --text: #181b1f;
-      --dim: #5c6570;
+      --dim: #6b7280;
       --blue: #1069da;
       --green: #1069da;
       --red: #d92d20;
       --bar: 80px;
       --brand-title: #181b1f;
       --tab-on: #0c4ea8;
-      --row-active: #e8f1fc;
+      --row-active: #eef4fc;
       --called-bg: rgba(22, 163, 74, 0.10);
       --called-bg-strong: rgba(22, 163, 74, 0.16);
-      --theme-meta: #f9fafb;
-      --brand-border: #c5cad3;
-      --brand-glow: rgba(16, 105, 218, 0.22);
-      --ver-fg: #5c6570;
+      --theme-meta: #f7f8fa;
+      --brand-border: #e0e3e8;
+      --brand-glow: rgba(16, 105, 218, 0.18);
+      --ver-fg: #6b7280;
       --ver-bg: #eef4fc;
-      --ver-bd: #d7e4f6;
-      --tab-on-bg: #e8f1fc;
-      --tab-on-bd: #c9dbf4;
-      --muted-2: #5c6570;
-      --muted-3: #8a929c;
+      --ver-bd: #dde7f5;
+      --tab-on-bg: #eef4fc;
+      --tab-on-bd: #d5e3f6;
+      --muted-2: #6b7280;
+      --muted-3: #9ca3af;
       --focus-muted: #181b1f;
-      --placeholder: #8a929c;
-      --overlay: rgba(24, 27, 31, 0.40);
-      --bar-border: #c5cad3;
+      --placeholder: #9ca3af;
+      --overlay: rgba(24, 27, 31, 0.36);
+      --bar-border: #e0e3e8;
       --cta-fg: #ffffff;
-      --switch-off: #d5d8de;
+      --switch-off: #d7dbe2;
       --elevated: #ffffff;
-      --card-shadow: 0 1px 2px rgba(24, 27, 31, 0.04);
+      --card-shadow: 0 1px 2px rgba(24, 27, 31, 0.04), 0 4px 14px rgba(24, 27, 31, 0.04);
       --soft-fill: #f3f4f6;
-      --soft-fill-2: #eef0f3;
+      --soft-fill-2: #eceef2;
       --chip-on-bg: #1069da;
       --chip-on-fg: #ffffff;
       --chip-on-bd: #0e5bc0;
       --chip-off-fg: #181b1f;
       --chip-off-bg: #f3f4f6;
-      --card-border: #c5cad3;
+      --card-border: #e0e3e8;
     }
     html {
       height: 100%;
@@ -3109,7 +3109,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v360</div>
+      <div class="ver" id="app-ver" title="განახლება">v361</div>
     </header>
 
     <div class="tabs">
@@ -3203,7 +3203,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v360</span>
+            <span id="settings-ver">v361</span>
           </div>
         </section>
       </div>
@@ -5778,7 +5778,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
         const cs = getComputedStyle(document.documentElement);
-        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#f9fafb' : '#0a1020'));
+        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#f7f8fa' : '#0a1020'));
       }
       const scheme = document.querySelector('meta[name="color-scheme"]');
       if (scheme) scheme.setAttribute('content', t);
