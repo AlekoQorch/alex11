@@ -389,6 +389,10 @@
       text-align: center;
       color: var(--dim);
     }
+    .num-mark:empty {
+      width: 0;
+      overflow: hidden;
+    }
     .num-row.called .num-mark { color: var(--green); }
     .num-row.on .num-mark { color: var(--blue); }
     .num-row-actions {
@@ -5944,7 +5948,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const row = document.createElement('div');
       row.className = 'num-row';
       const id = `ccn-${stamp}-${i}`;
-      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ნომერი"><span class="num-row-actions"><button type="button" class="row-sms" data-row-send="sms">${channelLabel('sms', 'SMS')}</button>${chatDropdownHtml(true)}</span><span class="num-mark"></span>`;
+      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ნომერი"><span class="num-mark"></span><span class="num-row-actions"><button type="button" class="row-sms" data-row-send="sms">${channelLabel('sms', 'SMS')}</button>${chatDropdownHtml(true)}</span>`;
       return row;
     }
 
