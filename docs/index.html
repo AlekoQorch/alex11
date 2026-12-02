@@ -22,18 +22,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v354</title>
+  <title>Cold Caller v355</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v354.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v354.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v355.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v355.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v354.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v355.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '354';
+    window.__CC_VER = '355';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -219,12 +219,17 @@
       border: none;
       background: none;
       border-radius: 0;
-      font-family: "Outfit", -apple-system, sans-serif;
+      /* system first: Outfit can look soft/glow-y on iOS PWA */
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Outfit", sans-serif;
       font-size: clamp(24px, 6.5vw, 30px);
       font-weight: 800;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.02em;
       line-height: 1.1;
       color: var(--brand-title);
+      text-shadow: none;
+      filter: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
     .brand .ver {
       display: inline-block;
@@ -2941,7 +2946,8 @@
 
     .brand-settings {
       position: absolute;
-      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      /* align with title row, not status/Dynamic Island */
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
       right: 14px;
       z-index: 3;
       width: 36px;
@@ -2949,11 +2955,14 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--surface);
-      color: var(--dim);
+      color: var(--text);
       display: grid;
       place-items: center;
       padding: 0;
       cursor: pointer;
+      -webkit-font-smoothing: antialiased;
+      filter: none;
+      opacity: 1;
     }
     .brand-settings svg { width: 18px; height: 18px; display: block; }
     .brand-settings:active { transform: scale(0.96); }
@@ -3056,7 +3065,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v354</div>
+      <div class="ver" id="app-ver" title="განახლება">v355</div>
     </header>
 
     <div class="tabs">
@@ -3150,7 +3159,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v354</span>
+            <span id="settings-ver">v355</span>
           </div>
         </section>
       </div>
