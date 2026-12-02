@@ -25,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v373</title>
+  <title>Cold Caller v374</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v373.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v373.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v374.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v374.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v373.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v374.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '373';
+    window.__CC_VER = '374';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -166,59 +166,71 @@
       --menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       --ghost-btn: rgba(255, 255, 255, 0.06);
       --ghost-btn-2: rgba(255, 255, 255, 0.12);
+      --input-bg: var(--surface);
+      --btn-secondary-bg: var(--surface);
+      --btn-secondary-fg: var(--text);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
     html[data-theme="light"] {
-      /* Invert elevation: open white behind, darker panels in front */
-      --bg: #ffffff;
-      --surface: #eef1f6;
-      --line: #dde2ea;
-      --border: #d0d6e0;
-      --text: #111318;
-      --dim: #5c6678;
+      /* Apple-style light: soft grouped bg, white elevated surfaces */
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --line: #e5e5ea;
+      --border: #d1d1d6;
+      --text: #1c1c1e;
+      --dim: #8e8e93;
       --blue: #305CDE;
       --green: #305CDE;
-      --red: #d92d20;
+      --red: #ff3b30;
       --bar: 80px;
-      --brand-title: #0f172a;
+      --brand-title: #1c1c1e;
       --tab-on: #305CDE;
-      --row-active: #e4ebf7;
-      --called-bg: rgba(22, 163, 74, 0.12);
-      --called-bg-strong: rgba(22, 163, 74, 0.18);
-      --theme-meta: #ffffff;
-      --brand-border: rgba(48, 92, 222, 0.14);
-      --brand-glow: rgba(48, 92, 222, 0.28);
+      --row-active: #eef2ff;
+      --called-bg: rgba(52, 199, 89, 0.12);
+      --called-bg-strong: rgba(52, 199, 89, 0.18);
+      --theme-meta: #f2f2f7;
+      --brand-border: rgba(60, 60, 67, 0.12);
+      --brand-glow: rgba(48, 92, 222, 0.22);
       --ver-fg: #305CDE;
-      --ver-bg: rgba(48, 92, 222, 0.10);
-      --ver-bd: rgba(48, 92, 222, 0.22);
-      --tab-on-bg: rgba(48, 92, 222, 0.14);
-      --tab-on-bd: rgba(48, 92, 222, 0.30);
-      --muted-2: #5c6678;
-      --muted-3: #8b95a8;
-      --focus-muted: #0f172a;
-      --placeholder: #8b95a8;
-      --overlay: rgba(15, 23, 42, 0.40);
-      --bar-border: rgba(48, 92, 222, 0.14);
+      --ver-bg: rgba(48, 92, 222, 0.08);
+      --ver-bd: rgba(48, 92, 222, 0.18);
+      --tab-on-bg: #ffffff;
+      --tab-on-bd: rgba(60, 60, 67, 0.08);
+      --muted-2: #636366;
+      --muted-3: #8e8e93;
+      --focus-muted: #1c1c1e;
+      --placeholder: #aeaeb2;
+      --overlay: rgba(0, 0, 0, 0.32);
+      --bar-border: rgba(60, 60, 67, 0.12);
       --cta-fg: #ffffff;
-      --switch-off: #c5ccd8;
-      --elevated: #e8ecf3;
-      --card-shadow: none;
-      --soft-fill: #e4e9f1;
-      --soft-fill-2: #dce2ec;
+      --switch-off: #e5e5ea;
+      --elevated: #ffffff;
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+      --soft-fill: #f2f2f7;
+      --soft-fill-2: #e5e5ea;
       --chip-on-bg: #305CDE;
       --chip-on-fg: #ffffff;
       --chip-on-bd: #2749B8;
-      --chip-off-fg: #111318;
-      --chip-off-bg: #e4e9f1;
-      --card-border: #d0d6e0;
-      --accent-soft: rgba(48, 92, 222, 0.12);
-      --accent-soft-2: rgba(48, 92, 222, 0.07);
+      --chip-off-fg: #1c1c1e;
+      --chip-off-bg: #f2f2f7;
+      --card-border: rgba(60, 60, 67, 0.12);
+      --accent-soft: rgba(48, 92, 222, 0.10);
+      --accent-soft-2: rgba(48, 92, 222, 0.06);
       --focus-bd: #305CDE;
-      --focus-ring: rgba(48, 92, 222, 0.16);
-      --toast-bg: rgba(17, 17, 19, 0.92);
+      --focus-ring: rgba(48, 92, 222, 0.18);
+      --toast-bg: rgba(28, 28, 30, 0.92);
       --toast-fg: #ffffff;
-      --menu-shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
-      --ghost-btn: #e4e9f1;
-      --ghost-btn-2: #dce2ec;
+      --menu-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+      --ghost-btn: #f2f2f7;
+      --ghost-btn-2: #e5e5ea;
+      --input-bg: #ffffff;
+      --btn-secondary-bg: #ffffff;
+      --btn-secondary-fg: #1c1c1e;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
     html {
       height: 100%;
@@ -304,28 +316,30 @@
     .tabs {
       display: flex;
       margin: 0 16px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 4px;
-      box-shadow: var(--card-shadow);
+      background: var(--soft-fill-2);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 3px;
+      box-shadow: none;
     }
     .tabs button {
       flex: 1;
       border: none;
-      background: none;
+      background: transparent;
       color: var(--dim);
       font-size: 13px;
+      font-weight: 600;
       font-family: inherit;
       padding: 10px 2px;
       border-radius: 9px;
-      transition: background .12s ease, color .12s ease;
+      transition: background .14s ease, color .14s ease, box-shadow .14s ease;
     }
+    .tabs button:active { opacity: 0.85; }
     .tabs button.on {
       background: var(--tab-on-bg);
       color: var(--tab-on);
       font-weight: 700;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), inset 0 0 0 1px var(--tab-on-bd);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
     }
 
     .body {
@@ -348,13 +362,23 @@
 
     textarea, input {
       width: 100%;
-      background: var(--surface);
+      background: var(--input-bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       padding: 14px;
       color: var(--text);
       font-size: 16px;
       font-family: inherit;
+      transition: border-color .12s ease, box-shadow .12s ease;
+    }
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: var(--focus-bd);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    .num-inp:focus {
+      box-shadow: none !important;
+      border: none !important;
     }
     textarea {
       min-height: 160px;
@@ -494,31 +518,38 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: var(--surface);
+      background: var(--btn-secondary-bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
+      border-radius: var(--radius-sm);
+      color: var(--btn-secondary-fg);
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       line-height: 1;
       padding: 8px 12px;
-      box-shadow: var(--card-shadow);
+      box-shadow: none;
       cursor: pointer;
+      transition: background .12s ease, transform .1s ease, opacity .12s ease;
     }
     .tools .tool-btns button:active,
     .tools > button.red:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
+      opacity: 0.9;
     }
     .tools .tool-btns button.red,
     .tools > button.red {
       color: var(--red);
-      border-color: color-mix(in srgb, var(--red) 28%, var(--border));
+      border-color: color-mix(in srgb, var(--red) 22%, var(--border));
       background: color-mix(in srgb, var(--red) 8%, var(--surface));
       box-shadow: none;
     }
     .tools .tool-btns button:not(.red) {
       color: var(--text);
+    }
+    .tools .tool-btns button:disabled,
+    .tools > button.red:disabled {
+      opacity: 0.4;
+      pointer-events: none;
     }
 
     .row {
@@ -663,9 +694,10 @@
       position: relative;
       background: var(--surface);
       border: 1px solid var(--card-border);
-      border-radius: 14px;
+      border-radius: var(--radius-lg);
       padding: 15px;
       margin-bottom: 14px;
+      box-shadow: var(--card-shadow);
     }
     .sms-card-head {
       position: relative;
@@ -2685,14 +2717,18 @@
       width: 100%;
       padding: 16px;
       border: none;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--green);
       color: var(--cta-fg);
       font-size: 17px;
       font-weight: 700;
       font-family: inherit;
       letter-spacing: -0.01em;
+      box-shadow: 0 1px 2px rgba(48, 92, 222, 0.25);
+      transition: transform .1s ease, opacity .12s ease, filter .12s ease;
     }
+    .bar .go:active { transform: scale(0.985); filter: brightness(0.96); }
+    .bar .go:disabled { opacity: 0.45; pointer-events: none; box-shadow: none; }
     .bar .stop {
       width: 100%;
       padding: 14px;
@@ -2726,13 +2762,15 @@
       margin-top: 8px;
       padding: 14px;
       border: none;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       background: var(--green);
       color: var(--cta-fg);
       font-size: 16px;
       font-weight: 600;
       font-family: inherit;
+      transition: transform .1s ease, filter .12s ease;
     }
+    .box .go:active { transform: scale(0.985); filter: brightness(0.96); }
     .box .tpl-btn {
       width: 100%;
       margin-top: 8px;
@@ -2931,7 +2969,20 @@
     .box .go.btn-sms { background: var(--blue); color: #fff; }
     .box .go.btn-wa { background: #25d366; color: #fff; }
     .box .go.btn-viber { background: #7360f2; color: #fff; }
-    .box .skip { width: 100%; margin-top: 8px; padding: 13px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--dim); font-size: 15px; font-family: inherit; }
+    .box .skip {
+      width: 100%;
+      margin-top: 8px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--btn-secondary-bg);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background .12s ease, transform .1s ease;
+    }
+    .box .skip:active { transform: scale(0.98); background: var(--soft-fill); }
     .box p { font-size: 14px; color: var(--dim); margin: 8px 0 16px; line-height: 1.5; }
     .box-wide { max-width: 340px; text-align: left; }
     .box-wide .num { text-align: center; }
@@ -3097,73 +3148,24 @@
       line-height: 1.4;
     }
 
-    /* —— Light mode: fix dark-glass details that look wrong on white —— */
-    html[data-theme="light"] .tpl-field-name-box,
-    html[data-theme="light"] .tpl-field-place-box,
-    html[data-theme="light"] .tpl-field-swap-box,
-    html[data-theme="light"] .tpl-field-pick-box {
-      background: var(--surface);
-      box-shadow: var(--menu-shadow);
+    /* —— Apple light mode component polish —— */
+    html[data-theme="light"] .tabs {
+      background: var(--soft-fill-2);
+      border: none;
+      box-shadow: none;
     }
-    html[data-theme="light"] .tpl-ed-field-card {
-      background: var(--surface);
-      border-color: var(--border);
+    html[data-theme="light"] .tabs button.on {
+      background: #ffffff;
+      color: var(--tab-on);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
     }
-    html[data-theme="light"] .tpl-demo-chip,
-    html[data-theme="light"] .tpl-ed-step {
-      background: var(--soft-fill);
-      color: var(--dim);
-    }
-    html[data-theme="light"] .chat-dd-menu {
-      box-shadow: var(--menu-shadow);
-    }
-    html[data-theme="light"] .sms-saved-toast {
-      box-shadow: var(--menu-shadow);
-    }
-    html[data-theme="light"] .offer-check {
-      background: var(--surface);
-    }
-    html[data-theme="light"] .lim-pick button {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    html[data-theme="light"] .lim-pick button.on {
-      background: var(--chip-on-bg);
-      border-color: var(--chip-on-bd);
-      color: var(--chip-on-fg);
-    }
-    html[data-theme="light"] .tpl-cur-units button {
-      background: var(--surface);
-      color: var(--text);
-    }
-    html[data-theme="light"] .tpl-cur-units button.on {
-      background: var(--chip-on-bg);
-      color: var(--chip-on-fg);
-      border-color: var(--chip-on-bd);
-    }
-    html[data-theme="light"] .lang-pick button {
-      background: var(--surface);
-      color: var(--text);
-    }
-    html[data-theme="light"] .lang-pick button.on {
-      background: var(--chip-on-bg);
-      color: var(--chip-on-fg);
-      border-color: var(--chip-on-bd);
-    }
-    html[data-theme="light"] .bulk-channel {
-      background: var(--soft-fill);
-    }
-    html[data-theme="light"] .bulk-channel button {
-      color: var(--dim);
-    }
-    html[data-theme="light"] .bulk-channel button.on {
-      background: var(--chip-on-bg);
-      color: var(--chip-on-fg);
-    }
-    html[data-theme="light"] .bulk-channel button.on[data-bulk-ch="wa"] {
-      background: #1faa52;
-      color: #fff;
+    html[data-theme="light"] .num-list,
+    html[data-theme="light"] .sms-card,
+    html[data-theme="light"] .settings-card,
+    html[data-theme="light"] .box {
+      background: #ffffff;
+      border-color: var(--card-border);
+      box-shadow: var(--card-shadow);
     }
     html[data-theme="light"] .sms-text,
     html[data-theme="light"] textarea.sms-edit {
@@ -3171,27 +3173,151 @@
       border-color: var(--border);
       color: var(--text);
     }
-    html[data-theme="light"] .num-list,
-    html[data-theme="light"] .sms-card,
-    html[data-theme="light"] .settings-card,
-    html[data-theme="light"] .tabs {
-      background: var(--surface);
-      border-color: var(--card-border);
-    }
-    html[data-theme="light"] .tools .tool-btns button:not(.red) {
-      background: var(--surface);
+    html[data-theme="light"] .lim-pick button,
+    html[data-theme="light"] .tpl-cur-units button,
+    html[data-theme="light"] .lang-pick button {
+      background: var(--soft-fill);
+      border-color: var(--border);
       color: var(--text);
+    }
+    html[data-theme="light"] .lim-pick button.on,
+    html[data-theme="light"] .tpl-cur-units button.on,
+    html[data-theme="light"] .lang-pick button.on {
+      background: var(--chip-on-bg);
+      border-color: var(--chip-on-bd);
+      color: var(--chip-on-fg);
+    }
+    html[data-theme="light"] .bulk-channel {
+      background: var(--soft-fill);
       border-color: var(--border);
     }
+    html[data-theme="light"] .bulk-channel button {
+      color: var(--dim);
+      font-weight: 600;
+    }
+    html[data-theme="light"] .bulk-channel button.on {
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+    }
+    html[data-theme="light"] .bulk-channel button.on[data-bulk-ch="wa"] {
+      background: #34c759;
+      color: #fff;
+    }
+    html[data-theme="light"] .offer-check {
+      background: var(--soft-fill);
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .offer-check:has(input:checked) {
+      background: var(--accent-soft);
+      border-color: var(--tab-on-bd);
+    }
+    html[data-theme="light"] .tools .tool-btns button:not(.red),
     html[data-theme="light"] .brand-settings {
-      background: var(--surface);
+      background: #ffffff;
       color: var(--text);
       border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
     html[data-theme="light"] .brand-settings.on {
-      background: var(--tab-on-bg);
-      color: var(--tab-on);
-      border-color: var(--tab-on-bd);
+      background: var(--accent-soft);
+      color: var(--blue);
+      border-color: var(--ver-bd);
+    }
+    html[data-theme="light"] .sms-add-btn {
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      color: var(--blue);
+      box-shadow: none;
+    }
+    html[data-theme="light"] .sms-add-btn:active {
+      background: var(--soft-fill);
+    }
+    html[data-theme="light"] .settings-actions button {
+      background: #ffffff;
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .settings-actions button:active {
+      background: var(--soft-fill);
+    }
+    html[data-theme="light"] .settings-actions button.danger {
+      color: var(--red);
+      background: rgba(255, 59, 48, 0.06);
+      border-color: rgba(255, 59, 48, 0.22);
+    }
+    html[data-theme="light"] .theme-toggle {
+      background: var(--soft-fill-2);
+      border: none;
+    }
+    html[data-theme="light"] .theme-toggle button.on {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+    html[data-theme="light"] .bar {
+      background: rgba(242, 242, 247, 0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-top-color: rgba(60, 60, 67, 0.12);
+    }
+    html[data-theme="light"] .brand {
+      background: var(--bg);
+    }
+    html[data-theme="light"] .tpl-field-name-box,
+    html[data-theme="light"] .tpl-field-place-box,
+    html[data-theme="light"] .tpl-field-swap-box,
+    html[data-theme="light"] .tpl-field-pick-box {
+      background: #ffffff;
+      box-shadow: var(--menu-shadow);
+      border: 1px solid var(--card-border);
+    }
+    html[data-theme="light"] .tpl-ed-field-card {
+      background: #ffffff;
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .tpl-demo-chip,
+    html[data-theme="light"] .tpl-ed-step {
+      background: var(--soft-fill);
+      color: var(--dim);
+    }
+    html[data-theme="light"] .tpl-ed-step.on {
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+      border-color: var(--chip-on-bd);
+    }
+    html[data-theme="light"] .chat-dd-menu {
+      background: #ffffff;
+      box-shadow: var(--menu-shadow);
+      border-color: var(--card-border);
+    }
+    html[data-theme="light"] .sms-saved-toast {
+      box-shadow: var(--menu-shadow);
+    }
+    html[data-theme="light"] .empty {
+      color: var(--dim);
+    }
+    html[data-theme="light"] .field-label {
+      color: var(--muted-2);
+      font-weight: 600;
+    }
+    html[data-theme="light"] .sms-hint {
+      color: var(--dim);
+    }
+    html[data-theme="light"] #status {
+      color: var(--dim);
+    }
+    html[data-theme="light"] .box .lbl {
+      color: var(--dim);
+    }
+    html[data-theme="light"] .box .num {
+      color: var(--text);
+    }
+    html[data-theme="light"] .tpl-picker-del {
+      color: var(--red);
+      background: rgba(255, 59, 48, 0.06);
+      border-color: rgba(255, 59, 48, 0.22);
+    }
+    html[data-theme="light"] .bar .stop {
+      background: #ffffff;
     }
 
 
@@ -3207,7 +3333,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v373</div>
+      <div class="ver" id="app-ver" title="განახლება">v374</div>
     </header>
 
     <div class="tabs">
@@ -3301,7 +3427,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v373</span>
+            <span id="settings-ver">v374</span>
           </div>
         </section>
       </div>
@@ -5867,7 +5993,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
         const cs = getComputedStyle(document.documentElement);
-        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#ffffff' : '#0a1020'));
+        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#f2f2f7' : '#0a1020'));
       }
       const scheme = document.querySelector('meta[name="color-scheme"]');
       if (scheme) scheme.setAttribute('content', t);
