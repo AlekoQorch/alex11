@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v375</title>
+  <title>Cold Caller v376</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v375.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v375.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v376.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v376.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v375.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v376.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '375';
+    window.__CC_VER = '376';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1390,9 +1390,9 @@
     .tpl-ed-caret-hint {
       margin: 8px 0 0;
       padding: 8px 10px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       background: var(--accent-soft-2);
-      color: #9ec4ef;
+      color: var(--blue);
       font-size: 12px;
       line-height: 1.35;
       word-break: break-word;
@@ -1405,7 +1405,7 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      background: rgba(0, 0, 0, 0.72);
+      background: var(--overlay);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
@@ -1469,9 +1469,9 @@
       cursor: pointer;
     }
     .tpl-field-name-actions .ok {
-      background: #2f6fed;
-      border-color: #2f6fed;
-      color: #fff;
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
     }
     .tpl-field-swap-box {
       width: min(100%, 420px);
@@ -1615,18 +1615,18 @@
     .tpl-field-place-actions button {
       flex: 1;
       min-height: 44px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.06);
-      color: var(--text);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--btn-secondary-bd, var(--border));
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-fg);
       font: inherit;
       font-weight: 600;
       cursor: pointer;
     }
     .tpl-field-place-actions .ok {
-      background: #2f6fed;
-      border-color: #2f6fed;
-      color: #fff;
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
     }
     .tpl-ed-tokens {
       display: flex;
@@ -1637,10 +1637,10 @@
     .tpl-ed-tokens:empty { display: none; }
     .tpl-ed-token {
       padding: 7px 10px;
-      border: 1px solid rgba(77, 159, 255, 0.35);
+      border: 1px solid var(--ver-bd);
       border-radius: 999px;
       background: var(--accent-soft);
-      color: #cfe3ff;
+      color: var(--blue);
       font-size: 12px;
       font-weight: 600;
       font-family: inherit;
@@ -1650,8 +1650,8 @@
       margin: 0 0 12px;
       padding: 12px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius-md);
+      background: var(--soft-fill);
     }
     .tpl-ed-field-card-top {
       display: flex;
@@ -1760,9 +1760,9 @@
       pointer-events: none;
       user-select: none;
       padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.06);
-      background: rgba(0,0,0,0.28);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--soft-fill);
     }
     .tpl-demo-label {
       display: block;
@@ -1833,7 +1833,7 @@
       width: 42px;
       height: 24px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.14);
+      background: var(--switch-off);
       position: relative;
     }
     .tpl-demo-switch::after {
@@ -1847,7 +1847,7 @@
       background: #fff;
     }
     .tpl-demo-switch.on {
-      background: #2f6fed;
+      background: var(--blue);
     }
     .tpl-demo-switch.on::after {
       left: auto;
@@ -2922,10 +2922,10 @@
       width: fit-content;
       max-width: 100%;
       margin: 0 auto 12px;
-      border: 1px solid rgba(77, 159, 255, 0.35);
+      border: 1px solid var(--ver-bd);
       border-radius: 999px;
-      background: rgba(77, 159, 255, 0.10);
-      color: #6B8AEF;
+      background: var(--accent-soft);
+      color: var(--blue);
       font-size: 12px;
       font-weight: 600;
       font-family: inherit;
@@ -2937,9 +2937,9 @@
     }
     .tpl-picker-edit:active { transform: scale(0.98); }
     .tpl-picker-edit.on {
-      border-color: rgba(110, 231, 183, 0.45);
-      background: rgba(110, 231, 183, 0.12);
-      color: var(--green);
+      border-color: rgba(52, 199, 89, 0.45);
+      background: rgba(52, 199, 89, 0.12);
+      color: #1a7f3c;
     }
     .tpl-picker-row {
       display: flex;
@@ -2981,8 +2981,8 @@
       margin-top: 8px;
       padding: 8px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.18);
+      border-radius: var(--radius-md);
+      background: var(--soft-fill);
     }
     .tpl-picker-add-list .tpl-add-item {
       width: 100%;
@@ -3561,6 +3561,79 @@
     }
 
 
+
+    /* Audit follow-up: chips, micro-actions, nested editor chrome */
+    html[data-theme="light"] .tpl-chip {
+      background: rgba(255, 179, 0, 0.16);
+      border-color: rgba(199, 130, 0, 0.35);
+      color: #9a6700;
+    }
+    html[data-theme="light"] .tpl-chip.unnamed {
+      background: rgba(255, 59, 48, 0.10);
+      border-color: rgba(255, 59, 48, 0.28);
+      color: #c9342a;
+    }
+    html[data-theme="light"] .tpl-ed-caret-hint {
+      color: var(--blue);
+      background: var(--accent-soft);
+    }
+    html[data-theme="light"] .tpl-ed-token {
+      color: var(--blue);
+      background: var(--accent-soft);
+      border-color: var(--ver-bd);
+    }
+    html[data-theme="light"] .tpl-pick-demo {
+      background: var(--soft-fill);
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .tpl-picker-edit {
+      color: var(--blue);
+      background: var(--accent-soft);
+      border-color: var(--ver-bd);
+    }
+    html[data-theme="light"] .tpl-picker-add-list {
+      background: var(--soft-fill);
+    }
+    html[data-theme="light"] .tpl-picker-add-list .tpl-add-item {
+      background: #ffffff;
+    }
+    html[data-theme="light"] .sms-card .sms-copy-btn,
+    html[data-theme="light"] .sms-card .sms-edit-btn,
+    html[data-theme="light"] .sms-struct-btn {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--muted-2);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    html[data-theme="light"] .sms-card-head .sms-del-btn {
+      background: var(--btn-danger-bg);
+      border-color: var(--btn-danger-bd);
+      color: var(--btn-danger-fg);
+    }
+    html[data-theme="light"] .sms-card-head .sms-pin-btn {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--muted-2);
+    }
+    html[data-theme="light"] .sms-card-head .sms-pin-btn.on {
+      background: rgba(255, 204, 0, 0.16);
+      border-color: rgba(199, 150, 0, 0.35);
+      color: #9a6700;
+    }
+    html[data-theme="light"] .tpl-field-name-actions button:not(.ok),
+    html[data-theme="light"] .tpl-field-place-actions button:not(.ok) {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    html[data-theme="light"] .chat-dd.open .chat-dd-toggle {
+      border-color: rgba(0, 0, 0, 0.12) !important;
+    }
+    html[data-theme="light"] .tpl-ed-title-h3:focus,
+    html[data-theme="light"] .tpl-ed-sms-card .field-label.tpl-ed-label-inp:focus {
+      background: var(--accent-soft-2);
+    }
+
   </style>
 </head>
 <body>
@@ -3573,7 +3646,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v375</div>
+      <div class="ver" id="app-ver" title="განახლება">v376</div>
     </header>
 
     <div class="tabs">
@@ -3667,7 +3740,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v375</span>
+            <span id="settings-ver">v376</span>
           </div>
         </section>
       </div>
