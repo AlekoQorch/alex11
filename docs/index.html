@@ -3,8 +3,12 @@
 <script>
   (function () {
     try {
-      var t = localStorage.getItem('cc_theme');
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q === 'light' || q === 'dark') ? q : localStorage.getItem('cc_theme');
       var theme = (t === 'light' || t === 'dark') ? t : 'dark';
+      if (q === 'light' || q === 'dark') {
+        try { localStorage.setItem('cc_theme', theme); } catch (err) {}
+      }
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.style.colorScheme = theme;
     } catch (e) {
@@ -25,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v375</title>
+  <title>Cold Caller v376</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v375.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v375.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v376.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v376.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v375.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v376.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '375';
+    window.__CC_VER = '376';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3333,7 +3337,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v375</div>
+      <div class="ver" id="app-ver" title="განახლება">v376</div>
     </header>
 
     <div class="tabs">
@@ -3427,7 +3431,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v375</span>
+            <span id="settings-ver">v376</span>
           </div>
         </section>
       </div>
