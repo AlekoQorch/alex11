@@ -4,9 +4,12 @@
   (function () {
     try {
       var t = localStorage.getItem('cc_theme');
-      document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark');
+      var theme = (t === 'light' || t === 'dark') ? t : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.colorScheme = theme;
     } catch (e) {
       document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.style.colorScheme = 'dark';
     }
   })();
 </script>
@@ -22,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v354</title>
+  <title>Cold Caller v356</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v354.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v354.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v356.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v356.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v354.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v356.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '354';
+    window.__CC_VER = '356';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -136,31 +139,55 @@
       --ver-bd: rgba(77, 159, 255, 0.16);
       --tab-on-bg: rgba(77, 159, 255, 0.18);
       --tab-on-bd: rgba(126, 214, 255, 0.14);
+      --muted-2: #7a7a82;
+      --muted-3: #55555c;
+      --focus-muted: #c8c8ce;
+      --placeholder: #666666;
+      --overlay: rgba(0, 0, 0, 0.72);
+      --bar-border: rgba(77, 159, 255, 0.12);
+      --cta-fg: #000000;
+      --switch-off: #3a3a40;
+      --elevated: #1c1c1f;
+      --card-shadow: none;
+      --soft-fill: rgba(255, 255, 255, 0.04);
+      --soft-fill-2: rgba(255, 255, 255, 0.06);
     }
     html[data-theme="light"] {
-      --bg: #f3f5f8;
+      --bg: #eef2f7;
       --surface: #ffffff;
-      --line: #e6e9ef;
-      --border: #d5dae3;
-      --text: #16181d;
-      --dim: #667085;
-      --blue: #2b7fff;
-      --green: #2b7fff;
-      --red: #e11d48;
+      --line: #e2e8f0;
+      --border: #cfd8e3;
+      --text: #0f172a;
+      --dim: #64748b;
+      --blue: #2563eb;
+      --green: #2563eb;
+      --red: #dc2626;
       --bar: 80px;
-      --brand-title: #0f172a;
-      --tab-on: #0b3a75;
-      --row-active: #e8f1ff;
-      --called-bg: rgba(22, 163, 74, 0.12);
-      --called-bg-strong: rgba(22, 163, 74, 0.18);
-      --theme-meta: #f3f5f8;
-      --brand-border: rgba(15, 23, 42, 0.08);
-      --brand-glow: rgba(43, 127, 255, 0.35);
-      --ver-fg: rgba(15, 23, 42, 0.55);
-      --ver-bg: rgba(43, 127, 255, 0.08);
-      --ver-bd: rgba(43, 127, 255, 0.18);
-      --tab-on-bg: rgba(43, 127, 255, 0.12);
-      --tab-on-bd: rgba(43, 127, 255, 0.22);
+      --brand-title: #0b1220;
+      --tab-on: #1e3a8a;
+      --row-active: #dbeafe;
+      --called-bg: rgba(22, 163, 74, 0.11);
+      --called-bg-strong: rgba(22, 163, 74, 0.17);
+      --theme-meta: #eef2f7;
+      --brand-border: rgba(15, 23, 42, 0.07);
+      --brand-glow: rgba(37, 99, 235, 0.28);
+      --ver-fg: #475569;
+      --ver-bg: rgba(37, 99, 235, 0.08);
+      --ver-bd: rgba(37, 99, 235, 0.18);
+      --tab-on-bg: #dbeafe;
+      --tab-on-bd: rgba(37, 99, 235, 0.28);
+      --muted-2: #64748b;
+      --muted-3: #94a3b8;
+      --focus-muted: #0f172a;
+      --placeholder: #94a3b8;
+      --overlay: rgba(15, 23, 42, 0.42);
+      --bar-border: rgba(37, 99, 235, 0.14);
+      --cta-fg: #ffffff;
+      --switch-off: #cbd5e1;
+      --elevated: #ffffff;
+      --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px rgba(15, 23, 42, 0.06);
+      --soft-fill: rgba(15, 23, 42, 0.03);
+      --soft-fill-2: rgba(15, 23, 42, 0.05);
     }
     html {
       height: 100%;
@@ -192,8 +219,8 @@
       position: relative;
       overflow: hidden;
       margin: 0 0 12px;
-      /* Background goes under Dynamic Island; title starts below it */
-      padding: calc(env(safe-area-inset-top, 0px) + 12px) 20px 14px;
+      /* Sit below Dynamic Island / iOS status blur band */
+      padding: calc(env(safe-area-inset-top, 0px) + 28px) 20px 16px;
       text-align: center;
       background: var(--bg);
       border-bottom: 1px solid var(--brand-border);
@@ -219,12 +246,15 @@
       border: none;
       background: none;
       border-radius: 0;
-      font-family: "Outfit", -apple-system, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Outfit", sans-serif;
       font-size: clamp(24px, 6.5vw, 30px);
       font-weight: 800;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.02em;
       line-height: 1.1;
       color: var(--brand-title);
+      text-shadow: none;
+      filter: none;
+      -webkit-font-smoothing: antialiased;
     }
     .brand .ver {
       display: inline-block;
@@ -247,6 +277,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 4px;
+      box-shadow: var(--card-shadow);
     }
     .tabs button {
       flex: 1;
@@ -300,7 +331,7 @@
       resize: vertical;
     }
     textarea:disabled { opacity: 0.55; }
-    textarea::placeholder, input::placeholder { color: #666; }
+    textarea::placeholder, input::placeholder { color: var(--placeholder); }
     input:not(.num-inp) { margin-bottom: 10px; }
 
     .num-list {
@@ -309,6 +340,7 @@
       border-radius: 14px;
       overflow: hidden;
       margin-bottom: 16px;
+      box-shadow: var(--card-shadow);
     }
     .num-row {
       display: flex;
@@ -607,7 +639,7 @@
       font-size: 12px;
       font-weight: 500;
       line-height: 1.2;
-      color: #7a7a82;
+      color: var(--muted-2);
       font-family: ui-monospace, "SF Mono", "Menlo", "Cascadia Mono", "Roboto Mono", monospace;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;
@@ -622,21 +654,21 @@
       appearance: none;
     }
     .sms-to::placeholder {
-      color: #55555c;
+      color: var(--muted-3);
       font-family: inherit;
       font-weight: 400;
       letter-spacing: 0;
       opacity: 1;
     }
     .sms-to.is-empty {
-      color: #55555c;
+      color: var(--muted-3);
       font-family: inherit;
       font-weight: 400;
       letter-spacing: 0;
       font-variant-numeric: normal;
     }
     .sms-to:focus {
-      color: #c8c8ce;
+      color: var(--focus-muted);
     }
     .sms-card h3 {
       font-size: 15px;
@@ -863,7 +895,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--bg);
-      color: #fff;
+      color: var(--text);
       font-size: 14px;
       font-weight: 700;
       font-family: inherit;
@@ -1103,7 +1135,7 @@
       align-items: center;
       gap: 6px;
       padding: 12px 12px 14px;
-      background: #0b0b0d;
+      background: var(--bg);
       /* overflow-x:auto ჭრის ღილაკების ქვედა რკალს — აქ არ გვჭირდება */
     }
     .tpl-ed-step {
@@ -1253,7 +1285,7 @@
       padding: 18px 16px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: #1c1c1f;
+      background: var(--elevated);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
     .tpl-field-name-head {
@@ -1326,7 +1358,7 @@
       padding: 14px 12px 22px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #141416;
+      background: var(--elevated);
       -webkit-user-select: none;
       user-select: none;
       touch-action: none;
@@ -1421,7 +1453,7 @@
       padding: 16px 14px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: #1c1c1f;
+      background: var(--elevated);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
     .tpl-field-place-head {
@@ -1527,7 +1559,7 @@
       padding: 14px;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: #1a1a1d;
+      background: var(--elevated);
       color: #fff;
       font-size: 15px;
       font-weight: 700;
@@ -1556,7 +1588,7 @@
       padding: 14px;
       border: 1px solid var(--border);
       border-radius: 16px;
-      background: #16161a;
+      background: var(--elevated);
     }
     .tpl-field-pick-title {
       margin: 0 0 10px;
@@ -1707,7 +1739,7 @@
       -webkit-overflow-scrolling: touch;
       padding: 14px 14px 24px;
       padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-      background: #0b0b0d;
+      background: var(--bg);
     }
     .tpl-ed-sms-card { margin: 0; }
     .tpl-ed-sms-card .sms-card-head {
@@ -2458,7 +2490,7 @@
       transition: border-color .16s ease, background .16s ease;
     }
     .offer-check:active {
-      background: #1a1a1d;
+      background: var(--elevated);
     }
     .offer-check:has(input:checked) {
       border-color: rgba(77, 159, 255, 0.42);
@@ -2498,7 +2530,7 @@
       line-height: 1.25;
     }
     .offer-check:has(input:checked) .offer-check-hint {
-      color: #9ec4ef;
+      color: var(--blue);
     }
     .offer-check input {
       position: absolute;
@@ -2512,9 +2544,9 @@
       width: 44px;
       height: 26px;
       border-radius: 999px;
-      background: #3a3a40;
+      background: var(--switch-off);
       flex-shrink: 0;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      box-shadow: inset 0 0 0 1px var(--soft-fill-2);
       transition: background .16s ease;
     }
     .offer-switch::after {
@@ -2577,7 +2609,7 @@
       padding: 12px 16px;
       padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
       background: var(--bg);
-      border-top: 1px solid rgba(77, 159, 255, 0.12);
+      border-top: 1px solid var(--bar-border);
       /* stable: no visualViewport transform — avoids up/down jump */
     }
     .bar .go {
@@ -2586,7 +2618,7 @@
       border: none;
       border-radius: 14px;
       background: var(--green);
-      color: #000;
+      color: var(--cta-fg);
       font-size: 17px;
       font-weight: 700;
       font-family: inherit;
@@ -2605,7 +2637,7 @@
 
     .overlay {
       position: fixed; inset: 0;
-      background: rgba(0,0,0,.75);
+      background: var(--overlay);
       display: flex; align-items: center; justify-content: center;
       padding: 16px; z-index: 10000;
     }
@@ -2615,6 +2647,8 @@
       padding: 22px 18px;
       width: 100%; max-width: 300px;
       text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
     }
     .box .lbl { font-size: 13px; color: var(--dim); }
     .box .num { font-size: 21px; font-weight: 700; margin: 8px 0 18px; }
@@ -2625,7 +2659,7 @@
       border: none;
       border-radius: 10px;
       background: var(--green);
-      color: #000;
+      color: var(--cta-fg);
       font-size: 16px;
       font-weight: 600;
       font-family: inherit;
@@ -2941,7 +2975,7 @@
 
     .brand-settings {
       position: absolute;
-      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      top: calc(env(safe-area-inset-top, 0px) + 30px);
       right: 14px;
       z-index: 3;
       width: 36px;
@@ -2949,11 +2983,14 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--surface);
-      color: var(--dim);
+      color: var(--text);
+      box-shadow: var(--card-shadow);
       display: grid;
       place-items: center;
       padding: 0;
       cursor: pointer;
+      filter: none;
+      opacity: 1;
     }
     .brand-settings svg { width: 18px; height: 18px; display: block; }
     .brand-settings:active { transform: scale(0.96); }
@@ -2976,6 +3013,7 @@
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 12px;
+      box-shadow: var(--card-shadow);
     }
     .settings-label {
       font-size: 12px;
@@ -2999,7 +3037,7 @@
       gap: 4px;
       padding: 3px;
       border-radius: 10px;
-      background: var(--bg);
+      background: var(--soft-fill);
       border: 1px solid var(--border);
     }
     .theme-toggle button {
@@ -3027,7 +3065,7 @@
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--bg);
+      background: var(--soft-fill);
       color: var(--text);
       font-family: inherit;
       font-size: 14px;
@@ -3056,7 +3094,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v354</div>
+      <div class="ver" id="app-ver" title="განახლება">v356</div>
     </header>
 
     <div class="tabs">
@@ -3150,7 +3188,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v354</span>
+            <span id="settings-ver">v356</span>
           </div>
         </section>
       </div>
@@ -5721,11 +5759,14 @@ The main requirement is that the car is in a washed condition. It must be photog
     function applyTheme(theme, persist) {
       const t = theme === 'light' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.style.colorScheme = t;
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
         const cs = getComputedStyle(document.documentElement);
-        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#f3f5f8' : '#0a1020'));
+        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#eef2f7' : '#0a1020'));
       }
+      const scheme = document.querySelector('meta[name="color-scheme"]');
+      if (scheme) scheme.setAttribute('content', t);
       document.querySelectorAll('#theme-toggle [data-theme-set]').forEach(b => {
         b.classList.toggle('on', b.dataset.themeSet === t);
       });
