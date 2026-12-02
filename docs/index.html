@@ -25,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v362</title>
+  <title>Cold Caller v363</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v362.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v362.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v363.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v363.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v362.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v363.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '362';
+    window.__CC_VER = '363';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -159,47 +159,47 @@
       --card-border: #3c3c42;
     }
     html[data-theme="light"] {
-      --bg: #f7f8fa;
+      --bg: #f3f6fb;
       --surface: #ffffff;
-      --line: #e6e8ec;
-      --border: #e0e3e8;
-      --text: #181b1f;
-      --dim: #6b7280;
+      --line: #e4ebf4;
+      --border: #d7e1ee;
+      --text: #141820;
+      --dim: #5e6a7a;
       --blue: #1069da;
       --green: #1069da;
       --red: #d92d20;
       --bar: 80px;
-      --brand-title: #181b1f;
-      --tab-on: #0c4ea8;
-      --row-active: #eef4fc;
+      --brand-title: #141820;
+      --tab-on: #0a4fae;
+      --row-active: #eaf2fc;
       --called-bg: rgba(22, 163, 74, 0.10);
       --called-bg-strong: rgba(22, 163, 74, 0.16);
-      --theme-meta: #f7f8fa;
-      --brand-border: #e0e3e8;
-      --brand-glow: rgba(16, 105, 218, 0.18);
-      --ver-fg: #6b7280;
-      --ver-bg: #eef4fc;
-      --ver-bd: #dde7f5;
-      --tab-on-bg: #eef4fc;
-      --tab-on-bd: #d5e3f6;
-      --muted-2: #6b7280;
-      --muted-3: #9ca3af;
-      --focus-muted: #181b1f;
-      --placeholder: #9ca3af;
-      --overlay: rgba(24, 27, 31, 0.36);
-      --bar-border: #e0e3e8;
+      --theme-meta: #f3f6fb;
+      --brand-border: #d7e1ee;
+      --brand-glow: rgba(16, 105, 218, 0.20);
+      --ver-fg: #5e6a7a;
+      --ver-bg: #eaf2fc;
+      --ver-bd: #d3e2f5;
+      --tab-on-bg: #eaf2fc;
+      --tab-on-bd: #cdddf4;
+      --muted-2: #5e6a7a;
+      --muted-3: #8b96a8;
+      --focus-muted: #141820;
+      --placeholder: #8b96a8;
+      --overlay: rgba(20, 24, 32, 0.34);
+      --bar-border: #d7e1ee;
       --cta-fg: #ffffff;
-      --switch-off: #d7dbe2;
+      --switch-off: #cfd8e6;
       --elevated: #ffffff;
-      --card-shadow: 0 1px 2px rgba(24, 27, 31, 0.04), 0 4px 14px rgba(24, 27, 31, 0.04);
-      --soft-fill: #f3f4f6;
-      --soft-fill-2: #eceef2;
+      --card-shadow: 0 1px 2px rgba(16, 105, 218, 0.05), 0 8px 22px rgba(20, 40, 80, 0.06);
+      --soft-fill: #eef3fa;
+      --soft-fill-2: #e6edf7;
       --chip-on-bg: #1069da;
       --chip-on-fg: #ffffff;
       --chip-on-bd: #0e5bc0;
-      --chip-off-fg: #181b1f;
-      --chip-off-bg: #f3f4f6;
-      --card-border: #e0e3e8;
+      --chip-off-fg: #141820;
+      --chip-off-bg: #ffffff;
+      --card-border: #d7e1ee;
     }
     html {
       height: 100%;
@@ -3055,7 +3055,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v362</div>
+      <div class="ver" id="app-ver" title="განახლება">v363</div>
     </header>
 
     <div class="tabs">
@@ -3149,7 +3149,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v362</span>
+            <span id="settings-ver">v363</span>
           </div>
         </section>
       </div>
@@ -5715,7 +5715,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
         const cs = getComputedStyle(document.documentElement);
-        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#f7f8fa' : '#0a1020'));
+        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#f3f6fb' : '#0a1020'));
       }
       const scheme = document.querySelector('meta[name="color-scheme"]');
       if (scheme) scheme.setAttribute('content', t);
