@@ -25,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v367</title>
+  <title>Cold Caller v368</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v367.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v367.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v368.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v368.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v367.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v368.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '367';
+    window.__CC_VER = '368';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -157,49 +157,62 @@
       --chip-off-fg: #c8c8ce;
       --chip-off-bg: #1a1a1d;
       --card-border: #3c3c42;
+      --accent-soft: rgba(77, 159, 255, 0.16);
+      --accent-soft-2: rgba(77, 159, 255, 0.08);
+      --focus-bd: rgba(77, 159, 255, 0.65);
+      --focus-ring: rgba(77, 159, 255, 0.18);
+      --toast-bg: rgba(28, 28, 32, 0.94);
+      --toast-fg: #ffffff;
     }
     html[data-theme="light"] {
-      --bg: #f5f5f6;
+      /* Elevation like dark: deeper page, bright white cards */
+      --bg: #ebebed;
       --surface: #ffffff;
-      --line: #e6e6e8;
-      --border: #e0e0e2;
-      --text: #171717;
-      --dim: #66666e;
-      --blue: #1069da;
-      --green: #1069da;
+      --line: #dddde2;
+      --border: #d0d0d6;
+      --text: #111113;
+      --dim: #63636b;
+      --blue: #0b57d0;
+      --green: #0b57d0;
       --red: #d92d20;
       --bar: 80px;
-      --brand-title: #171717;
-      --tab-on: #171717;
-      --row-active: #efefef;
-      --called-bg: rgba(22, 163, 74, 0.10);
-      --called-bg-strong: rgba(22, 163, 74, 0.16);
-      --theme-meta: #f5f5f6;
-      --brand-border: #e0e0e2;
-      --brand-glow: rgba(0, 0, 0, 0.08);
-      --ver-fg: #66666e;
-      --ver-bg: #efefef;
-      --ver-bd: #e0e0e2;
-      --tab-on-bg: #efefef;
-      --tab-on-bd: #d8d8dc;
-      --muted-2: #66666e;
-      --muted-3: #94949c;
-      --focus-muted: #171717;
-      --placeholder: #94949c;
-      --overlay: rgba(0, 0, 0, 0.40);
-      --bar-border: #e0e0e2;
+      --brand-title: #111113;
+      --tab-on: #111113;
+      --row-active: #e4e4e8;
+      --called-bg: rgba(22, 163, 74, 0.11);
+      --called-bg-strong: rgba(22, 163, 74, 0.18);
+      --theme-meta: #ebebed;
+      --brand-border: #dddde2;
+      --brand-glow: rgba(0, 0, 0, 0.07);
+      --ver-fg: #63636b;
+      --ver-bg: #ffffff;
+      --ver-bd: #d0d0d6;
+      --tab-on-bg: #ffffff;
+      --tab-on-bd: #d0d0d6;
+      --muted-2: #63636b;
+      --muted-3: #8e8e96;
+      --focus-muted: #111113;
+      --placeholder: #8e8e96;
+      --overlay: rgba(17, 17, 19, 0.42);
+      --bar-border: #dddde2;
       --cta-fg: #ffffff;
-      --switch-off: #d0d0d4;
+      --switch-off: #c8c8cc;
       --elevated: #ffffff;
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 16px rgba(0, 0, 0, 0.05);
-      --soft-fill: #f0f0f2;
-      --soft-fill-2: #eaeaed;
-      --chip-on-bg: #1069da;
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 28px rgba(0, 0, 0, 0.07);
+      --soft-fill: #f4f4f6;
+      --soft-fill-2: #ececef;
+      --chip-on-bg: #0b57d0;
       --chip-on-fg: #ffffff;
-      --chip-on-bd: #0e5bc0;
-      --chip-off-fg: #171717;
-      --chip-off-bg: #ffffff;
-      --card-border: #e0e0e2;
+      --chip-on-bd: #0946a8;
+      --chip-off-fg: #111113;
+      --chip-off-bg: #f4f4f6;
+      --card-border: #d0d0d6;
+      --accent-soft: rgba(11, 87, 208, 0.10);
+      --accent-soft-2: rgba(11, 87, 208, 0.06);
+      --focus-bd: #0b57d0;
+      --focus-ring: rgba(11, 87, 208, 0.16);
+      --toast-bg: rgba(17, 17, 19, 0.92);
+      --toast-fg: #ffffff;
     }
     html {
       height: 100%;
@@ -305,8 +318,8 @@
     .tabs button.on {
       background: var(--tab-on-bg);
       color: var(--tab-on);
-      font-weight: 600;
-      box-shadow: inset 0 0 0 1px var(--tab-on-bd);
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), inset 0 0 0 1px var(--tab-on-bd);
     }
 
     .body {
@@ -554,7 +567,8 @@
     }
     #bulk-tpl:focus {
       outline: none;
-      border-color: rgba(77, 159, 255, 0.55);
+      border-color: var(--focus-bd);
+      box-shadow: 0 0 0 2px var(--focus-ring);
     }
     .bulk-channel {
       display: flex;
@@ -593,11 +607,11 @@
       display: block;
     }
     .bulk-channel button.on {
-      background: rgba(77, 159, 255, 0.16);
-      color: #fff;
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
     }
     .bulk-channel button.on[data-bulk-ch="wa"] {
-      background: rgba(37, 211, 102, 0.16);
+      background: #1faa52;
       color: #fff;
     }
     .bulk-channel button:disabled {
@@ -780,9 +794,9 @@
       display: block;
     }
     .sms-card .sms-copy-btn.copied {
-      border-color: rgba(52, 199, 89, 0.7);
-      background: rgba(52, 199, 89, 0.22);
-      color: #fff;
+      border-color: rgba(31, 170, 82, 0.55);
+      background: rgba(31, 170, 82, 0.14);
+      color: #1a7f3c;
     }
     .sms-card .sms-edit-btn.on {
       border-color: var(--chip-on-bd);
@@ -790,9 +804,9 @@
       color: var(--chip-on-fg);
     }
     .sms-card .sms-edit-btn.saved {
-      border-color: rgba(52, 199, 89, 0.7);
-      background: rgba(52, 199, 89, 0.22);
-      color: #fff;
+      border-color: rgba(31, 170, 82, 0.55);
+      background: rgba(31, 170, 82, 0.14);
+      color: #1a7f3c;
     }
     .sms-lang-bar {
       display: flex;
@@ -840,9 +854,9 @@
       z-index: 120;
       padding: 10px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(52, 199, 89, 0.45);
-      background: rgba(28, 28, 32, 0.94);
-      color: #fff;
+      border: 1px solid rgba(31, 170, 82, 0.45);
+      background: var(--toast-bg);
+      color: var(--toast-fg);
       font-size: 14px;
       font-weight: 600;
       font-family: inherit;
@@ -877,11 +891,11 @@
     textarea.sms-edit:not([readonly]) {
       resize: vertical;
       cursor: text;
-      border-color: rgba(77, 159, 255, 0.65);
-      box-shadow: 0 0 0 2px rgba(77, 159, 255, 0.18);
+      border-color: var(--focus-bd);
+      box-shadow: 0 0 0 2px var(--focus-ring);
     }
     textarea.sms-edit:not([readonly]):focus {
-      border-color: rgba(77, 159, 255, 0.85);
+      border-color: var(--focus-bd);
     }
     textarea.sms-edit.long {
       min-height: 180px;
@@ -921,8 +935,8 @@
       width: 28px;
       height: 28px;
       border-radius: 7px;
-      background: rgba(77, 159, 255, 0.16);
-      color: #4d9fff;
+      background: var(--accent-soft);
+      color: var(--blue);
       display: grid;
       place-items: center;
       font-size: 12px;
@@ -977,9 +991,9 @@
     }
     .sms-card-head .sms-pin-btn:active { transform: scale(0.94); }
     .sms-card-head .sms-pin-btn.on {
-      border-color: rgba(77, 159, 255, 0.55);
-      background: rgba(77, 159, 255, 0.16);
-      color: #7eb8ff;
+      border-color: var(--chip-on-bd);
+      background: var(--accent-soft);
+      color: var(--blue);
     }
     .sms-card-head .sms-pin-btn .pin-fill { display: none; }
     .sms-card-head .sms-pin-btn.on .pin-outline { display: none; }
@@ -1032,7 +1046,7 @@
       outline: none;
     }
     .sms-card-title-inp:focus {
-      color: #fff;
+      color: var(--text);
     }
     .sms-add-btn {
       width: 100%;
@@ -1040,11 +1054,12 @@
       padding: 13px;
       border: 1px dashed var(--border);
       border-radius: 14px;
-      background: transparent;
-      color: var(--dim);
+      background: var(--surface);
+      color: var(--text);
       font-size: 15px;
       font-weight: 600;
       font-family: inherit;
+      box-shadow: var(--card-shadow);
     }
     .sms-add-btn:active { opacity: 0.85; }
 
@@ -1243,7 +1258,7 @@
     }
     .tpl-ed-inp:focus {
       outline: none;
-      border-color: rgba(77, 159, 255, 0.55);
+      border-color: var(--focus-bd);
     }
     .tpl-ed-hint {
       margin: 10px 0 0;
@@ -1271,7 +1286,7 @@
     }
     .tpl-ed-textarea:focus {
       outline: none;
-      border-color: rgba(77, 159, 255, 0.55);
+      border-color: var(--focus-bd);
     }
     .tpl-ed-textarea[data-placeholder]:empty:before {
       content: attr(data-placeholder);
@@ -1305,7 +1320,7 @@
       margin: 8px 0 0;
       padding: 8px 10px;
       border-radius: 8px;
-      background: rgba(77, 159, 255, 0.08);
+      background: var(--accent-soft-2);
       color: #9ec4ef;
       font-size: 12px;
       line-height: 1.35;
@@ -1553,7 +1568,7 @@
       padding: 7px 10px;
       border: 1px solid rgba(77, 159, 255, 0.35);
       border-radius: 999px;
-      background: rgba(77, 159, 255, 0.12);
+      background: var(--accent-soft);
       color: #cfe3ff;
       font-size: 12px;
       font-weight: 600;
@@ -1660,8 +1675,8 @@
       cursor: pointer;
     }
     .tpl-field-pick-box > button[data-add-field]:active {
-      border-color: rgba(77, 159, 255, 0.45);
-      background: rgba(77, 159, 255, 0.06);
+      border-color: var(--focus-bd);
+      background: var(--accent-soft-2);
     }
     .tpl-pick-head {
       display: flex;
@@ -1809,7 +1824,7 @@
       outline: none;
     }
     .tpl-ed-title-h3:focus {
-      border-color: rgba(77, 159, 255, 0.55);
+      border-color: var(--focus-bd);
       background: rgba(255, 255, 255, 0.03);
     }
     .tpl-ed-sms-card .sms-to[disabled] {
@@ -1843,7 +1858,7 @@
       margin-top: 0;
     }
     .tpl-ed-sms-card .field-label.tpl-ed-label-inp:focus {
-      border-color: rgba(77, 159, 255, 0.45);
+      border-color: var(--focus-bd);
       color: var(--text);
       background: rgba(255, 255, 255, 0.03);
     }
@@ -2551,7 +2566,7 @@
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      background: rgba(77, 159, 255, 0.12);
+      background: var(--accent-soft);
       color: var(--blue);
     }
     .offer-check-ico svg {
@@ -3088,7 +3103,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v367</div>
+      <div class="ver" id="app-ver" title="განახლება">v368</div>
     </header>
 
     <div class="tabs">
@@ -3182,7 +3197,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v367</span>
+            <span id="settings-ver">v368</span>
           </div>
         </section>
       </div>
@@ -5748,7 +5763,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const meta = document.querySelector('meta[name="theme-color"]');
       if (meta) {
         const cs = getComputedStyle(document.documentElement);
-        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#f5f5f6' : '#0a1020'));
+        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#ebebed' : '#0a1020'));
       }
       const scheme = document.querySelector('meta[name="color-scheme"]');
       if (scheme) scheme.setAttribute('content', t);
