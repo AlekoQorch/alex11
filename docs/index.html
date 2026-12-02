@@ -25,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v364</title>
+  <title>Cold Caller v365</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v364.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v364.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v365.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v365.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v364.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v365.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '364';
+    window.__CC_VER = '365';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -457,17 +457,39 @@
     .tools .tool-btns {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 8px;
     }
-    .tools .tool-btns button {
-      background: none;
-      border: none;
-      color: var(--blue);
+    .tools .tool-btns button,
+    .tools > button.red {
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
       font-size: 13px;
+      font-weight: 600;
       font-family: inherit;
-      padding: 6px 0;
+      line-height: 1.2;
+      padding: 8px 12px;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
     }
-    .tools .tool-btns button.red { color: var(--red); }
+    .tools .tool-btns button:active,
+    .tools > button.red:active {
+      transform: scale(0.98);
+    }
+    .tools .tool-btns button.red,
+    .tools > button.red {
+      color: var(--red);
+      border-color: color-mix(in srgb, var(--red) 28%, var(--border));
+      background: color-mix(in srgb, var(--red) 8%, var(--surface));
+      box-shadow: none;
+    }
+    .tools .tool-btns button:not(.red) {
+      color: var(--text);
+    }
 
     .row {
       display: flex;
@@ -3055,7 +3077,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v364</div>
+      <div class="ver" id="app-ver" title="განახლება">v365</div>
     </header>
 
     <div class="tabs">
@@ -3149,7 +3171,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v364</span>
+            <span id="settings-ver">v365</span>
           </div>
         </section>
       </div>
