@@ -3,8 +3,12 @@
 <script>
   (function () {
     try {
-      var t = localStorage.getItem('cc_theme');
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q === 'light' || q === 'dark') ? q : localStorage.getItem('cc_theme');
       var theme = (t === 'light' || t === 'dark') ? t : 'dark';
+      if (q === 'light' || q === 'dark') {
+        try { localStorage.setItem('cc_theme', theme); } catch (err) {}
+      }
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.style.colorScheme = theme;
     } catch (e) {
@@ -25,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v374</title>
+  <title>Cold Caller v376</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v374.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v374.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v376.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v376.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v374.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v376.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '374';
+    window.__CC_VER = '376';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -122,8 +126,8 @@
       --border: #3c3c42;
       --text: #eeeeef;
       --dim: #9a9aa0;
-      --blue: #305CDE;
-      --green: #305CDE;
+      --blue: #4d9fff;
+      --green: #4d9fff;
       --red: #ff453a;
       --bar: 80px;
       --brand-title: #f2f7fb;
@@ -132,35 +136,35 @@
       --called-bg: rgba(37, 211, 102, 0.09);
       --called-bg-strong: rgba(37, 211, 102, 0.14);
       --theme-meta: #0a1020;
-      --brand-border: rgba(48, 92, 222, 0.10);
-      --brand-glow: rgba(107, 138, 239, 0.35);
+      --brand-border: rgba(77, 159, 255, 0.10);
+      --brand-glow: rgba(126, 214, 255, 0.35);
       --ver-fg: rgba(180, 200, 255, 0.62);
-      --ver-bg: rgba(48, 92, 222, 0.08);
-      --ver-bd: rgba(48, 92, 222, 0.16);
-      --tab-on-bg: rgba(48, 92, 222, 0.18);
-      --tab-on-bd: rgba(107, 138, 239, 0.14);
+      --ver-bg: rgba(77, 159, 255, 0.08);
+      --ver-bd: rgba(77, 159, 255, 0.16);
+      --tab-on-bg: rgba(77, 159, 255, 0.18);
+      --tab-on-bd: rgba(126, 214, 255, 0.14);
       --muted-2: #7a7a82;
       --muted-3: #55555c;
       --focus-muted: #c8c8ce;
       --placeholder: #666666;
       --overlay: rgba(0, 0, 0, 0.72);
-      --bar-border: rgba(48, 92, 222, 0.12);
+      --bar-border: rgba(77, 159, 255, 0.12);
       --cta-fg: #ffffff;
       --switch-off: #3a3a40;
       --elevated: #1c1c1f;
       --card-shadow: none;
       --soft-fill: rgba(255, 255, 255, 0.04);
       --soft-fill-2: rgba(255, 255, 255, 0.06);
-      --chip-on-bg: #305CDE;
+      --chip-on-bg: #4d9fff;
       --chip-on-fg: #ffffff;
-      --chip-on-bd: #2749B8;
+      --chip-on-bd: #7eb8ff;
       --chip-off-fg: #c8c8ce;
       --chip-off-bg: #1a1a1d;
       --card-border: #3c3c42;
-      --accent-soft: rgba(48, 92, 222, 0.16);
-      --accent-soft-2: rgba(48, 92, 222, 0.08);
-      --focus-bd: rgba(48, 92, 222, 0.65);
-      --focus-ring: rgba(48, 92, 222, 0.18);
+      --accent-soft: rgba(77, 159, 255, 0.16);
+      --accent-soft-2: rgba(77, 159, 255, 0.08);
+      --focus-bd: rgba(77, 159, 255, 0.65);
+      --focus-ring: rgba(77, 159, 255, 0.18);
       --toast-bg: rgba(28, 28, 32, 0.94);
       --toast-fg: #ffffff;
       --menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -181,21 +185,21 @@
       --border: #d1d1d6;
       --text: #1c1c1e;
       --dim: #8e8e93;
-      --blue: #305CDE;
-      --green: #305CDE;
+      --blue: #0b57d0;
+      --green: #0b57d0;
       --red: #ff3b30;
       --bar: 80px;
       --brand-title: #1c1c1e;
-      --tab-on: #305CDE;
+      --tab-on: #0b57d0;
       --row-active: #eef2ff;
       --called-bg: rgba(52, 199, 89, 0.12);
       --called-bg-strong: rgba(52, 199, 89, 0.18);
       --theme-meta: #f2f2f7;
       --brand-border: rgba(60, 60, 67, 0.12);
-      --brand-glow: rgba(48, 92, 222, 0.22);
-      --ver-fg: #305CDE;
-      --ver-bg: rgba(48, 92, 222, 0.08);
-      --ver-bd: rgba(48, 92, 222, 0.18);
+      --brand-glow: rgba(11, 87, 208, 0.22);
+      --ver-fg: #0b57d0;
+      --ver-bg: rgba(11, 87, 208, 0.08);
+      --ver-bd: rgba(11, 87, 208, 0.18);
       --tab-on-bg: #ffffff;
       --tab-on-bd: rgba(60, 60, 67, 0.08);
       --muted-2: #636366;
@@ -210,16 +214,16 @@
       --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
       --soft-fill: #f2f2f7;
       --soft-fill-2: #e5e5ea;
-      --chip-on-bg: #305CDE;
+      --chip-on-bg: #0b57d0;
       --chip-on-fg: #ffffff;
-      --chip-on-bd: #2749B8;
+      --chip-on-bd: #0946a8;
       --chip-off-fg: #1c1c1e;
       --chip-off-bg: #f2f2f7;
       --card-border: rgba(60, 60, 67, 0.12);
-      --accent-soft: rgba(48, 92, 222, 0.10);
-      --accent-soft-2: rgba(48, 92, 222, 0.06);
-      --focus-bd: #305CDE;
-      --focus-ring: rgba(48, 92, 222, 0.18);
+      --accent-soft: rgba(11, 87, 208, 0.10);
+      --accent-soft-2: rgba(11, 87, 208, 0.06);
+      --focus-bd: #0b57d0;
+      --focus-ring: rgba(11, 87, 208, 0.18);
       --toast-bg: rgba(28, 28, 30, 0.92);
       --toast-fg: #ffffff;
       --menu-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
@@ -1436,8 +1440,8 @@
       cursor: pointer;
     }
     .tpl-field-name-actions .ok {
-      background: #305CDE;
-      border-color: #305CDE;
+      background: #2f6fed;
+      border-color: #2f6fed;
       color: #fff;
     }
     .tpl-field-swap-box {
@@ -1591,8 +1595,8 @@
       cursor: pointer;
     }
     .tpl-field-place-actions .ok {
-      background: #305CDE;
-      border-color: #305CDE;
+      background: #2f6fed;
+      border-color: #2f6fed;
       color: #fff;
     }
     .tpl-ed-tokens {
@@ -1604,7 +1608,7 @@
     .tpl-ed-tokens:empty { display: none; }
     .tpl-ed-token {
       padding: 7px 10px;
-      border: 1px solid rgba(48, 92, 222, 0.35);
+      border: 1px solid rgba(77, 159, 255, 0.35);
       border-radius: 999px;
       background: var(--accent-soft);
       color: #cfe3ff;
@@ -1814,7 +1818,7 @@
       background: #fff;
     }
     .tpl-demo-switch.on {
-      background: #305CDE;
+      background: #2f6fed;
     }
     .tpl-demo-switch.on::after {
       left: auto;
@@ -2724,7 +2728,7 @@
       font-weight: 700;
       font-family: inherit;
       letter-spacing: -0.01em;
-      box-shadow: 0 1px 2px rgba(48, 92, 222, 0.25);
+      box-shadow: 0 1px 2px rgba(77, 159, 255, 0.28);
       transition: transform .1s ease, opacity .12s ease, filter .12s ease;
     }
     .bar .go:active { transform: scale(0.985); filter: brightness(0.96); }
@@ -2883,9 +2887,9 @@
       width: fit-content;
       max-width: 100%;
       margin: 0 auto 12px;
-      border: 1px solid rgba(48, 92, 222, 0.35);
+      border: 1px solid rgba(77, 159, 255, 0.35);
       border-radius: 999px;
-      background: rgba(48, 92, 222, 0.10);
+      background: rgba(77, 159, 255, 0.10);
       color: #6B8AEF;
       font-size: 12px;
       font-weight: 600;
@@ -3333,7 +3337,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v374</div>
+      <div class="ver" id="app-ver" title="განახლება">v376</div>
     </header>
 
     <div class="tabs">
@@ -3427,7 +3431,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v374</span>
+            <span id="settings-ver">v376</span>
           </div>
         </section>
       </div>
