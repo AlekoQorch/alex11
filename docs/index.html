@@ -3,12 +3,8 @@
 <script>
   (function () {
     try {
-      var q = new URLSearchParams(location.search).get('theme');
-      var t = (q === 'light' || q === 'dark') ? q : localStorage.getItem('cc_theme');
+      var t = localStorage.getItem('cc_theme');
       var theme = (t === 'light' || t === 'dark') ? t : 'dark';
-      if (q === 'light' || q === 'dark') {
-        try { localStorage.setItem('cc_theme', theme); } catch (err) {}
-      }
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.style.colorScheme = theme;
     } catch (e) {
@@ -29,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v376</title>
+  <title>Cold Caller v374</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v376.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v376.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v374.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v374.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v376.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v374.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '376';
+    window.__CC_VER = '374';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -126,8 +122,8 @@
       --border: #3c3c42;
       --text: #eeeeef;
       --dim: #9a9aa0;
-      --blue: #4d9fff;
-      --green: #4d9fff;
+      --blue: #305CDE;
+      --green: #305CDE;
       --red: #ff453a;
       --bar: 80px;
       --brand-title: #f2f7fb;
@@ -136,133 +132,105 @@
       --called-bg: rgba(37, 211, 102, 0.09);
       --called-bg-strong: rgba(37, 211, 102, 0.14);
       --theme-meta: #0a1020;
-      --brand-border: rgba(77, 159, 255, 0.10);
-      --brand-glow: rgba(126, 214, 255, 0.35);
+      --brand-border: rgba(48, 92, 222, 0.10);
+      --brand-glow: rgba(107, 138, 239, 0.35);
       --ver-fg: rgba(180, 200, 255, 0.62);
-      --ver-bg: rgba(77, 159, 255, 0.08);
-      --ver-bd: rgba(77, 159, 255, 0.16);
-      --tab-on-bg: rgba(77, 159, 255, 0.18);
-      --tab-on-bd: rgba(126, 214, 255, 0.14);
+      --ver-bg: rgba(48, 92, 222, 0.08);
+      --ver-bd: rgba(48, 92, 222, 0.16);
+      --tab-on-bg: rgba(48, 92, 222, 0.18);
+      --tab-on-bd: rgba(107, 138, 239, 0.14);
       --muted-2: #7a7a82;
       --muted-3: #55555c;
       --focus-muted: #c8c8ce;
       --placeholder: #666666;
       --overlay: rgba(0, 0, 0, 0.72);
-      --bar-border: rgba(77, 159, 255, 0.12);
+      --bar-border: rgba(48, 92, 222, 0.12);
       --cta-fg: #ffffff;
       --switch-off: #3a3a40;
       --elevated: #1c1c1f;
       --card-shadow: none;
       --soft-fill: rgba(255, 255, 255, 0.04);
       --soft-fill-2: rgba(255, 255, 255, 0.06);
-      --chip-on-bg: #4d9fff;
+      --chip-on-bg: #305CDE;
       --chip-on-fg: #ffffff;
-      --chip-on-bd: #7eb8ff;
+      --chip-on-bd: #2749B8;
       --chip-off-fg: #c8c8ce;
       --chip-off-bg: #1a1a1d;
       --card-border: #3c3c42;
-      --accent-soft: rgba(77, 159, 255, 0.16);
-      --accent-soft-2: rgba(77, 159, 255, 0.08);
-      --focus-bd: rgba(77, 159, 255, 0.65);
-      --focus-ring: rgba(77, 159, 255, 0.18);
+      --accent-soft: rgba(48, 92, 222, 0.16);
+      --accent-soft-2: rgba(48, 92, 222, 0.08);
+      --focus-bd: rgba(48, 92, 222, 0.65);
+      --focus-ring: rgba(48, 92, 222, 0.18);
       --toast-bg: rgba(28, 28, 32, 0.94);
       --toast-fg: #ffffff;
       --menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       --ghost-btn: rgba(255, 255, 255, 0.06);
       --ghost-btn-2: rgba(255, 255, 255, 0.12);
       --input-bg: var(--surface);
-      --btn-primary-bg: var(--blue);
-      --btn-primary-fg: #ffffff;
       --btn-secondary-bg: var(--surface);
       --btn-secondary-fg: var(--text);
-      --btn-secondary-bd: var(--border);
-      --btn-tertiary-fg: var(--dim);
-      --btn-danger-bg: rgba(255, 69, 58, 0.12);
-      --btn-danger-fg: var(--red);
-      --btn-danger-bd: rgba(255, 69, 58, 0.28);
-      --btn-h: 44px;
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --hairline: rgba(255, 255, 255, 0.12);
-      --sheet-overlay: rgba(0, 0, 0, 0.55);
     }
     html[data-theme="light"] {
-      /* Premium Apple light system */
+      /* Apple-style light: soft grouped bg, white elevated surfaces */
       --bg: #f2f2f7;
       --surface: #ffffff;
       --line: #e5e5ea;
       --border: #d1d1d6;
       --text: #1c1c1e;
       --dim: #8e8e93;
-      --blue: #0b57d0;
-      --green: #0b57d0;
+      --blue: #305CDE;
+      --green: #305CDE;
       --red: #ff3b30;
       --bar: 80px;
       --brand-title: #1c1c1e;
-      --tab-on: #0b57d0;
-      --row-active: #e8f1ff;
+      --tab-on: #305CDE;
+      --row-active: #eef2ff;
       --called-bg: rgba(52, 199, 89, 0.12);
       --called-bg-strong: rgba(52, 199, 89, 0.18);
       --theme-meta: #f2f2f7;
-      --brand-border: rgba(60, 60, 67, 0.10);
-      --brand-glow: rgba(11, 87, 208, 0.18);
-      --ver-fg: #0b57d0;
-      --ver-bg: rgba(11, 87, 208, 0.08);
-      --ver-bd: rgba(11, 87, 208, 0.16);
+      --brand-border: rgba(60, 60, 67, 0.12);
+      --brand-glow: rgba(48, 92, 222, 0.22);
+      --ver-fg: #305CDE;
+      --ver-bg: rgba(48, 92, 222, 0.08);
+      --ver-bd: rgba(48, 92, 222, 0.18);
       --tab-on-bg: #ffffff;
-      --tab-on-bd: rgba(60, 60, 67, 0.06);
+      --tab-on-bd: rgba(60, 60, 67, 0.08);
       --muted-2: #636366;
       --muted-3: #8e8e93;
       --focus-muted: #1c1c1e;
       --placeholder: #aeaeb2;
-      --overlay: rgba(0, 0, 0, 0.28);
-      --bar-border: rgba(60, 60, 67, 0.10);
+      --overlay: rgba(0, 0, 0, 0.32);
+      --bar-border: rgba(60, 60, 67, 0.12);
       --cta-fg: #ffffff;
-      --switch-off: #e9e9eb;
+      --switch-off: #e5e5ea;
       --elevated: #ffffff;
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 20px rgba(0, 0, 0, 0.04);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
       --soft-fill: #f2f2f7;
       --soft-fill-2: #e5e5ea;
-      --chip-on-bg: #0b57d0;
+      --chip-on-bg: #305CDE;
       --chip-on-fg: #ffffff;
-      --chip-on-bd: #0946a8;
+      --chip-on-bd: #2749B8;
       --chip-off-fg: #1c1c1e;
       --chip-off-bg: #f2f2f7;
-      --card-border: rgba(60, 60, 67, 0.10);
-      --accent-soft: rgba(11, 87, 208, 0.10);
-      --accent-soft-2: rgba(11, 87, 208, 0.06);
-      --focus-bd: #0b57d0;
-      --focus-ring: rgba(11, 87, 208, 0.16);
+      --card-border: rgba(60, 60, 67, 0.12);
+      --accent-soft: rgba(48, 92, 222, 0.10);
+      --accent-soft-2: rgba(48, 92, 222, 0.06);
+      --focus-bd: #305CDE;
+      --focus-ring: rgba(48, 92, 222, 0.18);
       --toast-bg: rgba(28, 28, 30, 0.92);
       --toast-fg: #ffffff;
-      --menu-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      --menu-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
       --ghost-btn: #f2f2f7;
       --ghost-btn-2: #e5e5ea;
       --input-bg: #ffffff;
-      --btn-primary-bg: #0b57d0;
-      --btn-primary-fg: #ffffff;
       --btn-secondary-bg: #ffffff;
       --btn-secondary-fg: #1c1c1e;
-      --btn-secondary-bd: #d1d1d6;
-      --btn-tertiary-fg: #636366;
-      --btn-danger-bg: rgba(255, 59, 48, 0.08);
-      --btn-danger-fg: #ff3b30;
-      --btn-danger-bd: rgba(255, 59, 48, 0.22);
-      --btn-h: 44px;
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --hairline: rgba(60, 60, 67, 0.12);
-      --sheet-overlay: rgba(0, 0, 0, 0.28);
     }
     html {
       height: 100%;
@@ -1205,8 +1173,8 @@
       box-sizing: border-box;
       padding: 11px 12px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--input-bg);
+      border-radius: 10px;
+      background: var(--bg);
       color: var(--text);
       font-size: 15px;
       font-family: inherit;
@@ -1246,12 +1214,11 @@
     .tpl-ed-x, .tpl-ed-save-top {
       flex: 0 0 auto;
       min-width: 64px;
-      min-height: 36px;
-      padding: 8px 12px;
-      border: 1px solid var(--btn-secondary-bd, var(--border));
-      border-radius: var(--radius-sm);
-      background: var(--btn-secondary-bg);
-      color: var(--btn-secondary-fg);
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
@@ -1321,8 +1288,8 @@
       box-sizing: border-box;
       padding: 12px 14px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--input-bg);
+      border-radius: 10px;
+      background: var(--bg);
       color: var(--text);
       font-size: 15px;
       font-family: inherit;
@@ -1390,9 +1357,9 @@
     .tpl-ed-caret-hint {
       margin: 8px 0 0;
       padding: 8px 10px;
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       background: var(--accent-soft-2);
-      color: var(--blue);
+      color: #9ec4ef;
       font-size: 12px;
       line-height: 1.35;
       word-break: break-word;
@@ -1405,7 +1372,7 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
-      background: var(--overlay);
+      background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
@@ -1469,9 +1436,9 @@
       cursor: pointer;
     }
     .tpl-field-name-actions .ok {
-      background: var(--btn-primary-bg);
-      border-color: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
+      background: #305CDE;
+      border-color: #305CDE;
+      color: #fff;
     }
     .tpl-field-swap-box {
       width: min(100%, 420px);
@@ -1615,18 +1582,18 @@
     .tpl-field-place-actions button {
       flex: 1;
       min-height: 44px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--btn-secondary-bd, var(--border));
-      background: var(--btn-secondary-bg);
-      color: var(--btn-secondary-fg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
       font: inherit;
       font-weight: 600;
       cursor: pointer;
     }
     .tpl-field-place-actions .ok {
-      background: var(--btn-primary-bg);
-      border-color: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
+      background: #305CDE;
+      border-color: #305CDE;
+      color: #fff;
     }
     .tpl-ed-tokens {
       display: flex;
@@ -1637,10 +1604,10 @@
     .tpl-ed-tokens:empty { display: none; }
     .tpl-ed-token {
       padding: 7px 10px;
-      border: 1px solid var(--ver-bd);
+      border: 1px solid rgba(48, 92, 222, 0.35);
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--blue);
+      color: #cfe3ff;
       font-size: 12px;
       font-weight: 600;
       font-family: inherit;
@@ -1650,8 +1617,8 @@
       margin: 0 0 12px;
       padding: 12px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--soft-fill);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
     }
     .tpl-ed-field-card-top {
       display: flex;
@@ -1710,7 +1677,7 @@
       align-items: flex-end;
       justify-content: center;
       padding: 16px;
-      background: var(--sheet-overlay);
+      background: rgba(0,0,0,0.55);
     }
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
@@ -1760,9 +1727,9 @@
       pointer-events: none;
       user-select: none;
       padding: 8px 10px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: var(--soft-fill);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(0,0,0,0.28);
     }
     .tpl-demo-label {
       display: block;
@@ -1833,7 +1800,7 @@
       width: 42px;
       height: 24px;
       border-radius: 999px;
-      background: var(--switch-off);
+      background: rgba(255,255,255,0.14);
       position: relative;
     }
     .tpl-demo-switch::after {
@@ -1847,7 +1814,7 @@
       background: #fff;
     }
     .tpl-demo-switch.on {
-      background: var(--blue);
+      background: #305CDE;
     }
     .tpl-demo-switch.on::after {
       left: auto;
@@ -2046,8 +2013,8 @@
     .tpl-ed-empty {
       margin: 0 0 8px;
       padding: 12px;
-      border-radius: var(--radius-md);
-      background: var(--soft-fill);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
       color: var(--dim);
       font-size: 13px;
       line-height: 1.4;
@@ -2059,7 +2026,7 @@
       z-index: 5;
       display: flex;
       align-items: flex-end;
-      background: var(--sheet-overlay);
+      background: rgba(0,0,0,0.55);
       padding: 14px;
       padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
     }
@@ -2083,21 +2050,15 @@
     .tpl-field-pick-box > button[data-add-field] {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      padding: 13px 14px;
+      gap: 2px;
+      padding: 12px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--soft-fill);
+      border-radius: 12px;
+      background: var(--bg);
       color: var(--text);
       font-family: inherit;
       text-align: left;
       cursor: pointer;
-      transition: background .12s ease, border-color .12s ease, transform .1s ease;
-    }
-    .tpl-field-pick-box > button[data-add-field]:active {
-      transform: scale(0.99);
-      background: var(--accent-soft);
-      border-color: var(--ver-bd);
     }
     .tpl-field-pick-box > button[data-add-field] strong { font-size: 14px; }
     .tpl-field-pick-box > button[data-add-field] span { font-size: 12px; color: var(--dim); }
@@ -2133,8 +2094,8 @@
     }
     .tpl-ed-foot .tpl-ed-save {
       border-color: transparent;
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
+      background: var(--green);
+      color: #000;
     }
     .sms-card .tpl-edit-open {
       width: 100%;
@@ -2260,7 +2221,7 @@
       min-height: var(--send-h, 44px) !important;
       max-height: var(--send-h, 44px) !important;
       padding: 0 !important;
-      border: 1px solid rgba(0,0,0,.08) !important;
+      border: 1px solid rgba(255,255,255,.18) !important;
       border-radius: 12px !important;
       background: #25d366;
       color: #fff;
@@ -2763,7 +2724,7 @@
       font-weight: 700;
       font-family: inherit;
       letter-spacing: -0.01em;
-      box-shadow: 0 1px 2px rgba(11, 87, 208, 0.22);
+      box-shadow: 0 1px 2px rgba(48, 92, 222, 0.25);
       transition: transform .1s ease, opacity .12s ease, filter .12s ease;
     }
     .bar .go:active { transform: scale(0.985); filter: brightness(0.96); }
@@ -2922,10 +2883,10 @@
       width: fit-content;
       max-width: 100%;
       margin: 0 auto 12px;
-      border: 1px solid var(--ver-bd);
+      border: 1px solid rgba(48, 92, 222, 0.35);
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--blue);
+      background: rgba(48, 92, 222, 0.10);
+      color: #6B8AEF;
       font-size: 12px;
       font-weight: 600;
       font-family: inherit;
@@ -2937,9 +2898,9 @@
     }
     .tpl-picker-edit:active { transform: scale(0.98); }
     .tpl-picker-edit.on {
-      border-color: rgba(52, 199, 89, 0.45);
-      background: rgba(52, 199, 89, 0.12);
-      color: #1a7f3c;
+      border-color: rgba(110, 231, 183, 0.45);
+      background: rgba(110, 231, 183, 0.12);
+      color: var(--green);
     }
     .tpl-picker-row {
       display: flex;
@@ -2981,8 +2942,8 @@
       margin-top: 8px;
       padding: 8px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--soft-fill);
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.18);
     }
     .tpl-picker-add-list .tpl-add-item {
       width: 100%;
@@ -3187,206 +3148,44 @@
       line-height: 1.4;
     }
 
-    /* —— Premium light mode: full component system —— */
-    html[data-theme="light"] body {
-      -webkit-font-smoothing: antialiased;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    /* Navigation — iOS segmented */
+    /* —— Apple light mode component polish —— */
     html[data-theme="light"] .tabs {
       background: var(--soft-fill-2);
       border: none;
       box-shadow: none;
-      padding: 3px;
-      border-radius: var(--radius-md);
-    }
-    html[data-theme="light"] .tabs button {
-      color: var(--muted-2);
-      font-weight: 600;
-      min-height: 36px;
     }
     html[data-theme="light"] .tabs button.on {
       background: #ffffff;
       color: var(--tab-on);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
     }
-
-    /* Cards / lists / modals */
     html[data-theme="light"] .num-list,
     html[data-theme="light"] .sms-card,
     html[data-theme="light"] .settings-card,
-    html[data-theme="light"] .box,
-    html[data-theme="light"] #tpl-editor .tpl-ed-sms-card {
+    html[data-theme="light"] .box {
       background: #ffffff;
       border-color: var(--card-border);
       box-shadow: var(--card-shadow);
     }
-    html[data-theme="light"] .sms-lang-toggle {
-      background: var(--soft-fill-2);
-      border: none;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-    }
-    html[data-theme="light"] .sms-lang-toggle button {
-      border: none !important;
-      min-height: 32px;
-      padding: 6px 12px;
-    }
-    html[data-theme="light"] .sms-lang-toggle button + button {
-      border-left: none !important;
-    }
-    html[data-theme="light"] .box {
-      border-radius: var(--radius-lg);
-      max-width: 320px;
-    }
-    html[data-theme="light"] .overlay {
-      background: var(--overlay);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    /* Primary / secondary / destructive buttons */
-    html[data-theme="light"] .bar .go,
-    html[data-theme="light"] .box .go,
-    html[data-theme="light"] .tpl-ed-foot #tpl-ed-next,
-    html[data-theme="light"] .tpl-ed-foot .tpl-ed-save {
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      border-color: transparent;
-      box-shadow: 0 1px 2px rgba(11, 87, 208, 0.22);
-    }
-    html[data-theme="light"] .box .skip,
-    html[data-theme="light"] .tpl-ed-foot #tpl-ed-back,
-    html[data-theme="light"] .tpl-ed-x,
-    html[data-theme="light"] .settings-actions button:not(.danger),
-    html[data-theme="light"] .tools .tool-btns button:not(.red) {
-      background: var(--btn-secondary-bg);
-      color: var(--btn-secondary-fg);
-      border: 1px solid var(--btn-secondary-bd);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    }
-    html[data-theme="light"] .box .skip:active,
-    html[data-theme="light"] .tpl-ed-foot #tpl-ed-back:active,
-    html[data-theme="light"] .settings-actions button:not(.danger):active,
-    html[data-theme="light"] .tools .tool-btns button:not(.red):active {
-      background: var(--soft-fill);
-    }
-    html[data-theme="light"] .tools .tool-btns button.red,
-    html[data-theme="light"] .tools > button.red,
-    html[data-theme="light"] .settings-actions button.danger,
-    html[data-theme="light"] .tpl-picker-del,
-    html[data-theme="light"] .bar .stop {
-      color: var(--btn-danger-fg);
-      background: var(--btn-danger-bg);
-      border: 1px solid var(--btn-danger-bd);
-      box-shadow: none;
-    }
-    html[data-theme="light"] .bar .stop {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-    }
-    html[data-theme="light"] .tpl-field-pick-cancel {
-      color: var(--btn-tertiary-fg);
-      background: transparent;
-      border: none;
-      min-height: 44px;
-    }
-    html[data-theme="light"] .tpl-ed-add-main,
-    html[data-theme="light"] .sms-card .tpl-edit-open,
-    html[data-theme="light"] .tpl-fields-toolbar button {
-      background: var(--soft-fill);
-      border: 1px dashed var(--border);
-      color: var(--muted-2);
-      border-radius: var(--radius-md);
-    }
-    html[data-theme="light"] .sms-add-btn {
-      background: #ffffff;
-      border: 1px dashed var(--border);
-      color: var(--blue);
-      border-radius: var(--radius-lg);
-      box-shadow: none;
-      min-height: var(--btn-h);
-    }
-    html[data-theme="light"] .sms-add-btn:active {
-      background: var(--soft-fill);
-    }
-
-    /* Dial tools / brand */
-    html[data-theme="light"] .brand {
-      background: var(--bg);
-    }
-    html[data-theme="light"] .brand-settings {
-      background: #ffffff;
-      color: var(--text);
-      border-color: var(--border);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-    }
-    html[data-theme="light"] .brand-settings.on {
-      background: var(--accent-soft);
-      color: var(--blue);
-      border-color: var(--ver-bd);
-    }
-    html[data-theme="light"] .bar {
-      background: rgba(242, 242, 247, 0.92);
-      backdrop-filter: saturate(180%) blur(16px);
-      -webkit-backdrop-filter: saturate(180%) blur(16px);
-      border-top-color: var(--hairline);
-    }
-
-    /* Inputs / editors */
     html[data-theme="light"] .sms-text,
-    html[data-theme="light"] textarea.sms-edit,
-    html[data-theme="light"] .tpl-ed-textarea,
-    html[data-theme="light"] .tpl-demo-inp,
-    html[data-theme="light"] .offer-fields input.field-inp,
-    html[data-theme="light"] .offer-fields select.field-inp {
+    html[data-theme="light"] textarea.sms-edit {
       background: var(--soft-fill);
       border-color: var(--border);
       color: var(--text);
-      border-radius: var(--radius-md);
     }
-    html[data-theme="light"] .tpl-ed-inp,
-    html[data-theme="light"] #field-modal .box input,
-    html[data-theme="light"] #field-modal .box select,
-    html[data-theme="light"] #field-modal .box textarea {
-      background: var(--soft-fill);
-      border-color: var(--border);
-    }
-    html[data-theme="light"] .num-list {
-      overflow: hidden;
-    }
-    html[data-theme="light"] .num-row:active {
-      background: var(--row-active);
-    }
-
-    /* Chips / language / channel */
     html[data-theme="light"] .lim-pick button,
     html[data-theme="light"] .tpl-cur-units button,
-    html[data-theme="light"] .lang-pick button,
-    html[data-theme="light"] .sms-lang-toggle button,
-    html[data-theme="light"] .tpl-demo-chip {
+    html[data-theme="light"] .lang-pick button {
       background: var(--soft-fill);
       border-color: var(--border);
       color: var(--text);
-      font-weight: 600;
     }
     html[data-theme="light"] .lim-pick button.on,
     html[data-theme="light"] .tpl-cur-units button.on,
-    html[data-theme="light"] .lang-pick button.on,
-    html[data-theme="light"] .sms-lang-toggle button.on,
-    html[data-theme="light"] .tpl-demo-chip.on {
+    html[data-theme="light"] .lang-pick button.on {
       background: var(--chip-on-bg);
       border-color: var(--chip-on-bd);
       color: var(--chip-on-fg);
-      box-shadow: 0 1px 2px rgba(11, 87, 208, 0.18);
-    }
-    html[data-theme="light"] .sms-lang-toggle {
-      background: var(--soft-fill-2);
-      border: none;
-      border-radius: var(--radius-sm);
-      padding: 3px;
     }
     html[data-theme="light"] .bulk-channel {
       background: var(--soft-fill);
@@ -3410,10 +3209,41 @@
     }
     html[data-theme="light"] .offer-check:has(input:checked) {
       background: var(--accent-soft);
+      border-color: var(--tab-on-bd);
+    }
+    html[data-theme="light"] .tools .tool-btns button:not(.red),
+    html[data-theme="light"] .brand-settings {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    html[data-theme="light"] .brand-settings.on {
+      background: var(--accent-soft);
+      color: var(--blue);
       border-color: var(--ver-bd);
     }
-
-    /* Settings */
+    html[data-theme="light"] .sms-add-btn {
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      color: var(--blue);
+      box-shadow: none;
+    }
+    html[data-theme="light"] .sms-add-btn:active {
+      background: var(--soft-fill);
+    }
+    html[data-theme="light"] .settings-actions button {
+      background: #ffffff;
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .settings-actions button:active {
+      background: var(--soft-fill);
+    }
+    html[data-theme="light"] .settings-actions button.danger {
+      color: var(--red);
+      background: rgba(255, 59, 48, 0.06);
+      border-color: rgba(255, 59, 48, 0.22);
+    }
     html[data-theme="light"] .theme-toggle {
       background: var(--soft-fill-2);
       border: none;
@@ -3423,64 +3253,14 @@
       color: var(--text);
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     }
-    html[data-theme="light"] .settings-actions button.danger {
-      color: var(--btn-danger-fg);
-      background: var(--btn-danger-bg);
-      border-color: var(--btn-danger-bd);
+    html[data-theme="light"] .bar {
+      background: rgba(242, 242, 247, 0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-top-color: rgba(60, 60, 67, 0.12);
     }
-
-    /* Template wizard */
-    html[data-theme="light"] #tpl-editor {
+    html[data-theme="light"] .brand {
       background: var(--bg);
-    }
-    html[data-theme="light"] .tpl-ed-head,
-    html[data-theme="light"] .tpl-ed-foot {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: saturate(180%) blur(14px);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
-      border-color: var(--hairline);
-    }
-    html[data-theme="light"] .tpl-ed-steps {
-      gap: 6px;
-      padding: 12px 12px 10px;
-      background: var(--bg);
-    }
-    html[data-theme="light"] .tpl-ed-step {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      color: var(--muted-2);
-      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
-    }
-    html[data-theme="light"] .tpl-ed-step.on {
-      background: var(--chip-on-bg);
-      color: var(--chip-on-fg);
-      border-color: var(--chip-on-bd);
-      box-shadow: 0 1px 2px rgba(11, 87, 208, 0.2);
-    }
-    html[data-theme="light"] .tpl-ed-step.done {
-      background: var(--accent-soft);
-      color: var(--blue);
-      border-color: var(--ver-bd);
-    }
-    html[data-theme="light"] .tpl-ed-field-card {
-      background: #ffffff;
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--card-shadow);
-    }
-    html[data-theme="light"] .tpl-ed-ico-btn {
-      background: var(--soft-fill);
-      border-color: var(--border);
-      color: var(--muted-2);
-      border-radius: var(--radius-sm);
-    }
-    html[data-theme="light"] .tpl-ed-ico-btn:active {
-      background: var(--soft-fill-2);
-    }
-    html[data-theme="light"] .tpl-ed-save-top {
-      border-color: transparent !important;
-      background: #25d366 !important;
-      color: #fff !important;
     }
     html[data-theme="light"] .tpl-field-name-box,
     html[data-theme="light"] .tpl-field-place-box,
@@ -3490,21 +3270,19 @@
       box-shadow: var(--menu-shadow);
       border: 1px solid var(--card-border);
     }
-    html[data-theme="light"] .tpl-field-pick-box > button[data-add-field] {
-      background: var(--soft-fill);
+    html[data-theme="light"] .tpl-ed-field-card {
+      background: #ffffff;
       border-color: var(--border);
     }
-    html[data-theme="light"] .tpl-field-pick-box > button[data-add-field]:active,
-    html[data-theme="light"] .tpl-field-pick-box > button[data-add-field]:focus {
-      background: var(--accent-soft);
-      border-color: var(--ver-bd);
-      outline: none;
+    html[data-theme="light"] .tpl-demo-chip,
+    html[data-theme="light"] .tpl-ed-step {
+      background: var(--soft-fill);
+      color: var(--dim);
     }
-    html[data-theme="light"] .tpl-demo-switch {
-      background: var(--switch-off);
-    }
-    html[data-theme="light"] .tpl-demo-switch.on {
-      background: #34c759;
+    html[data-theme="light"] .tpl-ed-step.on {
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+      border-color: var(--chip-on-bd);
     }
     html[data-theme="light"] .chat-dd-menu {
       background: #ffffff;
@@ -3514,125 +3292,34 @@
     html[data-theme="light"] .sms-saved-toast {
       box-shadow: var(--menu-shadow);
     }
-    html[data-theme="light"] .empty,
-    html[data-theme="light"] .sms-hint,
-    html[data-theme="light"] #status,
-    html[data-theme="light"] .box .lbl,
-    html[data-theme="light"] .tpl-ed-hint,
-    html[data-theme="light"] .tpl-ed-lbl,
-    html[data-theme="light"] .settings-hint,
-    html[data-theme="light"] .settings-label {
+    html[data-theme="light"] .empty {
       color: var(--dim);
     }
     html[data-theme="light"] .field-label {
       color: var(--muted-2);
       font-weight: 600;
     }
+    html[data-theme="light"] .sms-hint {
+      color: var(--dim);
+    }
+    html[data-theme="light"] #status {
+      color: var(--dim);
+    }
+    html[data-theme="light"] .box .lbl {
+      color: var(--dim);
+    }
     html[data-theme="light"] .box .num {
       color: var(--text);
     }
-    html[data-theme="light"] .tpl-picker-item {
-      border-color: var(--border);
+    html[data-theme="light"] .tpl-picker-del {
+      color: var(--red);
+      background: rgba(255, 59, 48, 0.06);
+      border-color: rgba(255, 59, 48, 0.22);
+    }
+    html[data-theme="light"] .bar .stop {
       background: #ffffff;
-    }
-    html[data-theme="light"] .tpl-picker-item:active {
-      background: var(--soft-fill);
-    }
-    html[data-theme="light"] .row button {
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-fg);
-      border-radius: var(--radius-sm);
-      min-height: 34px;
-      padding: 8px 12px;
-    }
-    html[data-theme="light"] .num-row-actions button,
-    html[data-theme="light"] .hist-actions button {
-      border-radius: 8px;
-      min-height: 28px;
-    }
-    html[data-theme="light"] .tpl-ed-empty {
-      background: var(--soft-fill);
-      border: 1px solid var(--border);
-    }
-    html[data-theme="light"] .field-tools button {
-      background: #ffffff;
-      border-color: var(--border);
-      color: var(--muted-2);
     }
 
-
-
-    /* Audit follow-up: chips, micro-actions, nested editor chrome */
-    html[data-theme="light"] .tpl-chip {
-      background: rgba(255, 179, 0, 0.16);
-      border-color: rgba(199, 130, 0, 0.35);
-      color: #9a6700;
-    }
-    html[data-theme="light"] .tpl-chip.unnamed {
-      background: rgba(255, 59, 48, 0.10);
-      border-color: rgba(255, 59, 48, 0.28);
-      color: #c9342a;
-    }
-    html[data-theme="light"] .tpl-ed-caret-hint {
-      color: var(--blue);
-      background: var(--accent-soft);
-    }
-    html[data-theme="light"] .tpl-ed-token {
-      color: var(--blue);
-      background: var(--accent-soft);
-      border-color: var(--ver-bd);
-    }
-    html[data-theme="light"] .tpl-pick-demo {
-      background: var(--soft-fill);
-      border-color: var(--border);
-    }
-    html[data-theme="light"] .tpl-picker-edit {
-      color: var(--blue);
-      background: var(--accent-soft);
-      border-color: var(--ver-bd);
-    }
-    html[data-theme="light"] .tpl-picker-add-list {
-      background: var(--soft-fill);
-    }
-    html[data-theme="light"] .tpl-picker-add-list .tpl-add-item {
-      background: #ffffff;
-    }
-    html[data-theme="light"] .sms-card .sms-copy-btn,
-    html[data-theme="light"] .sms-card .sms-edit-btn,
-    html[data-theme="light"] .sms-struct-btn {
-      background: #ffffff;
-      border-color: var(--border);
-      color: var(--muted-2);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    }
-    html[data-theme="light"] .sms-card-head .sms-del-btn {
-      background: var(--btn-danger-bg);
-      border-color: var(--btn-danger-bd);
-      color: var(--btn-danger-fg);
-    }
-    html[data-theme="light"] .sms-card-head .sms-pin-btn {
-      background: #ffffff;
-      border-color: var(--border);
-      color: var(--muted-2);
-    }
-    html[data-theme="light"] .sms-card-head .sms-pin-btn.on {
-      background: rgba(255, 204, 0, 0.16);
-      border-color: rgba(199, 150, 0, 0.35);
-      color: #9a6700;
-    }
-    html[data-theme="light"] .tpl-field-name-actions button:not(.ok),
-    html[data-theme="light"] .tpl-field-place-actions button:not(.ok) {
-      background: #ffffff;
-      border-color: var(--border);
-      color: var(--text);
-    }
-    html[data-theme="light"] .chat-dd.open .chat-dd-toggle {
-      border-color: rgba(0, 0, 0, 0.12) !important;
-    }
-    html[data-theme="light"] .tpl-ed-title-h3:focus,
-    html[data-theme="light"] .tpl-ed-sms-card .field-label.tpl-ed-label-inp:focus {
-      background: var(--accent-soft-2);
-    }
 
   </style>
 </head>
@@ -3646,7 +3333,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v376</div>
+      <div class="ver" id="app-ver" title="განახლება">v374</div>
     </header>
 
     <div class="tabs">
@@ -3740,7 +3427,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v376</span>
+            <span id="settings-ver">v374</span>
           </div>
         </section>
       </div>
