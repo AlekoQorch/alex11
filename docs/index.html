@@ -1,5 +1,15 @@
 <!DOCTYPE html>
 <html lang="ka">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cc_theme');
+      document.documentElement.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,18 +22,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v353</title>
+  <title>Cold Caller v354</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v353.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v353.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v354.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v354.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v353.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v354.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '353';
+    window.__CC_VER = '354';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -102,7 +112,7 @@
   </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    :root {
+    :root, html[data-theme="dark"] {
       --bg: #111113;
       --surface: #1c1c1f;
       --line: #2e2e32;
@@ -113,6 +123,44 @@
       --green: #4d9fff;
       --red: #ff453a;
       --bar: 80px;
+      --brand-title: #f2f7fb;
+      --tab-on: #eaf6ff;
+      --row-active: #1a2a3a;
+      --called-bg: rgba(37, 211, 102, 0.09);
+      --called-bg-strong: rgba(37, 211, 102, 0.14);
+      --theme-meta: #0a1020;
+      --brand-border: rgba(77, 159, 255, 0.10);
+      --brand-glow: rgba(126, 214, 255, 0.35);
+      --ver-fg: rgba(180, 220, 255, 0.62);
+      --ver-bg: rgba(77, 159, 255, 0.08);
+      --ver-bd: rgba(77, 159, 255, 0.16);
+      --tab-on-bg: rgba(77, 159, 255, 0.18);
+      --tab-on-bd: rgba(126, 214, 255, 0.14);
+    }
+    html[data-theme="light"] {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --line: #e6e9ef;
+      --border: #d5dae3;
+      --text: #16181d;
+      --dim: #667085;
+      --blue: #2b7fff;
+      --green: #2b7fff;
+      --red: #e11d48;
+      --bar: 80px;
+      --brand-title: #0f172a;
+      --tab-on: #0b3a75;
+      --row-active: #e8f1ff;
+      --called-bg: rgba(22, 163, 74, 0.12);
+      --called-bg-strong: rgba(22, 163, 74, 0.18);
+      --theme-meta: #f3f5f8;
+      --brand-border: rgba(15, 23, 42, 0.08);
+      --brand-glow: rgba(43, 127, 255, 0.35);
+      --ver-fg: rgba(15, 23, 42, 0.55);
+      --ver-bg: rgba(43, 127, 255, 0.08);
+      --ver-bd: rgba(43, 127, 255, 0.18);
+      --tab-on-bg: rgba(43, 127, 255, 0.12);
+      --tab-on-bd: rgba(43, 127, 255, 0.22);
     }
     html {
       height: 100%;
@@ -148,7 +196,7 @@
       padding: calc(env(safe-area-inset-top, 0px) + 12px) 20px 14px;
       text-align: center;
       background: var(--bg);
-      border-bottom: 1px solid rgba(77, 159, 255, 0.10);
+      border-bottom: 1px solid var(--brand-border);
     }
     .brand::after {
       content: "";
@@ -158,7 +206,7 @@
       bottom: 0;
       height: 1px;
       border-radius: 0;
-      background: linear-gradient(90deg, transparent, rgba(126, 214, 255, 0.35), transparent);
+      background: linear-gradient(90deg, transparent, var(--brand-glow), transparent);
       opacity: 1;
       transform: none;
       width: auto;
@@ -176,7 +224,7 @@
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 1.1;
-      color: #f2f7fb;
+      color: var(--brand-title);
     }
     .brand .ver {
       display: inline-block;
@@ -187,9 +235,9 @@
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(180, 220, 255, 0.62);
-      background: rgba(77, 159, 255, 0.08);
-      border: 1px solid rgba(77, 159, 255, 0.16);
+      color: var(--ver-fg);
+      background: var(--ver-bg);
+      border: 1px solid var(--ver-bd);
     }
 
     .tabs {
@@ -212,10 +260,10 @@
       transition: background .12s ease, color .12s ease;
     }
     .tabs button.on {
-      background: rgba(77, 159, 255, 0.18);
-      color: #eaf6ff;
+      background: var(--tab-on-bg);
+      color: var(--tab-on);
       font-weight: 600;
-      box-shadow: inset 0 0 0 1px rgba(126, 214, 255, 0.14);
+      box-shadow: inset 0 0 0 1px var(--tab-on-bd);
     }
 
     .body {
@@ -271,16 +319,16 @@
       min-height: 40px;
     }
     .num-row:last-child { border-bottom: none; }
-    .num-row.on { background: #1a2a3a; border-left: 3px solid var(--blue); padding-left: 7px; }
+    .num-row.on { background: var(--row-active); border-left: 3px solid var(--blue); padding-left: 7px; }
     .num-row:focus-within {
-      background: #1a2a3a;
+      background: var(--row-active);
       border-left: 3px solid var(--blue);
       padding-left: 7px;
     }
     .num-list.running .num-row { cursor: pointer; }
     .num-list.running .num-row .num-inp { pointer-events: none; }
     .num-row.called {
-      background: rgba(37, 211, 102, 0.09);
+      background: var(--called-bg);
     }
     .num-row.called .num-inp {
       text-decoration: underline;
@@ -288,7 +336,7 @@
     }
     .num-row.called.on,
     .num-row.called:focus-within {
-      background: rgba(37, 211, 102, 0.14);
+      background: var(--called-bg-strong);
     }
     .num-mark {
       flex-shrink: 0;
@@ -491,7 +539,7 @@
       text-underline-offset: 3px;
     }
     .bulk-list .num-row.on {
-      background: #1a2a3a;
+      background: var(--row-active);
       border-left: 3px solid var(--blue);
       padding-left: 7px;
     }
@@ -2890,13 +2938,125 @@
     }
     .box .go.btn-tg { background: #229ed9; color: #fff; }
     .hide { display: none !important; }
+
+    .brand-settings {
+      position: absolute;
+      top: calc(env(safe-area-inset-top, 0px) + 10px);
+      right: 14px;
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--dim);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      cursor: pointer;
+    }
+    .brand-settings svg { width: 18px; height: 18px; display: block; }
+    .brand-settings:active { transform: scale(0.96); }
+    .brand-settings.on {
+      color: var(--blue);
+      border-color: var(--tab-on-bd);
+      background: var(--tab-on-bg);
+    }
+    .settings-h {
+      font-family: "Outfit", -apple-system, sans-serif;
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin: 4px 0 14px;
+      color: var(--brand-title);
+    }
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .settings-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 0 0 10px;
+    }
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 40px;
+      font-size: 15px;
+    }
+    .settings-row + .settings-row { margin-top: 8px; }
+    .theme-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .theme-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--dim);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .theme-toggle button.on {
+      background: var(--tab-on-bg);
+      color: var(--tab-on);
+      box-shadow: inset 0 0 0 1px var(--tab-on-bd);
+    }
+    .settings-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .settings-actions button {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .settings-actions button.danger { color: var(--red); }
+    .settings-hint {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.4;
+    }
+
   </style>
 </head>
 <body>
   <div class="app">
     <header class="brand">
+      <button type="button" class="brand-settings" id="open-settings" aria-label="პარამეტრები" title="პარამეტრები">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+        </svg>
+      </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v353</div>
+      <div class="ver" id="app-ver" title="განახლება">v354</div>
     </header>
 
     <div class="tabs">
@@ -2960,6 +3120,39 @@
           <button class="red" id="clr-hist" type="button" style="padding-right:0">გასუფთავება</button>
         </div>
         <div id="hist"><p class="empty">ცარიელია</p></div>
+      </div>
+
+      <div class="page" id="p-settings">
+        <h2 class="settings-h">პარამეტრები</h2>
+
+        <section class="settings-card">
+          <div class="settings-label">გარეგნობა</div>
+          <div class="settings-row">
+            <span>თემა</span>
+            <div class="theme-toggle" id="theme-toggle" role="group" aria-label="თემა">
+              <button type="button" data-theme-set="dark">მუქი</button>
+              <button type="button" data-theme-set="light">ღია</button>
+            </div>
+          </div>
+          <p class="settings-hint">მუქი ან ღია რეჟიმი ინახება ამ მოწყობილობაზე.</p>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-label">მონაცემები</div>
+          <div class="settings-actions">
+            <button type="button" id="settings-clr-hist" class="danger">ისტორიის გასუფთავება</button>
+            <button type="button" id="settings-clr-nums" class="danger">დარეკვის ნომრების გასუფთავება</button>
+            <button type="button" id="settings-clr-bulk" class="danger">მასობრივი ნომრების გასუფთავება</button>
+          </div>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-label">აპლიკაცია</div>
+          <div class="settings-row">
+            <span>ვერსია</span>
+            <span id="settings-ver">v354</span>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -5518,18 +5711,43 @@ The main requirement is that the car is in a washed condition. It must be photog
     function currentTab() {
       return document.querySelector('.tabs button.on')?.dataset.v || 'dial';
     }
-    const TAB_IDS = ['dial', 'sms', 'bulk', 'history'];
+    const TAB_IDS = ['dial', 'sms', 'bulk', 'history', 'settings'];
+    const THEME_KEY = 'cc_theme';
+
+    function currentTheme() {
+      const t = document.documentElement.getAttribute('data-theme');
+      return t === 'light' ? 'light' : 'dark';
+    }
+    function applyTheme(theme, persist) {
+      const t = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        const cs = getComputedStyle(document.documentElement);
+        meta.setAttribute('content', (cs.getPropertyValue('--theme-meta') || '').trim() || (t === 'light' ? '#f3f5f8' : '#0a1020'));
+      }
+      document.querySelectorAll('#theme-toggle [data-theme-set]').forEach(b => {
+        b.classList.toggle('on', b.dataset.themeSet === t);
+      });
+      $('open-settings')?.classList.toggle('on', currentTab() === 'settings');
+      if (persist !== false) {
+        try { localStorage.setItem(THEME_KEY, t); } catch {}
+      }
+    }
+    function syncThemeToggle() {
+      applyTheme(currentTheme(), false);
+    }
+
     function goTab(v) {
       if (!TAB_IDS.includes(v)) v = 'dial';
-      // სხვა ტაბზე გადასვლა — აქტიური სესიები გაჩერდეს
-      if (v !== 'dial' && S.run) stopAll();
-      if (v !== 'bulk' && B.run) stopBulk({ silent: true });
+      if (v !== 'dial' && typeof S !== 'undefined' && S.run) stopAll();
+      if (v !== 'bulk' && typeof B !== 'undefined' && B.run) stopBulk({ silent: true });
       document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
       document.querySelectorAll('.page').forEach(x => x.classList.remove('on'));
       $('p-' + v).classList.add('on');
       $('action-bar').classList.toggle('hide', v !== 'dial' && v !== 'bulk');
+      $('open-settings')?.classList.toggle('on', v === 'settings');
       try { localStorage.setItem('last_tab', v); } catch {}
-      // SMS ტაბზე — გალურჯებული / მიმდინარე ნომერი
       if (v === 'sms') fillSmsTarget();
       if (v === 'bulk') {
         paintBulkChannelButtons();
@@ -5540,6 +5758,11 @@ The main requirement is that the car is in a washed condition. It must be photog
         updateBulkBar();
       }
       if (v === 'dial') updateStartBtn();
+      if (v === 'settings') {
+        syncThemeToggle();
+        const sv = $('settings-ver');
+        if (sv) sv.textContent = 'v' + (window.__CC_VER || '');
+      }
     }
 
     const NUM_ROWS_START = 5;
@@ -5976,6 +6199,33 @@ The main requirement is that the car is in a washed condition. It must be photog
     }
 
     document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => goTab(b.dataset.v));
+    $('open-settings')?.addEventListener('click', e => {
+      e.preventDefault();
+      goTab(currentTab() === 'settings' ? 'dial' : 'settings');
+    });
+    $('theme-toggle')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-theme-set]');
+      if (!b) return;
+      e.preventDefault();
+      applyTheme(b.dataset.themeSet, true);
+    });
+    $('settings-clr-hist')?.addEventListener('click', () => {
+      if (!confirm('წავშალოთ ზარების ისტორია?')) return;
+      localStorage.removeItem('hist');
+      showHist();
+      showAppToast('ისტორია გასუფთავებულია', 1400);
+    });
+    $('settings-clr-nums')?.addEventListener('click', () => {
+      if (!confirm('წავშალოთ დარეკვის ნომრები?')) return;
+      clearAll();
+      showAppToast('ნომრები გასუფთავებულია', 1400);
+    });
+    $('settings-clr-bulk')?.addEventListener('click', () => {
+      if (!confirm('წავშალოთ მასობრივი ნომრები?')) return;
+      clearBulkNums();
+      showAppToast('მასობრივი ნომრები გასუფთავებულია', 1400);
+    });
+
 
     $('sms-num').addEventListener('input', () => {
       applySmsNumberFromField($('sms-num').value, $('sms-num'));
@@ -8810,6 +9060,8 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       const verEl = $('app-ver');
       if (verEl && window.__CC_VER) verEl.textContent = 'v' + window.__CC_VER;
     } catch {}
+    try { syncThemeToggle(); } catch {}
+
     try { onNumsChange(); } catch {}
     try { updateBulkBar(); } catch {}
     const bulkRestore = restoreBulkSession();
