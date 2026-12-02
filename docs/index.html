@@ -25,18 +25,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v365</title>
+  <title>Cold Caller v366</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v365.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v365.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v366.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v366.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v365.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v366.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '365';
+    window.__CC_VER = '366';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -464,6 +464,10 @@
       -webkit-appearance: none;
       appearance: none;
       margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -471,7 +475,7 @@
       font-size: 13px;
       font-weight: 600;
       font-family: inherit;
-      line-height: 1.2;
+      line-height: 1;
       padding: 8px 12px;
       box-shadow: var(--card-shadow);
       cursor: pointer;
@@ -3077,7 +3081,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v365</div>
+      <div class="ver" id="app-ver" title="განახლება">v366</div>
     </header>
 
     <div class="tabs">
@@ -3138,7 +3142,7 @@
       <div class="page" id="p-history">
         <div class="tools" style="margin-bottom:8px">
           <span id="day-stats">დღეს: 0 ზარი</span>
-          <button class="red" id="clr-hist" type="button" style="padding-right:0">გასუფთავება</button>
+          <button class="red" id="clr-hist" type="button">გასუფთავება</button>
         </div>
         <div id="hist"><p class="empty">ცარიელია</p></div>
       </div>
@@ -3171,7 +3175,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v365</span>
+            <span id="settings-ver">v366</span>
           </div>
         </section>
       </div>
