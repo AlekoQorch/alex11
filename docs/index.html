@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v407</title>
+  <title>Cold Caller v408</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v407.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v407.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v408.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v408.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v407.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v408.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '407';
+    window.__CC_VER = '408';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -348,8 +348,8 @@
 
     .tabs {
       display: flex;
-      gap: 8px;
-      margin: 2px 14px 14px;
+      gap: 0;
+      margin: 2px 12px 14px;
       padding: 0;
       background: transparent;
       border: none;
@@ -360,30 +360,44 @@
     .tabs button {
       flex: 1;
       position: relative;
-      border: 1px solid transparent;
+      border: none;
       background: transparent;
       color: var(--dim);
       font-size: 12.5px;
       font-weight: 600;
       font-family: inherit;
-      letter-spacing: -0.015em;
-      padding: 9px 8px;
-      min-height: 38px;
-      border-radius: 12px;
+      letter-spacing: -0.01em;
+      padding: 10px 4px 16px;
+      min-height: 42px;
+      border-radius: 0;
       box-shadow: none;
-      transition: color .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+      transition: color .15s ease;
     }
-    .tabs button::after { display: none; }
-    .tabs button:active {
-      color: var(--blue);
-      background: color-mix(in srgb, var(--blue) 8%, transparent);
+    .tabs button::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: transparent;
+      transform: translateX(-50%) scale(0.4);
+      opacity: 0;
+      transition: background .15s ease, opacity .15s ease, transform .18s ease, box-shadow .15s ease;
     }
+    .tabs button:active { color: var(--blue); }
     .tabs button.on {
-      background: color-mix(in srgb, var(--blue) 12%, transparent);
+      background: transparent;
       color: var(--blue);
-      border-color: color-mix(in srgb, var(--blue) 55%, transparent);
       font-weight: 750;
-      box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 18%, transparent);
+      box-shadow: none;
+    }
+    .tabs button.on::after {
+      background: var(--blue);
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 22%, transparent);
     }
 
     .body {
@@ -3219,19 +3233,21 @@
     html[data-theme="light"] .tabs button {
       color: var(--dim);
       font-weight: 600;
-      min-height: 38px;
+      min-height: 42px;
       background: transparent;
       box-shadow: none;
     }
     html[data-theme="light"] .tabs button.on {
-      background: color-mix(in srgb, #2f7fe0 10%, #ffffff);
+      background: transparent;
       color: #2f7fe0;
-      border-color: color-mix(in srgb, #2f7fe0 45%, transparent);
-      box-shadow: 0 0 0 1px rgba(47, 127, 224, 0.12);
+      box-shadow: none;
+    }
+    html[data-theme="light"] .tabs button.on::after {
+      background: #2f7fe0;
+      box-shadow: 0 0 0 3px rgba(47, 127, 224, 0.18);
     }
     html[data-theme="light"] .tabs button:active {
       color: #2f7fe0;
-      background: color-mix(in srgb, #2f7fe0 7%, transparent);
     }
 
     /* Cards / lists / modals */
@@ -3708,7 +3724,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v407</div>
+      <div class="ver" id="app-ver" title="განახლება">v408</div>
     </header>
 
     <div class="tabs">
@@ -3802,7 +3818,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v407</span>
+            <span id="settings-ver">v408</span>
           </div>
         </section>
       </div>
