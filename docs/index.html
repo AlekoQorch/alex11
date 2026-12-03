@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v388</title>
+  <title>Cold Caller v389</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v388.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v388.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v389.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v389.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v388.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v389.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '388';
+    window.__CC_VER = '389';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -233,7 +233,7 @@
       --chip-on-fg: #ffffff;
       --chip-on-bd: #2f7fe0;
       --chip-off-fg: #1c1c1e;
-      --chip-off-bg: #eaeaed;
+      --chip-off-bg: #ffffff;
       --card-border: rgba(60, 60, 67, 0.16);
       --accent-soft: rgba(77, 159, 255, 0.12);
       --accent-soft-2: rgba(77, 159, 255, 0.07);
@@ -3383,7 +3383,7 @@
     html[data-theme="light"] .lang-pick button,
     html[data-theme="light"] .sms-lang-toggle button,
     html[data-theme="light"] .tpl-demo-chip {
-      background: var(--soft-fill);
+      background: var(--surface);
       border-color: var(--border);
       color: var(--text);
       font-weight: 600;
@@ -3488,7 +3488,7 @@
       box-shadow: var(--card-shadow);
     }
     html[data-theme="light"] .tpl-ed-ico-btn {
-      background: var(--chip-off-bg);
+      background: var(--surface);
       border-color: var(--border);
       color: var(--text);
       border-radius: var(--radius-sm);
@@ -3574,7 +3574,7 @@
       border: 1px solid var(--border);
     }
     html[data-theme="light"] .field-tools button {
-      background: var(--chip-off-bg);
+      background: var(--surface);
       border-color: var(--border);
       color: var(--text);
     }
@@ -3618,11 +3618,21 @@
     }
     html[data-theme="light"] .sms-card .sms-copy-btn,
     html[data-theme="light"] .sms-card .sms-edit-btn,
-    html[data-theme="light"] .sms-card-head .sms-struct-btn {
-      background: var(--chip-off-bg);
+    html[data-theme="light"] .sms-card-head .sms-struct-btn,
+    html[data-theme="light"] .sms-card-head .sms-pin-btn,
+    html[data-theme="light"] .sms-card-head .sms-del-btn {
+      background: var(--surface);
       border-color: var(--border);
       color: var(--text);
       box-shadow: none;
+    }
+    html[data-theme="light"] .sms-card-head .sms-pin-btn {
+      color: var(--dim);
+    }
+    html[data-theme="light"] .sms-card-head .sms-pin-btn.on {
+      background: var(--chip-on-bg);
+      border-color: var(--chip-on-bd);
+      color: var(--chip-on-fg);
     }
     html[data-theme="light"] .tpl-field-name-actions button:not(.ok),
     html[data-theme="light"] .tpl-field-place-actions button:not(.ok) {
@@ -3692,7 +3702,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v388</div>
+      <div class="ver" id="app-ver" title="განახლება">v389</div>
     </header>
 
     <div class="tabs">
@@ -3786,7 +3796,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v388</span>
+            <span id="settings-ver">v389</span>
           </div>
         </section>
       </div>
