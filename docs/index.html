@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v390</title>
+  <title>Cold Caller v391</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v390.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v390.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v391.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v391.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v390.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v391.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '390';
+    window.__CC_VER = '391';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1024,20 +1024,24 @@
       width: 32px;
       height: 28px;
       min-width: 0;
+      margin: 0;
       padding: 0;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--bg);
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 600;
-      font-family: inherit;
-      line-height: 1;
+      color: var(--dim);
       display: grid;
       place-items: center;
       cursor: pointer;
       z-index: 2;
+      transition: color 0.12s ease, border-color 0.12s ease, background 0.12s ease, transform 0.1s ease;
     }
+    .sms-card-head .sms-del-btn svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+    .sms-card-head .sms-del-btn:active { transform: scale(0.94); }
     .sms-card-head.has-del {
       /* equal side padding so title stays centered with × left / pin right */
       padding-left: 36px;
@@ -3632,11 +3636,12 @@
     html[data-theme="light"] .sms-card-head .sms-del-btn {
       background: var(--surface);
       border-color: var(--border);
-      color: var(--text);
+      color: var(--dim);
       box-shadow: none;
     }
-    html[data-theme="light"] .sms-card-head .sms-pin-btn {
-      color: var(--dim);
+    html[data-theme="light"] .sms-card .sms-copy-btn,
+    html[data-theme="light"] .sms-card .sms-edit-btn {
+      color: var(--text);
     }
     html[data-theme="light"] .sms-card-head .sms-pin-btn.on {
       background: var(--chip-on-bg);
@@ -3711,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v390</div>
+      <div class="ver" id="app-ver" title="განახლება">v391</div>
     </header>
 
     <div class="tabs">
@@ -3805,7 +3810,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v390</span>
+            <span id="settings-ver">v391</span>
           </div>
         </section>
       </div>
@@ -4689,8 +4694,9 @@ ${ALDAGI_DETAILS}`;
         saveHiddenSms(hidden);
       }
     }
+    const SMS_DEL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
     function smsDelBtn(id) {
-      return `<button type="button" class="sms-del-btn" data-del-tpl="${escapeHtml(id)}" aria-label="შაბლონის წაშლა">×</button>`;
+      return `<button type="button" class="sms-del-btn" data-del-tpl="${escapeHtml(id)}" aria-label="შაბლონის წაშლა" title="წაშლა">${SMS_DEL_ICON}</button>`;
     }
 
     const SMS_FIELD_VALS_KEY = 'cc_sms_field_vals';
