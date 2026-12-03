@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v409</title>
+  <title>Cold Caller v410</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v409.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v409.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v410.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v410.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v409.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v410.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '409';
+    window.__CC_VER = '410';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1234,17 +1234,19 @@
       align-items: center;
       gap: 10px;
       padding: 12px 14px calc(12px);
-      padding-top: calc(12px + env(safe-area-inset-top, 0px));
+      padding-top: calc(28px + env(safe-area-inset-top, 0px));
       border-bottom: 1px solid var(--line);
       background: var(--surface);
     }
     .tpl-ed-head h2 {
       flex: 1;
       margin: 0;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.02em;
       text-align: center;
+      line-height: 1.25;
+      padding-top: 2px;
     }
     .tpl-ed-x, .tpl-ed-save-top {
       flex: 0 0 auto;
@@ -3702,7 +3704,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v409</div>
+      <div class="ver" id="app-ver" title="განახლება">v410</div>
     </header>
 
     <div class="tabs">
@@ -3796,7 +3798,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v409</span>
+            <span id="settings-ver">v410</span>
           </div>
         </section>
       </div>
