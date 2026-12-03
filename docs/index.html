@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v381</title>
+  <title>Cold Caller v382</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v381.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v381.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v382.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v382.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v381.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v382.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '381';
+    window.__CC_VER = '382';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3685,7 +3685,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v381</div>
+      <div class="ver" id="app-ver" title="განახლება">v382</div>
     </header>
 
     <div class="tabs">
@@ -3779,7 +3779,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v381</span>
+            <span id="settings-ver">v382</span>
           </div>
         </section>
       </div>
@@ -8526,8 +8526,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('aldagi')) {
         parts.push(`
         <div class="sms-card" data-id="aldagi">
-          <div class="sms-card-head has-del">
+          <div class="sms-card-head has-del has-struct">
             ${smsDelBtn('aldagi')}
+            ${smsStructBtn('aldagi')}
             ${smsPinBtn('aldagi')}
             <h3>ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
@@ -8574,8 +8575,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('home')) {
         parts.push(`
         <div class="sms-card" data-id="home">
-          <div class="sms-card-head has-del">
+          <div class="sms-card-head has-del has-struct">
             ${smsDelBtn('home')}
+            ${smsStructBtn('home')}
             ${smsPinBtn('home')}
             <h3>ᲑᲘᲜᲐ ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
@@ -8602,8 +8604,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('noanswer')) {
         parts.push(`
         <div class="sms-card" data-id="noanswer">
-          <div class="sms-card-head has-del">
+          <div class="sms-card-head has-del has-struct">
             ${smsDelBtn('noanswer')}
+            ${smsStructBtn('noanswer')}
             ${smsPinBtn('noanswer')}
             <h3>ᲐᲠ ᲞᲐᲡᲣᲮᲝᲑᲡ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
@@ -8618,8 +8621,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('tariff')) {
         parts.push(`
         <div class="sms-card" data-id="tariff">
-          <div class="sms-card-head has-del">
+          <div class="sms-card-head has-del has-struct">
             ${smsDelBtn('tariff')}
+            ${smsStructBtn('tariff')}
             ${smsPinBtn('tariff')}
             <h3>ᲢᲐᲠᲘᲤᲘᲡ ᲓᲐᲐᲜᲒᲐᲠᲘᲨᲔᲑᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
@@ -8634,8 +8638,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('photos')) {
         parts.push(`
         <div class="sms-card" data-id="photos">
-          <div class="sms-card-head has-del">
+          <div class="sms-card-head has-del has-struct">
             ${smsDelBtn('photos')}
+            ${smsStructBtn('photos')}
             ${smsPinBtn('photos')}
             <h3>ᲓᲐᲡᲣᲠᲐᲗᲔᲑᲘᲡ ᲘᲜᲡᲢᲠᲣᲥᲪᲘᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
@@ -8650,8 +8655,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('intro')) {
         parts.push(`
         <div class="sms-card" data-id="intro">
-          <div class="sms-card-head has-del">
+          <div class="sms-card-head has-del has-struct">
             ${smsDelBtn('intro')}
+            ${smsStructBtn('intro')}
             ${smsPinBtn('intro')}
             <h3>ᲞᲐᲢᲐᲠᲐ SMS-ᲘᲡ ᲓᲐᲢᲝᲕᲔᲑᲐ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
@@ -8671,8 +8677,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!isSmsHidden('docs')) {
         parts.push(`
         <div class="sms-card" data-id="docs">
-          <div class="sms-card-head has-del">
+          <div class="sms-card-head has-del has-struct">
             ${smsDelBtn('docs')}
+            ${smsStructBtn('docs')}
             ${smsPinBtn('docs')}
             <h3>ᲓᲝᲙᲣᲛᲔᲜᲢᲔᲑᲘᲡ ᲚᲘᲜᲙᲘ</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
@@ -8959,7 +8966,16 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       const openEdBtn = e.target.closest('[data-open-tpl-ed]');
       if (openEdBtn) {
         e.preventDefault();
-        openTplEditor(openEdBtn.dataset.openTplEd, false);
+        const tid = openEdBtn.dataset.openTplEd;
+        if (isCustomSmsId(tid)) {
+          openTplEditor(tid, false);
+        } else {
+          const ta = document.querySelector(`textarea.sms-edit[data-tpl="${tid}"]`);
+          if (!ta) return;
+          const unlocking = ta.hasAttribute('readonly');
+          if (unlocking) lockAllSmsEditing(ta);
+          setSmsEditing(ta, unlocking, unlocking ? undefined : { toast: true });
+        }
         return;
       }
 
