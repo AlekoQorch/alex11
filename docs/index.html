@@ -29,12 +29,12 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v384</title>
+  <title>Cold Caller v385</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v384.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v384.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v385.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v385.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v384.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v385.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -3688,7 +3688,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v384</div>
+      <div class="ver" id="app-ver" title="განახლება">v385</div>
     </header>
 
     <div class="tabs">
@@ -3782,7 +3782,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v384</span>
+            <span id="settings-ver">v385</span>
           </div>
         </section>
       </div>
@@ -5865,7 +5865,80 @@ ${ALDAGI_DETAILS}`;
       }
       updateTplPreviewTextOnly();
     }
-    function builtinCatalogEntry(id) {
+    function builtinFieldsFor(tplId) {
+      const id = normalizeTplId(tplId);
+      if (id === 'intro') {
+        return [{
+          id: 'lang',
+          type: 'preset',
+          label: 'ენა',
+          options: ['ქართული', 'ინგლისური', 'ორივე']
+        }];
+      }
+      if (id === 'aldagi') {
+        return [
+          { id: 'tariff', type: 'currency', label: 'ტარიფი ($)' },
+          { id: 'car', type: 'currency', label: 'ავტომობილი ($)' },
+          { id: 'franchise', type: 'preset', label: 'ფრანშიზა (%)', options: OFFER_LIMITS.franchise.slice() },
+          { id: 'third', type: 'preset', label: 'მესამე პირი', options: OFFER_LIMITS.third.slice() },
+          { id: 'health', type: 'preset', label: 'მძღოლისა და მგზავრების ჯანმრთელობა', options: OFFER_LIMITS.health.slice() },
+          {
+            id: 'electric',
+            type: 'checkbox',
+            label: 'ავტომობილის ტიპი',
+            title: 'ავტომობილი ელექტროა',
+            hint: 'დატენვაზე 20% · EV Power',
+            onText: '\n\nფრანშიზა 20% ელექტრო ნაწილებზე.',
+            offText: ''
+          }
+        ];
+      }
+      if (id === 'home') {
+        return [
+          { id: 'property', type: 'currency', label: 'ქონების, რემონტის/ავეჯის/ტექნიკის ლიმიტი ($)' },
+          {
+            id: 'contents',
+            type: 'preset',
+            label: 'რემონტის/ავეჯის/ტექნიკის ლიმიტი',
+            options: HOME_CONTENTS_ALL.map(n => n + '$')
+          },
+          { id: 'third', type: 'preset', label: 'მესამე პირის ლიმიტი', options: HOME_THIRD_LIMITS.slice() }
+        ];
+      }
+      return [];
+    }
+    function cloneBuiltinFields(tplId) {
+      return builtinFieldsFor(tplId).map(f => ({
+        ...f,
+        options: Array.isArray(f.options) ? f.options.slice() : f.options
+      }));
+    }
+    function fieldStructKey(f) {
+      const opts = Array.isArray(f.options) ? f.options.map(o => String(o)).join('\0') : '';
+      return [f.id, f.type, f.label || '', f.title || '', f.hint || '', f.onText || '', f.offText || '', opts].join('|');
+    }
+    function fieldsMatchBuiltin(fields, defaults) {
+      const a = normalizeCustomFields(fields);
+      const b = normalizeCustomFields(defaults);
+      if (a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) {
+        if (fieldStructKey(a[i]) !== fieldStructKey(b[i])) return false;
+      }
+      return true;
+    }
+    function builtinEditorText(tplId) {
+      const id = normalizeTplId(tplId);
+      if (id === 'home') {
+        return isEn('home') ? HOME_OFFER_BODY_EN : HOME_OFFER_BODY;
+      }
+      if (id === 'intro') {
+        return introMsg(langPick.intro || 'ka');
+      }
+      const saved = getSmsEdit(id, 'ka');
+      if (saved != null && String(saved).trim()) return saved;
+      return defaultMsgForTpl(id, getPhone()) || '';
+    }
+        function builtinCatalogEntry(id) {
       return BUILTIN_TPL_CATALOG.find(e => e.id === id) || null;
     }
     function draftFromExistingTpl(tplId) {
@@ -5880,15 +5953,11 @@ ${ALDAGI_DETAILS}`;
       }
       const b = builtinCatalogEntry(tplId);
       if (!b) return null;
-      const saved = getSmsEdit(tplId, 'ka');
-      const text = (saved != null && String(saved).trim())
-        ? saved
-        : (defaultMsgForTpl(tplId, getPhone()) || '');
       return {
         title: b.title || '',
         description: '',
-        text,
-        fields: []
+        text: builtinEditorText(tplId),
+        fields: cloneBuiltinFields(tplId)
       };
     }
     function openTplEditor(tplId, isNew) {
@@ -5980,8 +6049,9 @@ ${ALDAGI_DETAILS}`;
         setInPicker(id, true);
         tplEditorState.id = id;
       } else if (tplEditorState.fromBuiltin) {
-        // Keep built-in card UI; persist edited text. If fields were added, fork to custom.
-        if (fields.length) {
+        // Keep built-in card when structure matches defaults; fork only if fields were changed.
+        const defaults = cloneBuiltinFields(id);
+        if (!fieldsMatchBuiltin(fields, defaults)) {
           const srcBuiltin = id;
           const pinned = isInPicker(srcBuiltin);
           id = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
