@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v410</title>
+  <title>Cold Caller v411</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v410.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v410.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v411.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v411.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v410.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v411.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '410';
+    window.__CC_VER = '411';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -136,11 +136,11 @@
       --called-bg: rgba(37, 211, 102, 0.09);
       --called-bg-strong: rgba(37, 211, 102, 0.14);
       --theme-meta: #0a1020;
-      --brand-border: rgba(77, 159, 255, 0.10);
-      --brand-glow: rgba(126, 214, 255, 0.35);
-      --ver-fg: rgba(180, 200, 255, 0.62);
-      --ver-bg: rgba(77, 159, 255, 0.08);
-      --ver-bd: rgba(77, 159, 255, 0.16);
+      --brand-border: rgba(77, 159, 255, 0.32);
+      --brand-glow: rgba(77, 159, 255, 0.90);
+      --ver-fg: #4d9fff;
+      --ver-bg: rgba(77, 159, 255, 0.16);
+      --ver-bd: rgba(77, 159, 255, 0.48);
       --tab-on-bg: rgba(77, 159, 255, 0.18);
       --tab-on-bd: rgba(126, 214, 255, 0.14);
       --muted-2: #7a7a82;
@@ -209,11 +209,11 @@
       --called-bg: rgba(52, 199, 89, 0.12);
       --called-bg-strong: rgba(52, 199, 89, 0.18);
       --theme-meta: #f2f2f7;
-      --brand-border: rgba(60, 60, 67, 0.12);
-      --brand-glow: rgba(77, 159, 255, 0.22);
+      --brand-border: rgba(47, 127, 224, 0.28);
+      --brand-glow: rgba(47, 127, 224, 0.72);
       --ver-fg: #2f7fe0;
-      --ver-bg: rgba(77, 159, 255, 0.10);
-      --ver-bd: rgba(77, 159, 255, 0.22);
+      --ver-bg: rgba(47, 127, 224, 0.12);
+      --ver-bd: rgba(47, 127, 224, 0.42);
       --tab-on-bg: #3b8aef;
       --tab-on-bd: #2f7fe0;
       --muted-2: #48484a;
@@ -307,12 +307,13 @@
       left: 24px;
       right: 24px;
       bottom: 0;
-      height: 1px;
+      height: 1.5px;
       border-radius: 0;
-      background: linear-gradient(90deg, transparent, var(--brand-glow), transparent);
-      opacity: 1;
+      background: linear-gradient(90deg, transparent 0%, var(--blue) 22%, var(--blue) 78%, transparent 100%);
+      opacity: 0.85;
       transform: none;
       width: auto;
+      box-shadow: 0 0 10px color-mix(in srgb, var(--blue) 45%, transparent);
     }
     .brand h1 {
       position: relative;
@@ -338,10 +339,10 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--ver-fg);
+      color: var(--blue);
       background: var(--ver-bg);
       border: 1px solid var(--ver-bd);
     }
@@ -3704,7 +3705,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v410</div>
+      <div class="ver" id="app-ver" title="განახლება">v411</div>
     </header>
 
     <div class="tabs">
@@ -3798,7 +3799,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v410</span>
+            <span id="settings-ver">v411</span>
           </div>
         </section>
       </div>
