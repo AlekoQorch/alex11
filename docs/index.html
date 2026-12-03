@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v394</title>
+  <title>Cold Caller v395</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v394.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v394.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v395.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v395.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v394.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v395.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '394';
+    window.__CC_VER = '395';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -131,7 +131,7 @@
       --red: #ff453a;
       --bar: 80px;
       --brand-title: #f2f7fb;
-      --tab-on: #4d9fff;
+      --tab-on: #ffffff;
       --row-active: #1a2a3a;
       --called-bg: rgba(37, 211, 102, 0.09);
       --called-bg-strong: rgba(37, 211, 102, 0.14);
@@ -141,8 +141,8 @@
       --ver-fg: rgba(180, 200, 255, 0.62);
       --ver-bg: rgba(77, 159, 255, 0.08);
       --ver-bd: rgba(77, 159, 255, 0.16);
-      --tab-on-bg: transparent;
-      --tab-on-bd: #4d9fff;
+      --tab-on-bg: #4d9fff;
+      --tab-on-bd: #7eb8ff;
       --muted-2: #7a7a82;
       --muted-3: #55555c;
       --focus-muted: #c8c8ce;
@@ -204,7 +204,7 @@
       --red: #ff3b30;
       --bar: 80px;
       --brand-title: #1c1c1e;
-      --tab-on: #2f7fe0;
+      --tab-on: #ffffff;
       --row-active: rgba(77, 159, 255, 0.14);
       --called-bg: rgba(52, 199, 89, 0.12);
       --called-bg-strong: rgba(52, 199, 89, 0.18);
@@ -214,8 +214,8 @@
       --ver-fg: #2f7fe0;
       --ver-bg: rgba(77, 159, 255, 0.10);
       --ver-bd: rgba(77, 159, 255, 0.22);
-      --tab-on-bg: transparent;
-      --tab-on-bd: #3b8aef;
+      --tab-on-bg: #3b8aef;
+      --tab-on-bd: #2f7fe0;
       --muted-2: #48484a;
       --muted-3: #636366;
       --focus-muted: #1c1c1e;
@@ -291,29 +291,28 @@
       padding-bottom: calc(var(--bar) + 24px);
     }
 
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin: 0 0 12px;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--hairline);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
     .brand {
       position: relative;
       overflow: hidden;
-      margin: 0 0 12px;
+      margin: 0;
       /* Sit below Dynamic Island / iOS status blur band */
-      padding: calc(env(safe-area-inset-top, 0px) + 28px) 20px 16px;
+      padding: calc(env(safe-area-inset-top, 0px) + 22px) 20px 10px;
       text-align: center;
-      background: var(--bg);
-      border-bottom: 1px solid var(--brand-border);
+      background: transparent;
+      border-bottom: none;
     }
-    .brand::after {
-      content: "";
-      position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: 0;
-      height: 1px;
-      border-radius: 0;
-      background: linear-gradient(90deg, transparent, var(--brand-glow), transparent);
-      opacity: 1;
-      transform: none;
-      width: auto;
-    }
+    .brand::after { display: none; }
     .brand h1 {
       position: relative;
       z-index: 1;
@@ -346,55 +345,39 @@
       border: 1px solid var(--ver-bd);
     }
 
-    .tabs {
+    .app-header .tabs {
       display: flex;
-      gap: 0;
+      gap: 2px;
       margin: 0 16px 12px;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line);
-      border-radius: 0;
-      padding: 0;
+      padding: 3px;
+      background: var(--soft-fill-2);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
       box-shadow: none;
     }
-    .tabs button {
+    .app-header .tabs button {
       flex: 1;
       position: relative;
       border: none;
       background: transparent;
       color: var(--dim);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       font-family: inherit;
       letter-spacing: -0.01em;
-      padding: 11px 4px 12px;
-      min-height: 0;
-      border-radius: 0;
+      padding: 8px 4px;
+      min-height: 34px;
+      border-radius: 9px;
       box-shadow: none;
-      transition: color .15s ease;
+      transition: background .14s ease, color .14s ease, box-shadow .14s ease;
     }
-    .tabs button::after {
-      content: "";
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      bottom: -1px;
-      height: 2px;
-      border-radius: 2px;
-      background: transparent;
-      transition: background .15s ease, left .15s ease, right .15s ease;
-    }
-    .tabs button:active { opacity: 0.75; transform: none; }
-    .tabs button.on {
-      background: transparent;
-      color: var(--tab-on);
+    .app-header .tabs button::after { display: none; }
+    .app-header .tabs button:active { opacity: 0.88; transform: none; }
+    .app-header .tabs button.on {
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
       font-weight: 700;
-      box-shadow: none;
-    }
-    .tabs button.on::after {
-      background: var(--tab-on-bd);
-      left: 8%;
-      right: 8%;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
     }
 
     .body {
@@ -3126,9 +3109,9 @@
     .brand-settings svg { width: 18px; height: 18px; display: block; }
     .brand-settings:active { transform: scale(0.96); }
     .brand-settings.on {
-      color: var(--blue);
-      border-color: var(--tab-on-bd);
-      background: var(--tab-on-bg);
+      color: var(--chip-on-fg);
+      border-color: var(--chip-on-bd);
+      background: var(--chip-on-bg);
     }
     .settings-h {
       font-family: "Outfit", -apple-system, sans-serif;
@@ -3221,23 +3204,23 @@
     }
 
     /* Navigation — iOS segmented */
-    html[data-theme="light"] .tabs {
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line);
-      box-shadow: none;
-      padding: 0;
-      border-radius: 0;
+    html[data-theme="light"] .app-header {
+      background: rgba(242, 242, 247, 0.88);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
     }
-    html[data-theme="light"] .tabs button {
-      color: var(--dim);
+    html[data-theme="light"] .app-header .tabs {
+      background: #e5e5ea;
+      border-color: rgba(60, 60, 67, 0.10);
+    }
+    html[data-theme="light"] .app-header .tabs button {
+      color: var(--muted-2);
       font-weight: 600;
-      min-height: 0;
+      min-height: 34px;
     }
-    html[data-theme="light"] .tabs button.on {
-      background: transparent;
-      color: var(--tab-on);
-      box-shadow: none;
+    html[data-theme="light"] .app-header .tabs button.on {
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+      box-shadow: 0 1px 2px rgba(59, 138, 239, 0.25);
     }
 
     /* Cards / lists / modals */
@@ -3342,7 +3325,7 @@
 
     /* Dial tools / brand */
     html[data-theme="light"] .brand {
-      background: var(--bg);
+      background: transparent;
     }
     html[data-theme="light"] .brand-settings {
       background: #ffffff;
@@ -3706,23 +3689,24 @@
 </head>
 <body>
   <div class="app">
-    <header class="brand">
-      <button type="button" class="brand-settings" id="open-settings" aria-label="პარამეტრები" title="პარამეტრები">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
-        </svg>
-      </button>
-      <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v394</div>
+    <header class="app-header">
+      <div class="brand">
+        <button type="button" class="brand-settings" id="open-settings" aria-label="პარამეტრები" title="პარამეტრები">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+          </svg>
+        </button>
+        <h1>Cold Caller</h1>
+        <div class="ver" id="app-ver" title="განახლება">v395</div>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="ნავიგაცია">
+        <button class="on" data-v="dial" type="button">დარეკვა</button>
+        <button data-v="sms" type="button">შაბლონები</button>
+        <button data-v="bulk" type="button">მასობრივი</button>
+        <button data-v="history" type="button">ისტორია</button>
+      </nav>
     </header>
-
-    <div class="tabs">
-      <button class="on" data-v="dial" type="button">დარეკვა</button>
-      <button data-v="sms" type="button">შაბლონები</button>
-      <button data-v="bulk" type="button">მასობრივი</button>
-      <button data-v="history" type="button">ისტორია</button>
-    </div>
 
     <div class="body">
       <div id="ios-note" class="hide"></div>
@@ -3808,7 +3792,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v394</span>
+            <span id="settings-ver">v395</span>
           </div>
         </section>
       </div>
