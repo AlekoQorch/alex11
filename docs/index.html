@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v418</title>
+  <title>Cold Caller v419</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v418.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v418.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v419.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v419.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v418.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v419.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '418';
+    window.__CC_VER = '419';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3716,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v418</div>
+      <div class="ver" id="app-ver" title="განახლება">v419</div>
     </header>
 
     <div class="tabs">
@@ -3835,7 +3835,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v418</span>
+            <span id="settings-ver">v419</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4586,6 +4586,81 @@ ${ALDAGI_DETAILS}`;
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[ch]));
     }
+    const CUSTOM_TEXT_EN_KEY = 'cc_custom_text_en';
+    const COMMON_KA_EN = {
+      'სახელი': 'Name',
+      'ბატონი/ქალბატონი': 'Mr / Ms',
+      'ბატონო': 'Mr',
+      'ქალბატონო': 'Ms',
+      'დავალიანების დაფარვა': 'Debt repayment',
+      'პატარა SMS': 'Short SMS',
+      'შაბლონი': 'Template',
+      'ტექსტი': 'text',
+      'ახალი შაბლონი': 'New template',
+      'ახალი ველი': 'New field',
+      'მონიშვნა': 'Toggle',
+      'თარიღი': 'Date',
+      'პერიოდი': 'Period',
+      'თანხა': 'Amount',
+      'ტელეფონი': 'Phone',
+      'გვარი': 'Last name',
+      'პირადი ნომერი': 'Personal ID',
+      'მისამართი': 'Address',
+      'შენიშვნა': 'Note',
+      'კომენტარი': 'Comment',
+      'თანხა ($)': 'Amount ($)',
+      'თანხა (₾)': 'Amount (₾)'
+    };
+    let customTextEnCache = null;
+    function loadCustomTextEnCache() {
+      if (customTextEnCache) return customTextEnCache;
+      try { customTextEnCache = JSON.parse(localStorage.getItem(CUSTOM_TEXT_EN_KEY) || '{}') || {}; }
+      catch { customTextEnCache = {}; }
+      return customTextEnCache;
+    }
+    function saveCustomTextEnCache() {
+      try { localStorage.setItem(CUSTOM_TEXT_EN_KEY, JSON.stringify(customTextEnCache || {})); } catch {}
+    }
+    function looksGeorgian(text) {
+      return /[\u10A0-\u10FF]/.test(String(text || ''));
+    }
+    function displayUserTextEn(text) {
+      const s = String(text == null ? '' : text);
+      if (!s) return s;
+      if (COMMON_KA_EN[s]) return COMMON_KA_EN[s];
+      const cache = loadCustomTextEnCache();
+      if (cache[s]) return cache[s];
+      return s;
+    }
+    function displayUserText(text) {
+      const s = String(text == null ? '' : text);
+      if (!s) return s;
+      try {
+        if (typeof uiLang === 'function' && uiLang() === 'en') return displayUserTextEn(s);
+      } catch {}
+      return s;
+    }
+    function displayMsgUserText(text) {
+      const s = String(text == null ? '' : text);
+      if (!s) return s;
+      try {
+        if (typeof msgLang === 'function' && msgLang() === 'en') return displayUserTextEn(s);
+      } catch {}
+      return s;
+    }
+    function collectCustomUserTexts() {
+      const set = new Set();
+      loadCustomSms().forEach(c => {
+        if (c && c.title) set.add(String(c.title));
+        normalizeCustomFields(c && c.fields).forEach(f => {
+          ['label', 'title', 'hint', 'placeholder', 'onText', 'offText', 'startLabel', 'endLabel'].forEach(k => {
+            if (f[k]) set.add(String(f[k]));
+          });
+          if (Array.isArray(f.options)) f.options.forEach(o => { if (o != null) set.add(String(o)); });
+        });
+      });
+      return [...set].filter(looksGeorgian);
+    }
     function loadCustomSms() {
       try {
         const raw = JSON.parse(localStorage.getItem(SMS_CUSTOM_KEY) || '[]');
@@ -4635,7 +4710,7 @@ ${ALDAGI_DETAILS}`;
         }
       });
       loadCustomSms().forEach(c => {
-        const title = c.title || uiT('template');
+        const title = displayUserText(c.title || uiT('template'));
         out.push({
           id: c.id,
           title,
@@ -4903,8 +4978,8 @@ ${ALDAGI_DETAILS}`;
       const raw = vals[field.id];
       if (field.type === 'toggle' || field.type === 'electric' || field.type === 'checkbox') {
         const on = raw === '1' || raw === 'on' || raw === true;
-        if (on) return String(field.onText != null ? field.onText : (field.title || field.label || ''));
-        return String(field.offText != null ? field.offText : '');
+        if (on) return displayMsgUserText(String(field.onText != null ? field.onText : (field.title || field.label || '')));
+        return displayMsgUserText(String(field.offText != null ? field.offText : ''));
       }
       if (raw == null || String(raw).trim() === '') return '';
       if (field.type === 'percent_of') {
@@ -4919,7 +4994,7 @@ ${ALDAGI_DETAILS}`;
       if (field.type === 'daterange') {
         return formatDateRangeDisplay(raw, vals[dateRangeEndKey(field.id)]);
       }
-      return String(raw);
+      return displayMsgUserText(String(raw));
     }
     function applyTemplateFields(body, tplId) {
       const c = getCustomSms(tplId);
@@ -4973,7 +5048,7 @@ ${ALDAGI_DETAILS}`;
             tplId: c.id,
             fieldId: f.id,
             checked: vals[f.id] === '1' || vals[f.id] === 'on' || vals[f.id] === true,
-            label: f.label
+            label: displayUserText(f.label)
           });
         } else if (f.type === 'electric') {
           html += electricCheckHtml({
@@ -4981,23 +5056,23 @@ ${ALDAGI_DETAILS}`;
             tplId: c.id,
             fieldId: f.id,
             checked: vals[f.id] === '1' || vals[f.id] === 'on' || vals[f.id] === true,
-            label: f.label,
-            title: f.title || f.label,
-            hint: f.hint || ''
+            label: displayUserText(f.label),
+            title: displayUserText(f.title || f.label),
+            hint: displayUserText(f.hint || '')
           });
         } else if (f.type === 'dropdown' || f.type === 'percent' || f.type === 'preset' || f.type === 'choice' || f.type === 'percent_of') {
-          html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
+          html += `<span class="field-label">${escapeHtml(displayUserText(f.label || f.id))}</span>`;
           const opts = Array.isArray(f.options) ? f.options : [];
           const cur = vals[f.id] || '';
           const col = f.layout === 'col' ? ' lim-pick-col' : '';
           html += `<div class="lim-pick${col}" data-custom-pick="${c.id}" data-field="${f.id}">`;
           opts.forEach(opt => {
             const on = cur === opt ? ' on' : '';
-            html += `<button type="button" class="${on.trim()}" data-custom-opt="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`;
+            html += `<button type="button" class="${on.trim()}" data-custom-opt="${escapeHtml(opt)}">${escapeHtml(displayUserText(opt))}</button>`;
           });
           html += `</div>`;
         } else if (f.type === 'currency' || f.type === 'money') {
-          html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
+          html += `<span class="field-label">${escapeHtml(displayUserText(f.label || f.id))}</span>`;
           const v = vals[f.id] || '';
           const unit = getCurrencyUnit(vals, f);
           html += `<div class="tpl-cur-row">
@@ -5008,26 +5083,27 @@ ${ALDAGI_DETAILS}`;
             </div>
           </div>`;
         } else if (f.type === 'daterange') {
-          html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
+          html += `<span class="field-label">${escapeHtml(displayUserText(f.label || f.id))}</span>`;
           const start = vals[f.id] || '';
           const end = vals[dateRangeEndKey(f.id)] || '';
+          const fl = displayUserText(f.label || '');
           html += `<div class="tpl-date-range">
             <div class="tpl-date-range-col">
-              <span class="field-label-mini">${escapeHtml(f.startLabel || uiT('rangeStart'))}</span>
-              <input class="field-inp" data-custom-inp="${c.id}" data-field="${f.id}" type="date" value="${escapeHtml(start)}" aria-label="${escapeHtml((f.label || '') + ' ' + uiT('rangeStart'))}">
+              <span class="field-label-mini">${escapeHtml(displayUserText(f.startLabel || uiT('rangeStart')))}</span>
+              <input class="field-inp" data-custom-inp="${c.id}" data-field="${f.id}" type="date" value="${escapeHtml(start)}" aria-label="${escapeHtml(fl + ' ' + uiT('rangeStart'))}">
             </div>
             <div class="tpl-date-range-col">
-              <span class="field-label-mini">${escapeHtml(f.endLabel || uiT('rangeEnd'))}</span>
-              <input class="field-inp" data-custom-inp="${c.id}" data-field="${escapeHtml(dateRangeEndKey(f.id))}" type="date" value="${escapeHtml(end)}" aria-label="${escapeHtml((f.label || '') + ' ' + uiT('rangeEnd'))}">
+              <span class="field-label-mini">${escapeHtml(displayUserText(f.endLabel || uiT('rangeEnd')))}</span>
+              <input class="field-inp" data-custom-inp="${c.id}" data-field="${escapeHtml(dateRangeEndKey(f.id))}" type="date" value="${escapeHtml(end)}" aria-label="${escapeHtml(fl + ' ' + uiT('rangeEnd'))}">
             </div>
           </div>`;
         } else {
-          html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
+          html += `<span class="field-label">${escapeHtml(displayUserText(f.label || f.id))}</span>`;
           const v = vals[f.id] || '';
           const isNum = f.type === 'number';
           const mode = isNum ? 'decimal' : 'text';
           const inputType = f.type === 'date' ? 'date' : 'text';
-          const ph = f.placeholder || (f.label || '');
+          const ph = displayUserText(f.placeholder || (f.label || ''));
           html += `<input class="field-inp" data-custom-inp="${c.id}" data-field="${f.id}" type="${inputType}" inputmode="${mode}" value="${escapeHtml(v)}" placeholder="${escapeHtml(ph)}">`;
         }
         html += `</div>`;
@@ -7069,6 +7145,42 @@ The main requirement is that the car is in a washed condition. It must be photog
       out = out.replace(/\[\[T(\d+)\]\]/g, (_, i) => tokens[+i] || '');
       return out;
     }
+    let customTextsEnBusy = false;
+    async function ensureCustomTextsEn(forceRender) {
+      if (uiLang() !== 'en' && msgLang() !== 'en') return;
+      if (customTextsEnBusy) return;
+      const needed = collectCustomUserTexts();
+      if (!needed.length) return;
+      const cache = loadCustomTextEnCache();
+      const missing = needed.filter(t => !COMMON_KA_EN[t] && !cache[t]);
+      if (!missing.length) {
+        if (forceRender) {
+          try { renderSmsList(); } catch {}
+          try { fillBulkTplSelect(); } catch {}
+          try { if (typeof rebuildTplPickerButtons === 'function') rebuildTplPickerButtons(); } catch {}
+        }
+        return;
+      }
+      customTextsEnBusy = true;
+      try {
+        for (const t of missing) {
+          try {
+            const en = await translateKaToEn(t);
+            if (en && en !== t) cache[t] = en;
+            else if (COMMON_KA_EN[t]) cache[t] = COMMON_KA_EN[t];
+          } catch {}
+        }
+        customTextEnCache = cache;
+        saveCustomTextEnCache();
+        if (uiLang() === 'en' || msgLang() === 'en') {
+          try { renderSmsList(); } catch {}
+          try { fillBulkTplSelect(); } catch {}
+          try { if (typeof rebuildTplPickerButtons === 'function') rebuildTplPickerButtons(); } catch {}
+        }
+      } finally {
+        customTextsEnBusy = false;
+      }
+    }
     function scheduleCustomEnTranslate(tplId, immediate) {
       if (!isCustomSmsId(tplId)) return;
       clearTimeout(customEnTranslateTimers[tplId]);
@@ -7106,6 +7218,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       ['aldagi', 'home', 'noanswer', 'tariff', 'photos', 'docs', 'intro'].forEach(refreshTplMessage);
       loadCustomSms().forEach(c => refreshCustomLangDisplay(c.id));
       syncMsgLangToggle();
+      try { ensureCustomTextsEn(true); } catch {}
     }
     function setMsgLang(lang, opts) {
       // Message language follows app language unless quiet internal sync
@@ -8321,7 +8434,7 @@ The main requirement is that the car is in a washed condition. It must be photog
 
     function limPickHtml(key, options, current) {
       return `<div class="lim-pick" data-fill-pick="${escapeHtml(key)}">${options.map(v =>
-        `<button type="button" data-fill-k="${escapeHtml(key)}" data-val="${escapeHtml(v)}" class="${v === current ? 'on' : ''}">${escapeHtml(v)}</button>`
+        `<button type="button" data-fill-k="${escapeHtml(key)}" data-val="${escapeHtml(v)}" class="${v === current ? 'on' : ''}">${escapeHtml(displayUserText(v))}</button>`
       ).join('')}</div>`;
     }
 
@@ -8399,9 +8512,9 @@ The main requirement is that the car is in a washed condition. It must be photog
                 tplId: id,
                 fieldId: f.id,
                 checked,
-                label: f.label,
-                title: f.title || f.label,
-                hint: f.hint || ''
+                label: displayUserText(f.label),
+                title: displayUserText(f.title || f.label),
+                hint: displayUserText(f.hint || '')
               }).replace(/data-custom-electric="[^"]*"/, 'data-fill-electric="1"');
             } else {
               html += markCheckHtml({
@@ -8409,22 +8522,22 @@ The main requirement is that the car is in a washed condition. It must be photog
                 tplId: id,
                 fieldId: f.id,
                 checked,
-                label: f.label
+                label: displayUserText(f.label)
               }).replace(/data-custom-electric="[^"]*"/, 'data-fill-electric="1"');
             }
             return;
           }
-          html += `<span class="field-label">${escapeHtml(f.label || f.id)}</span>`;
+          html += `<span class="field-label">${escapeHtml(displayUserText(f.label || f.id))}</span>`;
           if (f.type === 'dropdown' || f.type === 'percent' || f.type === 'preset' || f.type === 'choice' || f.type === 'percent_of') {
             const opts = Array.isArray(f.options) ? f.options : [];
             html += limPickHtml(f.id, opts, v);
           } else if (f.type === 'money' || f.type === 'currency') {
             html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" inputmode="decimal" value="${escapeHtml(v)}" placeholder="${uiT('phExample1k')}">`;
           } else {
-            html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" value="${escapeHtml(v)}" placeholder="${escapeHtml(f.placeholder || f.label || '')}">`;
+            html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" value="${escapeHtml(v)}" placeholder="${escapeHtml(displayUserText(f.placeholder || f.label || ''))}">`;
           }
         });
-        return html || '<p style="color:var(--dim);font-size:13px;margin:0">შესავსები ველი არაა</p>';
+        return html || `<p style="color:var(--dim);font-size:13px;margin:0">${uiT('noFillFields')}</p>`;
       }
       return '';
     }
@@ -9619,11 +9732,11 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn(c.id)}
             ${smsStructBtn(c.id)}
             ${smsPinBtn(c.id)}
-            <h3>${escapeHtml(c.title || uiT('tplNew'))}</h3>
+            <h3>${escapeHtml(displayUserText(c.title || uiT('tplNew')))}</h3>
             <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
           ${renderCustomFieldsHtml(c)}
-          ${smsEditField(c.id, { rows: 8, label: (c.title || 'შაბლონი') + ' ტექსტი' })}
+          ${smsEditField(c.id, { rows: 8, label: displayUserText(c.title || uiT('template')) + ' ' + (uiLang() === 'en' ? 'text' : 'ტექსტი') })}
           <div class="send-row" data-chat-tpl="${c.id}">
             <button type="button" data-send="${c.id}-sms">${channelLabel('sms', 'SMS')}</button>
             ${chatDropdownHtml(false)}
@@ -10596,6 +10709,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       if (!B.run) setBulkChannel(defCh);
     } catch {}
     try { applyUiLang(); } catch {}
+    try { ensureCustomTextsEn(true); } catch {}
 
     try { onNumsChange(); } catch {}
     try { updateBulkBar(); } catch {}
