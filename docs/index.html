@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v403</title>
+  <title>Cold Caller v404</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v403.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v403.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v404.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v404.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v403.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v404.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '403';
+    window.__CC_VER = '404';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -348,7 +348,7 @@
 
     .tabs {
       display: flex;
-      gap: 4px;
+      gap: 2px;
       margin: 2px 14px 14px;
       padding: 0;
       background: transparent;
@@ -367,19 +367,36 @@
       font-weight: 600;
       font-family: inherit;
       letter-spacing: -0.015em;
-      padding: 10px 6px;
-      min-height: 38px;
-      border-radius: 11px;
+      padding: 10px 6px 12px;
+      min-height: 40px;
+      border-radius: 10px;
       box-shadow: none;
-      transition: color .16s ease, background .16s ease, box-shadow .16s ease, transform .12s ease;
+      transition: color .15s ease, background .15s ease;
     }
-    .tabs button::after { display: none; }
-    .tabs button:active { transform: scale(0.985); }
+    .tabs button::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 5px;
+      width: 18px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: transparent;
+      transform: translateX(-50%) scaleX(0.4);
+      opacity: 0;
+      transition: background .15s ease, opacity .15s ease, transform .18s ease;
+    }
+    .tabs button:active { background: color-mix(in srgb, var(--blue) 8%, transparent); }
     .tabs button.on {
-      background: var(--surface);
-      color: var(--text);
+      background: color-mix(in srgb, var(--blue) 14%, transparent);
+      color: var(--blue);
       font-weight: 750;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      box-shadow: none;
+    }
+    .tabs button.on::after {
+      background: var(--blue);
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1);
     }
 
     .body {
@@ -3215,17 +3232,20 @@
     html[data-theme="light"] .tabs button {
       color: var(--dim);
       font-weight: 600;
-      min-height: 38px;
+      min-height: 40px;
       background: transparent;
       box-shadow: none;
     }
     html[data-theme="light"] .tabs button.on {
-      background: #ffffff;
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(60, 60, 67, 0.08);
+      background: color-mix(in srgb, #2f7fe0 12%, transparent);
+      color: #2f7fe0;
+      box-shadow: none;
+    }
+    html[data-theme="light"] .tabs button.on::after {
+      background: #2f7fe0;
     }
     html[data-theme="light"] .tabs button:active {
-      transform: scale(0.985);
+      background: color-mix(in srgb, #2f7fe0 8%, transparent);
     }
 
     /* Cards / lists / modals */
@@ -3702,7 +3722,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v403</div>
+      <div class="ver" id="app-ver" title="განახლება">v404</div>
     </header>
 
     <div class="tabs">
@@ -3796,7 +3816,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v403</span>
+            <span id="settings-ver">v404</span>
           </div>
         </section>
       </div>
