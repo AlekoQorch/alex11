@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v400</title>
+  <title>Cold Caller v401</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v400.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v400.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v401.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v401.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v400.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v401.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '400';
+    window.__CC_VER = '401';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -348,11 +348,12 @@
 
     .tabs {
       display: flex;
-      gap: 6px;
-      margin: 4px 16px 14px;
-      padding: 0;
+      gap: 2px;
+      margin: 0 12px 14px;
+      padding: 2px 4px 11px;
       background: transparent;
       border: none;
+      border-bottom: 1px solid var(--line);
       border-radius: 0;
       box-shadow: none;
     }
@@ -361,24 +362,42 @@
       position: relative;
       border: none;
       background: transparent;
-      color: var(--dim);
-      font-size: 12.5px;
+      color: var(--muted-2);
+      font-size: 13px;
       font-weight: 600;
       font-family: inherit;
-      letter-spacing: -0.015em;
-      padding: 9px 6px;
-      min-height: 36px;
-      border-radius: 999px;
+      letter-spacing: -0.02em;
+      padding: 8px 4px 10px;
+      min-height: 0;
+      border-radius: 0;
       box-shadow: none;
-      transition: color .16s ease, background .16s ease, transform .12s ease;
+      transition: color .16s ease, opacity .16s ease;
     }
-    .tabs button::after { display: none; }
-    .tabs button:active { transform: scale(0.98); opacity: 0.9; }
+    .tabs button::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -12px;
+      width: 16px;
+      height: 3px;
+      border-radius: 999px;
+      background: transparent;
+      transform: translateX(-50%) scaleX(0.6);
+      opacity: 0;
+      transition: background .16s ease, opacity .16s ease, transform .16s ease, box-shadow .16s ease;
+    }
+    .tabs button:active { opacity: 0.65; }
     .tabs button.on {
-      background: var(--accent-soft);
-      color: var(--blue);
-      font-weight: 700;
+      background: transparent;
+      color: var(--text);
+      font-weight: 750;
       box-shadow: none;
+    }
+    .tabs button.on::after {
+      background: var(--blue);
+      opacity: 1;
+      transform: translateX(-50%) scaleX(1);
+      box-shadow: 0 0 10px rgba(77, 159, 255, 0.55);
     }
 
     .body {
@@ -3208,21 +3227,24 @@
     html[data-theme="light"] .tabs {
       background: transparent;
       border: none;
+      border-bottom: 1px solid var(--line);
       box-shadow: none;
-      padding: 0;
       border-radius: 0;
     }
     html[data-theme="light"] .tabs button {
       color: var(--dim);
       font-weight: 600;
-      min-height: 36px;
+      min-height: 0;
       background: transparent;
       box-shadow: none;
     }
     html[data-theme="light"] .tabs button.on {
-      background: rgba(77, 159, 255, 0.12);
-      color: #2f7fe0;
+      background: transparent;
+      color: var(--text);
       box-shadow: none;
+    }
+    html[data-theme="light"] .tabs button.on::after {
+      box-shadow: 0 0 10px rgba(59, 138, 239, 0.35);
     }
 
     /* Cards / lists / modals */
@@ -3699,7 +3721,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v400</div>
+      <div class="ver" id="app-ver" title="განახლება">v401</div>
     </header>
 
     <div class="tabs">
@@ -3793,7 +3815,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v400</span>
+            <span id="settings-ver">v401</span>
           </div>
         </section>
       </div>
