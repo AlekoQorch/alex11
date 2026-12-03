@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v397</title>
+  <title>Cold Caller v398</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v397.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v397.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v398.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v398.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v397.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v398.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '397';
+    window.__CC_VER = '398';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -292,76 +292,54 @@
     }
 
     .brand {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: relative;
       overflow: hidden;
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       /* Sit below Dynamic Island / iOS status blur band */
-      padding: calc(env(safe-area-inset-top, 0px) + 18px) 16px 14px;
+      padding: calc(env(safe-area-inset-top, 0px) + 28px) 20px 16px;
       text-align: center;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: saturate(180%) blur(18px);
-      -webkit-backdrop-filter: saturate(180%) blur(18px);
-      border-bottom: 1px solid var(--hairline);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
-    }
-    .brand::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: calc(env(safe-area-inset-top, 0px) + 8px);
-      width: 160px;
-      height: 70px;
-      transform: translateX(-50%);
-      background: radial-gradient(ellipse at center, var(--brand-glow) 0%, transparent 70%);
-      opacity: 0.45;
-      pointer-events: none;
-      z-index: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--brand-border);
     }
     .brand::after {
       content: "";
       position: absolute;
-      left: 20px;
-      right: 20px;
+      left: 24px;
+      right: 24px;
       bottom: 0;
       height: 1px;
+      border-radius: 0;
       background: linear-gradient(90deg, transparent, var(--brand-glow), transparent);
-      opacity: 0.9;
-      pointer-events: none;
-    }
-    .brand-core {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
+      opacity: 1;
+      transform: none;
+      width: auto;
     }
     .brand h1 {
+      position: relative;
+      z-index: 1;
       margin: 0;
       padding: 0;
       border: none;
       background: none;
       border-radius: 0;
-      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: clamp(22px, 6vw, 28px);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Outfit", sans-serif;
+      font-size: clamp(24px, 6.5vw, 30px);
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
       color: var(--brand-title);
+      text-shadow: none;
+      filter: none;
       -webkit-font-smoothing: antialiased;
     }
     .brand .ver {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0;
-      padding: 3px 9px;
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
       border-radius: 999px;
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ver-fg);
       background: var(--ver-bg);
@@ -3106,28 +3084,29 @@
 
     .brand-settings {
       position: absolute;
-      top: calc(env(safe-area-inset-top, 0px) + 20px);
+      top: calc(env(safe-area-inset-top, 0px) + 30px);
       right: 14px;
       z-index: 3;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 10px;
       background: var(--surface);
-      color: var(--dim);
+      color: var(--text);
       box-shadow: var(--card-shadow);
       display: grid;
       place-items: center;
       padding: 0;
       cursor: pointer;
-      transition: color .14s ease, background .14s ease, border-color .14s ease, transform .1s ease;
+      filter: none;
+      opacity: 1;
     }
-    .brand-settings svg { width: 17px; height: 17px; display: block; }
+    .brand-settings svg { width: 18px; height: 18px; display: block; }
     .brand-settings:active { transform: scale(0.96); }
     .brand-settings.on {
-      color: var(--chip-on-fg);
-      border-color: var(--chip-on-bd);
-      background: var(--chip-on-bg);
+      color: var(--blue);
+      border-color: var(--tab-on-bd);
+      background: var(--tab-on-bg);
     }
     .settings-h {
       font-family: "Outfit", -apple-system, sans-serif;
@@ -3340,8 +3319,7 @@
 
     /* Dial tools / brand */
     html[data-theme="light"] .brand {
-      background: rgba(242, 242, 247, 0.86);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+      background: var(--bg);
     }
     html[data-theme="light"] .brand-settings {
       background: #ffffff;
@@ -3712,10 +3690,8 @@
           <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
         </svg>
       </button>
-      <div class="brand-core">
-        <h1>Cold Caller</h1>
-        <div class="ver" id="app-ver" title="განახლება">v397</div>
-      </div>
+      <h1>Cold Caller</h1>
+      <div class="ver" id="app-ver" title="განახლება">v398</div>
     </header>
 
     <div class="tabs">
@@ -3809,7 +3785,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v397</span>
+            <span id="settings-ver">v398</span>
           </div>
         </section>
       </div>
