@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v408</title>
+  <title>Cold Caller v409</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v408.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v408.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v409.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v409.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v408.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v409.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '408';
+    window.__CC_VER = '409';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -348,14 +348,14 @@
 
     .tabs {
       display: flex;
-      gap: 0;
-      margin: 2px 12px 14px;
-      padding: 0;
-      background: transparent;
+      gap: 3px;
+      margin: 2px 14px 14px;
+      padding: 3px;
+      background: var(--soft-fill);
       border: none;
-      border-radius: 0;
+      border-radius: 14px;
       box-shadow: none;
-      overflow: visible;
+      overflow: hidden;
     }
     .tabs button {
       flex: 1;
@@ -366,38 +366,20 @@
       font-size: 12.5px;
       font-weight: 600;
       font-family: inherit;
-      letter-spacing: -0.01em;
-      padding: 10px 4px 16px;
-      min-height: 42px;
-      border-radius: 0;
+      letter-spacing: -0.015em;
+      padding: 9px 6px;
+      min-height: 36px;
+      border-radius: 11px;
       box-shadow: none;
-      transition: color .15s ease;
+      transition: color .15s ease, background .15s ease, box-shadow .15s ease;
     }
-    .tabs button::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 5px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: transparent;
-      transform: translateX(-50%) scale(0.4);
-      opacity: 0;
-      transition: background .15s ease, opacity .15s ease, transform .18s ease, box-shadow .15s ease;
-    }
+    .tabs button::after { display: none; }
     .tabs button:active { color: var(--blue); }
     .tabs button.on {
-      background: transparent;
+      background: color-mix(in srgb, var(--blue) 18%, transparent);
       color: var(--blue);
       font-weight: 750;
-      box-shadow: none;
-    }
-    .tabs button.on::after {
-      background: var(--blue);
-      opacity: 1;
-      transform: translateX(-50%) scale(1);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 22%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 28%, transparent);
     }
 
     .body {
@@ -3225,26 +3207,22 @@
 
     /* Navigation — iOS segmented */
     html[data-theme="light"] .tabs {
-      background: transparent;
+      background: var(--soft-fill);
       border: none;
       box-shadow: none;
-      border-radius: 0;
+      border-radius: 14px;
     }
     html[data-theme="light"] .tabs button {
       color: var(--dim);
       font-weight: 600;
-      min-height: 42px;
+      min-height: 36px;
       background: transparent;
       box-shadow: none;
     }
     html[data-theme="light"] .tabs button.on {
-      background: transparent;
+      background: color-mix(in srgb, #2f7fe0 14%, #ffffff);
       color: #2f7fe0;
-      box-shadow: none;
-    }
-    html[data-theme="light"] .tabs button.on::after {
-      background: #2f7fe0;
-      box-shadow: 0 0 0 3px rgba(47, 127, 224, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(47, 127, 224, 0.22);
     }
     html[data-theme="light"] .tabs button:active {
       color: #2f7fe0;
@@ -3724,7 +3702,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v408</div>
+      <div class="ver" id="app-ver" title="განახლება">v409</div>
     </header>
 
     <div class="tabs">
@@ -3818,7 +3796,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v408</span>
+            <span id="settings-ver">v409</span>
           </div>
         </section>
       </div>
