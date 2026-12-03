@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v416</title>
+  <title>Cold Caller v417</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v416.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v416.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v417.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v417.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v416.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v417.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '416';
+    window.__CC_VER = '417';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3716,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v416</div>
+      <div class="ver" id="app-ver" title="განახლება">v417</div>
     </header>
 
     <div class="tabs">
@@ -3835,7 +3835,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v416</span>
+            <span id="settings-ver">v417</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -3880,7 +3880,7 @@
       <div class="channel" id="tpl-picker-channel">SMS</div>
       <button type="button" class="tpl-picker-edit" id="tpl-picker-edit" data-i18n="edit">რედაქტირება</button>
       <div id="tpl-picker-list"></div>
-      <button type="button" class="tpl-picker-add hide" id="tpl-picker-add">+ დამატება</button>
+      <button type="button" class="tpl-picker-add hide" id="tpl-picker-add" data-i18n="tplAddPlus">+ დამატება</button>
       <div id="tpl-picker-add-list" class="tpl-picker-add-list hide"></div>
       <button type="button" class="skip" id="tpl-picker-cancel" data-i18n="cancel">გაუქმება</button>
     </div>
@@ -3913,36 +3913,36 @@
     </div>
     <div class="tpl-ed-body">
       <section class="tpl-ed-panel" data-tpl-step="1">
-        <label class="tpl-ed-lbl" for="tpl-ed-title">შაბლონის სახელი</label>
-        <input id="tpl-ed-title" class="tpl-ed-inp" type="text" placeholder="მაგ: შეთავაზება კლიენტისთვის" maxlength="80" autocomplete="off">
-        <label class="tpl-ed-lbl" for="tpl-ed-desc">აღწერა (არასავალდებულო)</label>
-        <input id="tpl-ed-desc" class="tpl-ed-inp" type="text" placeholder="რაში გამოიყენება ეს შაბლონი" maxlength="160" autocomplete="off">
-        <p class="tpl-ed-hint">შეარჩიე ნათელი სახელი — შემდეგ დაწერე ტექსტი და მონიშნე სად ჩაისმება ველი.</p>
+        <label class="tpl-ed-lbl" for="tpl-ed-title" data-i18n="tplName">შაბლონის სახელი</label>
+        <input id="tpl-ed-title" class="tpl-ed-inp" type="text" placeholder="მაგ: შეთავაზება კლიენტისთვის" data-i18n-placeholder="phTplTitle" maxlength="80" autocomplete="off">
+        <label class="tpl-ed-lbl" for="tpl-ed-desc" data-i18n="tplDesc">აღწერა (არასავალდებულო)</label>
+        <input id="tpl-ed-desc" class="tpl-ed-inp" type="text" placeholder="რაში გამოიყენება ეს შაბლონი" data-i18n-placeholder="phTplDesc" maxlength="160" autocomplete="off">
+        <p class="tpl-ed-hint" data-i18n="tplNameHint">შეარჩიე ნათელი სახელი — შემდეგ დაწერე ტექსტი და მონიშნე სად ჩაისმება ველი.</p>
       </section>
       <section class="tpl-ed-panel hide" data-tpl-step="2">
-        <div class="tpl-ed-panel-title">ტექსტი</div>
-        <p class="tpl-ed-hint">დაწერე ტექსტი, კურსორი დააყენე სასურველ ადგილას და დააჭირე „ველის დამატებას“ — ველი იქ გამოჩნდება განსხვავებული ტექსტით და მაშინვე დაარქმევ სახელს.</p>
-        <div id="tpl-ed-text" class="tpl-ed-textarea" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="მაგ: გამარჯობა, თქვენი თანხაა " aria-label="შაბლონის ტექსტი"></div>
-        <p class="tpl-ed-caret-hint" id="tpl-ed-caret-hint">კურსორი ტექსტში დააყენე — შემდეგ დაამატე ველი</p>
-        <button type="button" class="tpl-ed-add-main" id="tpl-ed-insert-field" style="margin-top:8px">＋ ველის დამატება</button>
+        <div class="tpl-ed-panel-title" data-i18n="tplTextTitle">ტექსტი</div>
+        <p class="tpl-ed-hint" data-i18n="tplTextHint">დაწერე ტექსტი, კურსორი დააყენე სასურველ ადგილას და დააჭირე „ველის დამატებას“ — ველი იქ გამოჩნდება განსხვავებული ტექსტით და მაშინვე დაარქმევ სახელს.</p>
+        <div id="tpl-ed-text" class="tpl-ed-textarea" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="მაგ: გამარჯობა, თქვენი თანხაა " data-i18n-data-placeholder="phTplText" aria-label="შაბლონის ტექსტი"></div>
+        <p class="tpl-ed-caret-hint" id="tpl-ed-caret-hint" data-i18n="caretHint">კურსორი ტექსტში დააყენე — შემდეგ დაამატე ველი</p>
+        <button type="button" class="tpl-ed-add-main" id="tpl-ed-insert-field" style="margin-top:8px" data-i18n="addFieldAtCursor">＋ ველის დამატება</button>
         <div class="tpl-ed-tokens" id="tpl-ed-tokens"></div>
       </section>
       <section class="tpl-ed-panel hide" data-tpl-step="3">
         <div class="tpl-ed-panel-head">
           <div>
-            <div class="tpl-ed-panel-title">ველების მორგება</div>
-            <p class="tpl-ed-hint" style="margin:4px 0 0">აქ დაამატე/დაარედაქტირე ველები. ახალი ველის დამატებისას ტექსტიდან აირჩევ სად ჩაჯდეს.</p>
+            <div class="tpl-ed-panel-title" data-i18n="fieldsTune">ველების მორგება</div>
+            <p class="tpl-ed-hint" style="margin:4px 0 0" data-i18n="fieldsTuneHint">აქ დაამატე/დაარედაქტირე ველები. ახალი ველის დამატებისას ტექსტიდან აირჩევ სად ჩაჯდეს.</p>
           </div>
-          <button type="button" class="tpl-ed-add-main" id="tpl-ed-add-main" style="margin:0;width:auto;padding:10px 14px">+ ველი</button>
+          <button type="button" class="tpl-ed-add-main" id="tpl-ed-add-main" style="margin:0;width:auto;padding:10px 14px" data-i18n="addField">+ ველი</button>
         </div>
         <div id="tpl-ed-limits"></div>
       </section>
       <section class="tpl-ed-panel hide" data-tpl-step="4">
-        <div class="tpl-ed-panel-title">გადახედვა</div>
-        <p class="tpl-ed-hint">შეავსე ველები და ნახე შედეგი — შემდეგ შეინახე.</p>
+        <div class="tpl-ed-panel-title" data-i18n="preview">გადახედვა</div>
+        <p class="tpl-ed-hint" data-i18n="previewHint">შეავსე ველები და ნახე შედეგი — შემდეგ შეინახე.</p>
         <div class="sms-card tpl-ed-sms-card" style="margin-top:10px">
           <div class="sms-card-head">
-            <h3 id="tpl-ed-preview-title">შაბლონი</h3>
+            <h3 id="tpl-ed-preview-title" data-i18n="template">შაბლონი</h3>
           </div>
           <div class="tpl-fields offer-fields" id="tpl-ed-preview-fields"></div>
           <div class="sms-edit-wrap">
@@ -3959,25 +3959,25 @@
     </div>
     <div id="tpl-field-pick" class="tpl-field-pick hide" aria-hidden="true">
       <div class="tpl-field-pick-box">
-        <div class="tpl-field-pick-title" id="tpl-field-pick-title">რა ტიპის ველი ჩავსვათ?</div>
+        <div class="tpl-field-pick-title" id="tpl-field-pick-title" data-i18n="pickFieldType">რა ტიპის ველი ჩავსვათ?</div>
         <button type="button" data-add-field="text">
-          <div class="tpl-pick-head"><strong>ტექსტი</strong><span>სახელი, ქალაქი, შენიშვნა…</span></div>
+          <div class="tpl-pick-head"><strong data-i18n="typeText">ტექსტი</strong><span data-i18n="typeTextDesc">სახელი, ქალაქი, შენიშვნა…</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
-            <span class="tpl-demo-label">სახელი</span>
-            <span class="tpl-demo-inp">გიორგი</span>
+            <span class="tpl-demo-label" data-i18n="demoName">სახელი</span>
+            <span class="tpl-demo-inp" data-i18n="demoGiorgi">გიორგი</span>
           </div>
         </button>
         <button type="button" data-add-field="number">
-          <div class="tpl-pick-head"><strong>რიცხვი</strong><span>რაოდენობა, ასაკი…</span></div>
+          <div class="tpl-pick-head"><strong data-i18n="typeNumber">რიცხვი</strong><span data-i18n="typeNumberDesc">რაოდენობა, ასაკი…</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
-            <span class="tpl-demo-label">რაოდენობა</span>
+            <span class="tpl-demo-label" data-i18n="demoQty">რაოდენობა</span>
             <span class="tpl-demo-inp">12</span>
           </div>
         </button>
         <button type="button" data-add-field="currency">
-          <div class="tpl-pick-head"><strong>თანხა</strong><span>დოლარი / ლარი (ძირითადი $)</span></div>
+          <div class="tpl-pick-head"><strong data-i18n="typeMoney">თანხა</strong><span data-i18n="typeMoneyDesc">დოლარი / ლარი (ძირითადი $)</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
-            <span class="tpl-demo-label">თანხა</span>
+            <span class="tpl-demo-label" data-i18n="demoMoney">თანხა</span>
             <div class="tpl-demo-chips">
               <span class="tpl-demo-chip on">1000 $</span>
               <span class="tpl-demo-chip">1000 ₾</span>
@@ -3985,16 +3985,16 @@
           </div>
         </button>
         <button type="button" data-add-field="dropdown">
-          <div class="tpl-pick-head"><strong>ჩამოსაშლელი</strong><span>სია არჩევანით</span></div>
+          <div class="tpl-pick-head"><strong data-i18n="typeDropdown">ჩამოსაშლელი</strong><span data-i18n="typeDropdownDesc">სია არჩევანით</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
-            <span class="tpl-demo-label">არჩევანი</span>
-            <span class="tpl-demo-inp tpl-demo-select"><span>ოფცია 2</span></span>
+            <span class="tpl-demo-label" data-i18n="demoChoice">არჩევანი</span>
+            <span class="tpl-demo-inp tpl-demo-select"><span data-i18n="demoOpt2">ოფცია 2</span></span>
           </div>
         </button>
         <button type="button" data-add-field="preset">
-          <div class="tpl-pick-head"><strong>ღილაკები</strong><span>თანხა ან პროცენტი</span></div>
+          <div class="tpl-pick-head"><strong data-i18n="typeButtons">ღილაკები</strong><span data-i18n="typeButtonsDesc">თანხა ან პროცენტი</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
-            <span class="tpl-demo-label">არჩევანი</span>
+            <span class="tpl-demo-label" data-i18n="demoChoice">არჩევანი</span>
             <div class="tpl-demo-chips">
               <span class="tpl-demo-chip">5000$</span>
               <span class="tpl-demo-chip on">10000$</span>
@@ -4004,79 +4004,79 @@
           </div>
         </button>
         <button type="button" data-add-field="checkbox">
-          <div class="tpl-pick-head"><strong>მონიშვნა</strong><span>ტექსტის მონაკვეთის შეცვლა</span></div>
+          <div class="tpl-pick-head"><strong data-i18n="typeToggle">მონიშვნა</strong><span data-i18n="typeToggleDesc">ტექსტის მონაკვეთის შეცვლა</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
             <div class="tpl-demo-switch-row">
-              <span class="tpl-demo-switch-copy">ავტომობილი ელექტროა</span>
+              <span class="tpl-demo-switch-copy" data-i18n="labelElectric">ავტომობილი ელექტროა</span>
               <span class="tpl-demo-switch on"></span>
             </div>
           </div>
-          <span class="tpl-field-pick-desc">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით.</span>
+          <span class="tpl-field-pick-desc" data-i18n="toggleDescLong">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით.</span>
         </button>
         <button type="button" data-add-field="date">
-          <div class="tpl-pick-head"><strong>თარიღი</strong><span>ერთი თარიღი</span></div>
+          <div class="tpl-pick-head"><strong data-i18n="typeDate">თარიღი</strong><span data-i18n="typeDateDesc">ერთი თარიღი</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
-            <span class="tpl-demo-label">თარიღი</span>
+            <span class="tpl-demo-label" data-i18n="typeDate">თარიღი</span>
             <span class="tpl-demo-inp muted">2026-11-25</span>
           </div>
         </button>
         <button type="button" data-add-field="daterange">
-          <div class="tpl-pick-head"><strong>პერიოდი</strong><span>დასაწყისი და დასასრული</span></div>
+          <div class="tpl-pick-head"><strong data-i18n="typeRange">პერიოდი</strong><span data-i18n="typeRangeDesc">დასაწყისი და დასასრული</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
-            <span class="tpl-demo-label">პერიოდი</span>
+            <span class="tpl-demo-label" data-i18n="typeRange">პერიოდი</span>
             <div class="tpl-demo-chips">
-              <span class="tpl-demo-chip">დასაწყისი</span>
-              <span class="tpl-demo-chip">დასასრული</span>
+              <span class="tpl-demo-chip" data-i18n="rangeStart">დასაწყისი</span>
+              <span class="tpl-demo-chip" data-i18n="rangeEnd">დასასრული</span>
             </div>
           </div>
         </button>
-        <button type="button" class="tpl-field-pick-cancel" id="tpl-field-pick-cancel">გაუქმება</button>
+        <button type="button" class="tpl-field-pick-cancel" id="tpl-field-pick-cancel" data-i18n="cancel">გაუქმება</button>
       </div>
     </div>
     <div id="tpl-field-name" class="tpl-field-name hide" aria-hidden="true">
       <div class="tpl-field-name-box">
         <div class="tpl-field-name-head">
-          <div class="tpl-field-name-title">ველს სახელი დაარქვი</div>
+          <div class="tpl-field-name-title" data-i18n="nameTheField">ველს სახელი დაარქვი</div>
           <button type="button" class="tpl-field-name-x" id="tpl-field-name-x" aria-label="დახურვა">×</button>
         </div>
         <input id="tpl-field-name-inp" class="tpl-ed-inp" type="text" placeholder="მაგ: თანხა, სახელი, ქალაქი…" maxlength="80" autocomplete="off">
         <div class="tpl-field-name-actions">
-          <button type="button" id="tpl-field-name-ok" class="ok">დადასტურება</button>
+          <button type="button" id="tpl-field-name-ok" class="ok" data-i18n="confirm">დადასტურება</button>
         </div>
       </div>
     </div>
     <div id="tpl-field-swap" class="tpl-field-place hide" aria-hidden="true">
       <div class="tpl-field-place-box tpl-field-swap-box">
         <div class="tpl-field-place-head">
-          <div class="tpl-field-place-title">მონიშნე მონაკვეთი ტექსტიდან</div>
+          <div class="tpl-field-place-title" data-i18n="markSwapTitle">მონიშნე მონაკვეთი ტექსტიდან</div>
           <button type="button" class="tpl-field-name-x" id="tpl-field-swap-x" aria-label="დახურვა">×</button>
         </div>
-        <p class="tpl-ed-hint">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით. დანარჩენი ტექსტი უცვლელი რჩება.</p>
-        <label class="field-label" for="tpl-swap-text">არსებული ტექსტი — გადაადგილე ყვითელი წერტილები ან დააჭირე ასოს</label>
+        <p class="tpl-ed-hint" data-i18n="swapHint">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით. დანარჩენი ტექსტი უცვლელი რჩება.</p>
+        <label class="field-label" for="tpl-swap-text" data-i18n="existingText">არსებული ტექსტი — გადაადგილე ყვითელი წერტილები ან დააჭირე ასოს</label>
         <div id="tpl-swap-text" class="tpl-swap-picker" role="listbox" aria-label="ტექსტი მონიშვნისთვის" data-placeholder="ტექსტი ჯერ ცარიელია">
           <div id="tpl-swap-chars" class="tpl-swap-chars" data-placeholder="ტექსტი ჯერ ცარიელია"></div>
           <div class="tpl-swap-handle start" id="tpl-swap-h-start" aria-hidden="true"></div>
           <div class="tpl-swap-handle end" id="tpl-swap-h-end" aria-hidden="true"></div>
         </div>
-        <label class="field-label" for="tpl-field-swap-off">მონიშნული მონაკვეთი (სტანდარტული)</label>
+        <label class="field-label" for="tpl-field-swap-off" data-i18n="markedSegment">მონიშნული მონაკვეთი (სტანდარტული)</label>
         <input id="tpl-field-swap-off" class="tpl-ed-inp" type="text" placeholder="ტექსტში მონიშნე მონაკვეთი…" maxlength="240" autocomplete="off" readonly>
-        <label class="field-label" for="tpl-field-swap-on">ჩართულზე შეიცვლება</label>
+        <label class="field-label" for="tpl-field-swap-on" data-i18n="onReplace">ჩართულზე შეიცვლება</label>
         <input id="tpl-field-swap-on" class="tpl-ed-inp" type="text" placeholder="მაგ: EV Power 20% დატენვაზე" maxlength="240" autocomplete="off">
         <div class="tpl-field-place-actions">
-          <button type="button" id="tpl-field-swap-ok" class="ok">დადასტურება</button>
+          <button type="button" id="tpl-field-swap-ok" class="ok" data-i18n="confirm">დადასტურება</button>
         </div>
       </div>
     </div>
     <div id="tpl-field-place" class="tpl-field-place hide" aria-hidden="true">
       <div class="tpl-field-place-box">
         <div class="tpl-field-place-head">
-          <div class="tpl-field-place-title">სად ჩავამატოთ ტექსტში?</div>
+          <div class="tpl-field-place-title" data-i18n="whereInsert">სად ჩავამატოთ ტექსტში?</div>
           <button type="button" class="tpl-field-name-x" id="tpl-field-place-x" aria-label="დახურვა">×</button>
         </div>
-        <p class="tpl-ed-hint" style="margin:0">კურსორი დააყენე იმ ადგილას, სადაც ველი გინდა — შემდეგ დააჭირე ჩასმას.</p>
+        <p class="tpl-ed-hint" style="margin:0" data-i18n="whereInsertHint">კურსორი დააყენე იმ ადგილას, სადაც ველი გინდა — შემდეგ დააჭირე ჩასმას.</p>
         <div id="tpl-place-text" class="tpl-ed-textarea" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="ტექსტი ჯერ ცარიელია" aria-label="ტექსტი ჩასმისთვის"></div>
         <div class="tpl-field-place-actions">
-          <button type="button" id="tpl-field-place-ok" class="ok">ჩასმა ამ ადგილას</button>
+          <button type="button" id="tpl-field-place-ok" class="ok" data-i18n="insertHere">ჩასმა ამ ადგილას</button>
         </div>
       </div>
     </div>
@@ -4084,48 +4084,48 @@
 
   <div class="overlay hide" id="field-modal">
     <div class="box">
-      <div class="lbl">ველის დამატება</div>
-      <label for="field-label">სახელი</label>
+      <div class="lbl" data-i18n="addFieldTitle">ველის დამატება</div>
+      <label for="field-label" data-i18n="fieldName">სახელი</label>
       <input id="field-label" type="text" placeholder="მაგ: მესამე პირი / ტარიფი ($)">
-      <label for="field-type">ტიპი</label>
+      <label for="field-type" data-i18n="fieldType">ტიპი</label>
       <select id="field-type">
-        <option value="text">ტექსტი</option>
-        <option value="money">თანხა ($)</option>
-        <option value="choice">ლიმიტი / არჩევანი</option>
-        <option value="percent_of">%-ით დათვლა</option>
+        <option value="text" data-i18n="typeText">ტექსტი</option>
+        <option value="money" data-i18n="typeMoneyOpt">თანხა ($)</option>
+        <option value="choice" data-i18n="typeLimitOpt">ლიმიტი / არჩევანი</option>
+        <option value="percent_of" data-i18n="typePctOpt">%-ით დათვლა</option>
       </select>
       <div id="field-options-wrap">
-        <label for="field-options">ოფციები (თითო ხაზზე)</label>
+        <label for="field-options" data-i18n="optionsPerLine">ოფციები (თითო ხაზზე)</label>
         <textarea id="field-options" placeholder="5000$&#10;10000$&#10;25000$&#10;50000$"></textarea>
       </div>
       <div id="field-layout-wrap" class="hide">
-        <label for="field-layout">განლაგება</label>
+        <label for="field-layout" data-i18n="layout">განლაგება</label>
         <select id="field-layout">
-          <option value="row">სიგანეზე (ღილაკები რიგში)</option>
-          <option value="col">სიგრძეზე (ღილაკები ქვემოთ)</option>
-          <option value="dropdown">ჩამოსაშლელი</option>
+          <option value="row" data-i18n="layoutRow">სიგანეზე (ღილაკები რიგში)</option>
+          <option value="col" data-i18n="layoutCol">სიგრძეზე (ღილაკები ქვემოთ)</option>
+          <option value="dropdown" data-i18n="typeDropdown">ჩამოსაშლელი</option>
         </select>
       </div>
       <div id="field-source-wrap" class="hide">
-        <label for="field-source">რომელი თანხიდან?</label>
+        <label for="field-source" data-i18n="fromWhichMoney">რომელი თანხიდან?</label>
         <select id="field-source"></select>
       </div>
-      <button class="go" type="button" id="field-save">დამატება</button>
-      <button class="skip" type="button" id="field-cancel">გაუქმება</button>
+      <button class="go" type="button" id="field-save" data-i18n="add">დამატება</button>
+      <button class="skip" type="button" id="field-cancel" data-i18n="cancel">გაუქმება</button>
     </div>
   </div>
 
   <div class="overlay hide" id="send-modal">
     <div class="send-modal-inner">
       <div class="sms-card send-confirm-card">
-        <h3 id="send-title">ᲒᲐᲒᲖᲐᲕᲜᲐ</h3>
-        <p class="send-ask">ნამდვილად გსურთ ამ ნომერზე გაგზავნა?</p>
-        <span class="field-label">ნომერი</span>
+        <h3 id="send-title" data-i18n="sendTitle">გაგზავნა</h3>
+        <p class="send-ask" data-i18n="confirmSend">ნამდვილად გსურთ ამ ნომერზე გაგზავნა?</p>
+        <span class="field-label" data-i18n="numberWord">ნომერი</span>
         <div class="send-to" id="send-num"></div>
-        <span class="field-label">ტექსტი</span>
+        <span class="field-label" data-i18n="textWord">ტექსტი</span>
         <div class="sms-text" id="send-preview"></div>
         <div class="send-row">
-          <button type="button" class="btn-no" id="send-cancel">არა</button>
+          <button type="button" class="btn-no" id="send-cancel" data-i18n="no">არა</button>
           <button type="button" id="send-go">SMS</button>
         </div>
       </div>
@@ -4687,7 +4687,7 @@ ${ALDAGI_DETAILS}`;
     function smsPinBtn(id) {
       const on = isInPicker(id);
       const star = 'M12 3.6l2.35 4.76 5.25.76-3.8 3.7.9 5.24L12 15.58l-4.7 2.48.9-5.24-3.8-3.7 5.25-.76L12 3.6Z';
-      return `<button type="button" class="sms-pin-btn${on ? ' on' : ''}" data-pin-tpl="${escapeHtml(id)}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${on ? 'სწრაფი გაგზავნიდან ამოშლა' : 'სწრაფ გაგზავნაში ჩართვა'}" title="სწრაფი გაგზავნა"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pin-outline" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="${star}"/><path class="pin-fill" fill="currentColor" d="${star}"/></svg></button>`;
+      return `<button type="button" class="sms-pin-btn${on ? ' on' : ''}" data-pin-tpl="${escapeHtml(id)}" aria-pressed="${on ? 'true' : 'false'}" aria-label="${on ? uiT('pinOff') : uiT('pinOn')}" title="სწრაფი გაგზავნა"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pin-outline" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="${star}"/><path class="pin-fill" fill="currentColor" d="${star}"/></svg></button>`;
     }
     function isCustomSmsId(id) {
       return String(id || '').startsWith('c_');
@@ -4698,7 +4698,7 @@ ${ALDAGI_DETAILS}`;
     function addCustomSmsTpl() {
       const id = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const list = loadCustomSms();
-      list.push({ id, title: 'ახალი შაბლონი', fields: [] });
+      list.push({ id, title: uiT('newTemplate'), fields: [] });
       saveCustomSms(list);
       const all = loadSmsEdits();
       all[id] = '';
@@ -4782,8 +4782,8 @@ ${ALDAGI_DETAILS}`;
         }
         if (out.type === 'electric' || out.type === 'toggle') {
           out.type = 'checkbox';
-          out.label = out.label || 'მონიშვნა';
-          out.title = out.title || out.label || 'ჩართულია';
+          out.label = out.label || uiT('markLabel');
+          out.title = out.title || out.label || uiT('onLabel');
           out.hint = out.hint || '';
           if (out.offText == null) out.offText = '';
           if (out.onText == null) out.onText = out.title || '';
@@ -4792,7 +4792,7 @@ ${ALDAGI_DETAILS}`;
           if (!Array.isArray(out.options)) out.options = [];
         }
         if (out.type === 'checkbox') {
-          out.title = out.title || out.label || 'მონიშვნა';
+          out.title = out.title || out.label || uiT('markLabel');
           if (out.offText == null) out.offText = '';
           if (out.onText == null) out.onText = out.title || '';
         }
@@ -4837,7 +4837,7 @@ ${ALDAGI_DETAILS}`;
       const data = tplId
         ? ` data-custom-electric="${escapeHtml(tplId)}" data-field="${escapeHtml(fid)}"`
         : '';
-      const name = String(label || '').trim() || 'მონიშვნა';
+      const name = String(label || '').trim() || uiT('markLabel');
       return `<label class="offer-check" for="${escapeHtml(inputId)}">
               <span class="offer-check-copy">
                 <span class="offer-check-title">${escapeHtml(name)}</span>
@@ -4954,9 +4954,9 @@ ${ALDAGI_DETAILS}`;
       return 'ტექსტი';
     }
     function fieldLayoutLabel(layout) {
-      if (layout === 'col') return 'სიგრძეზე';
-      if (layout === 'dropdown') return 'ჩამოსაშლელი';
-      return 'სიგანეზე';
+      if (layout === 'col') return uiT('layoutTall');
+      if (layout === 'dropdown') return uiT('typeDropdown');
+      return uiT('layoutWide');
     }
     function renderCustomFieldsHtml(c) {
       const fields = normalizeCustomFields(c.fields);
@@ -5001,8 +5001,8 @@ ${ALDAGI_DETAILS}`;
           const v = vals[f.id] || '';
           const unit = getCurrencyUnit(vals, f);
           html += `<div class="tpl-cur-row">
-            <input class="field-inp" data-custom-inp="${c.id}" data-field="${f.id}" type="text" inputmode="decimal" value="${escapeHtml(v)}" placeholder="მაგ: 1000">
-            <div class="tpl-cur-units" data-custom-units="${c.id}" data-field="${f.id}" role="group" aria-label="ვალუტა">
+            <input class="field-inp" data-custom-inp="${c.id}" data-field="${f.id}" type="text" inputmode="decimal" value="${escapeHtml(v)}" placeholder="${uiT('phExample1k')}">
+            <div class="tpl-cur-units" data-custom-units="${c.id}" data-field="${f.id}" role="group" aria-label="${uiT('currency')}">
               <button type="button" data-custom-unit="$" class="${unit === '$' ? 'on' : ''}">$</button>
               <button type="button" data-custom-unit="₾" class="${unit === '₾' ? 'on' : ''}">₾</button>
             </div>
@@ -5013,12 +5013,12 @@ ${ALDAGI_DETAILS}`;
           const end = vals[dateRangeEndKey(f.id)] || '';
           html += `<div class="tpl-date-range">
             <div class="tpl-date-range-col">
-              <span class="field-label-mini">${escapeHtml(f.startLabel || 'დასაწყისი')}</span>
-              <input class="field-inp" data-custom-inp="${c.id}" data-field="${f.id}" type="date" value="${escapeHtml(start)}" aria-label="${escapeHtml((f.label || '') + ' დასაწყისი')}">
+              <span class="field-label-mini">${escapeHtml(f.startLabel || uiT('rangeStart'))}</span>
+              <input class="field-inp" data-custom-inp="${c.id}" data-field="${f.id}" type="date" value="${escapeHtml(start)}" aria-label="${escapeHtml((f.label || '') + ' ' + uiT('rangeStart'))}">
             </div>
             <div class="tpl-date-range-col">
-              <span class="field-label-mini">${escapeHtml(f.endLabel || 'დასასრული')}</span>
-              <input class="field-inp" data-custom-inp="${c.id}" data-field="${escapeHtml(dateRangeEndKey(f.id))}" type="date" value="${escapeHtml(end)}" aria-label="${escapeHtml((f.label || '') + ' დასასრული')}">
+              <span class="field-label-mini">${escapeHtml(f.endLabel || uiT('rangeEnd'))}</span>
+              <input class="field-inp" data-custom-inp="${c.id}" data-field="${escapeHtml(dateRangeEndKey(f.id))}" type="date" value="${escapeHtml(end)}" aria-label="${escapeHtml((f.label || '') + ' ' + uiT('rangeEnd'))}">
             </div>
           </div>`;
         } else {
@@ -5045,14 +5045,19 @@ ${ALDAGI_DETAILS}`;
       { key: 'text', title: 'ტექსტი' },
       { key: 'number', title: 'რიცხვი' },
       { key: 'currency', title: 'თანხა' },
-      { key: 'dropdown', title: 'ჩამოსაშლელი' },
+      { key: 'dropdown', title: uiT('typeDropdown') },
       { key: 'preset', title: 'ღილაკები' },
       { key: 'checkbox', title: 'მონიშვნა' },
       { key: 'date', title: 'თარიღი' },
       { key: 'daterange', title: 'პერიოდი' }
     ];
     function tplFieldTypeTitle(type) {
-      return (TPL_FIELD_TYPES.find(t => t.key === type) || {}).title || type || 'ველი';
+      const map = {
+        text: 'typeText', number: 'typeNumber', currency: 'typeMoney', money: 'typeMoney',
+        dropdown: 'typeDropdown', preset: 'typeButtons', choice: 'typeButtons',
+        checkbox: 'typeToggle', date: 'typeDate', daterange: 'typeRange', percent_of: 'typePctOpt'
+      };
+      return uiT(map[type] || 'addFieldTitle');
     }
     function emptyTplDraft() {
       return { title: '', description: '', text: '', fields: [] };
@@ -5066,7 +5071,7 @@ ${ALDAGI_DETAILS}`;
       span.className = 'tpl-chip' + (unnamed ? ' unnamed' : '');
       span.contentEditable = 'false';
       span.dataset.fieldId = fieldId;
-      span.textContent = label || 'სახელი…';
+      span.textContent = label || uiT('nameEllipsis');
       return span;
     }
     function serializeTplRichText(ed) {
@@ -5130,7 +5135,7 @@ ${ALDAGI_DETAILS}`;
         const id = m[1];
         const field = byId[id];
         const label = (field && field.label) ? field.label : (id || 'ველი');
-        const unnamed = !field || !(field.label || '').trim() || field.label === 'ახალი ველი';
+        const unnamed = !field || !(field.label || '').trim() || field.label === uiT('newField');
         frag.appendChild(makeTplChipEl(id, label, unnamed));
         last = m.index + m[0].length;
       }
@@ -5156,7 +5161,7 @@ ${ALDAGI_DETAILS}`;
       if (!hint || !ed) return;
       const display = getTplRichDisplayText();
       if (!display.trim()) {
-        hint.textContent = 'დაწერე ტექსტი, კურსორი დააყენე სასურველ ადგილას, შემდეგ დაამატე ველი';
+        hint.textContent = uiT('caretHintWrite');
         return;
       }
       // მიმდინარე კურსორის გარშემო ტექსტი
@@ -5179,7 +5184,7 @@ ${ALDAGI_DETAILS}`;
           right = (tmpA.innerText || '').replace(/\n/g, '⏎').slice(0, 18);
         }
       } catch (_) {}
-      hint.textContent = 'ველი ჩაჯდება აქ: …' + left + '▍' + right + '…';
+      hint.textContent = uiT('caretHintHere') + left + '▍' + right + '…';
     }
     function placeCaretAfterNode(node, rootEl) {
       const ed = rootEl || $('tpl-ed-text');
@@ -5240,7 +5245,7 @@ ${ALDAGI_DETAILS}`;
     function insertChipAtCaret(field, rootEl) {
       const ed = rootEl || $('tpl-ed-text');
       if (!ed) return null;
-      const unnamed = !(field.label || '').trim() || field.label === 'ახალი ველი';
+      const unnamed = !(field.label || '').trim() || field.label === uiT('newField');
       const chip = makeTplChipEl(field.id, field.label || 'სახელი…', unnamed);
       ed.focus();
       const sel = window.getSelection();
@@ -5304,9 +5309,7 @@ ${ALDAGI_DETAILS}`;
       }
       const title = $('tpl-field-pick-title');
       if (title) {
-        title.textContent = tplEditorState.insertAtCursor
-          ? 'ამ ადგილას რა ველი ჩავამატოთ?'
-          : 'რა ტიპის ველი დავამატოთ?';
+        title.textContent = tplEditorState.insertAtCursor ? uiT('pickFieldHere') : uiT('pickFieldAdd');
       }
       pick.classList.remove('hide');
       pick.setAttribute('aria-hidden', 'false');
@@ -5327,7 +5330,7 @@ ${ALDAGI_DETAILS}`;
       const field = (pending && pending.id === fieldId)
         ? pending
         : getTplDraft().fields.find(f => f.id === fieldId);
-      inp.value = (field && field.label && field.label !== 'ახალი ველი') ? field.label : '';
+      inp.value = (field && field.label && field.label !== uiT('newField')) ? field.label : '';
       box.classList.remove('hide');
       box.setAttribute('aria-hidden', 'false');
       setTimeout(() => { inp.focus(); try { inp.select(); } catch (_) {} }, 40);
@@ -5371,7 +5374,7 @@ ${ALDAGI_DETAILS}`;
       clearTplPendingField();
       renderTplEditorFields();
       renderTplTokenBar();
-      showAppToast('ველი დამატებულია: ' + (field.label || field.id), 1400);
+      showAppToast(uiTf('fieldAddedNamed', { name: field.label || field.id }), 1600);
     }
     function openTplFieldPlace() {
       const box = $('tpl-field-place');
@@ -5384,9 +5387,7 @@ ${ALDAGI_DETAILS}`;
       loadTplRichText(draft.text || '', place);
       const hint = box.querySelector('.tpl-ed-hint');
       if (hint) {
-        hint.textContent = pending && pending.type === 'checkbox'
-          ? 'მონიშნე ტექსტი, რომელიც შეიცვლება ჩართვაზე — ან კურსორი დააყენე ჩასასმელ ადგილას.'
-          : 'კურსორი დააყენე იმ ადგილას, სადაც ველი გინდა — შემდეგ დააჭირე ჩასმას.';
+        hint.textContent = pending && pending.type === 'checkbox' ? uiT('markToggleText') : uiT('whereInsertHint');
       }
       box.classList.remove('hide');
       box.setAttribute('aria-hidden', 'false');
@@ -5412,7 +5413,7 @@ ${ALDAGI_DETAILS}`;
     function cancelTplFieldPlace() {
       closeTplFieldPlace();
       clearTplPendingField();
-      showAppToast('ველი არ დაემატა', 1200);
+      showAppToast(uiT('fieldNotAdded'), 1200);
     }
     function confirmTplFieldPlace() {
       const pending = tplEditorState.pendingField;
@@ -5427,7 +5428,7 @@ ${ALDAGI_DETAILS}`;
         const selText = getTplSelectionText(place);
         if (selText) field = { ...pending, offText: selText };
         if (!(field.offText || '').trim() || !(field.onText || '').trim()) {
-          showAppToast('მონიშვნისთვის სტანდარტული და ჩართულის ტექსტი სავალდებულოა', 2000);
+          showAppToast(uiT('toggleTextsRequired'), 2000);
           return;
         }
         tplEditorState.pendingField = field;
@@ -5442,7 +5443,7 @@ ${ALDAGI_DETAILS}`;
       const inp = $('tpl-field-name-inp');
       const name = (inp?.value || '').trim();
       if (!name) {
-        showAppToast('ჯერ დაარქვი ველს სახელი', 1600);
+        showAppToast(uiT('nameFieldFirst'), 1600);
         inp?.focus();
         return;
       }
@@ -5687,7 +5688,7 @@ ${ALDAGI_DETAILS}`;
       hideTplFieldSwapUi();
       clearTplPendingField();
       closeTplFieldPlace();
-      showAppToast('ველი არ დაემატა', 1200);
+      showAppToast(uiT('fieldNotAdded'), 1200);
       $('tpl-ed-text')?.focus();
     }
     function confirmTplFieldSwap() {
@@ -5703,22 +5704,22 @@ ${ALDAGI_DETAILS}`;
       const offText = (offInp?.value || '').trim();
       const onText = (onInp?.value || '').trim();
       if (!offText) {
-        showAppToast('ჯერ ტექსტიდან მონიშნე შესაცვლელი მონაკვეთი', 2000);
+        showAppToast(uiT('markSwapFirst'), 2000);
         return;
       }
       if (!onText) {
-        showAppToast('ჩაწერე ტექსტი, რითაც შეიცვლება ჩართვაზე', 2000);
+        showAppToast(uiT('writeOnText'), 2000);
         onInp?.focus();
         return;
       }
       if (offText === onText) {
-        showAppToast('ჩართულზე სხვა ტექსტი ჩაწერე', 1800);
+        showAppToast(uiT('writeDifferentOn'), 1800);
         onInp?.focus();
         return;
       }
       const field = {
         ...pending,
-        title: pending.label || 'მონიშვნა',
+        title: pending.label || uiT('markLabel'),
         offText,
         onText
       };
@@ -5747,14 +5748,14 @@ ${ALDAGI_DETAILS}`;
     }
     function makeTplField(kind, used) {
       const defaults = {
-        text: { label: 'ახალი ველი', type: 'text' },
-        number: { label: 'ახალი ველი', type: 'number' },
-        currency: { label: 'ახალი ველი', type: 'currency', currencyUnit: '$' },
-        dropdown: { label: 'ახალი ველი', type: 'dropdown', options: ['ოფცია 1', 'ოფცია 2'] },
-        preset: { label: 'ახალი ველი', type: 'preset', options: ['5000$', '10000$', '10%', '20%'] },
-        checkbox: { label: 'ახალი ველი', type: 'checkbox', title: '', hint: '', offText: '', onText: '' },
-        date: { label: 'ახალი ველი', type: 'date' },
-        daterange: { label: 'ახალი ველი', type: 'daterange', startLabel: 'დასაწყისი', endLabel: 'დასასრული' }
+        text: { label: uiT('newField'), type: 'text' },
+        number: { label: uiT('newField'), type: 'number' },
+        currency: { label: uiT('newField'), type: 'currency', currencyUnit: '$' },
+        dropdown: { label: uiT('newField'), type: 'dropdown', options: [uiTf('optionN',{n:1}), uiTf('optionN',{n:2})] },
+        preset: { label: uiT('newField'), type: 'preset', options: ['5000$', '10000$', '10%', '20%'] },
+        checkbox: { label: uiT('newField'), type: 'checkbox', title: '', hint: '', offText: '', onText: '' },
+        date: { label: uiT('newField'), type: 'date' },
+        daterange: { label: uiT('newField'), type: 'daterange', startLabel: uiT('rangeStart'), endLabel: uiT('rangeEnd') }
       };
       const mapped = kind === 'textarea' ? 'text'
         : (kind === 'percent' || kind === 'toggle') ? (kind === 'percent' ? 'preset' : 'checkbox')
@@ -5817,7 +5818,7 @@ ${ALDAGI_DETAILS}`;
       if (!box) return;
       const fields = getTplDraft().fields || [];
       if (!fields.length) {
-        box.innerHTML = '<span class="tpl-ed-hint" style="margin:0">ჯერ დაამატე ველები — აქ გამოჩნდება ჩასასმელი ცვლადები.</span>';
+        box.innerHTML = `<span class="tpl-ed-hint" style="margin:0">${uiT('tokensHint')}</span>`;
         return;
       }
       box.innerHTML = fields.map(f =>
@@ -5830,7 +5831,7 @@ ${ALDAGI_DETAILS}`;
       const fields = normalizeCustomFields(getTplDraft().fields);
       getTplDraft().fields = fields;
       if (!fields.length) {
-        box.innerHTML = `<p class="tpl-ed-empty">ველები ჯერ არაა. დააჭირე „+ ველი“ — აირჩიე ტიპი და მიაწერე სახელი.</p>`;
+        box.innerHTML = `<p class="tpl-ed-empty">${uiT('fieldsEmpty')}</p>`;
         return;
       }
       box.innerHTML = fields.map((field, idx) => {
@@ -5840,33 +5841,33 @@ ${ALDAGI_DETAILS}`;
         let optsHtml = '';
         if (needsOpts) {
           const opts = Array.isArray(field.options) ? field.options.slice() : [];
-          if (!opts.length) opts.push('ოფცია 1');
-          const optPh = field.type === 'preset' ? 'მაგ: 5000$ ან 10%' : 'ოფცია';
+          if (!opts.length) opts.push(uiTf('optionN', { n: 1 }));
+          const optPh = field.type === 'preset' ? uiT('phPresetOpt') : uiT('option');
           optsHtml = `<div class="tpl-ed-dd-opts" data-ed-opts="${escapeHtml(field.id)}">`;
           opts.forEach((opt, i) => {
             const canDel = opts.length > 1;
             optsHtml += `<div class="tpl-ed-opt-row">
               <input class="field-inp" type="text" data-ed-opt="${escapeHtml(field.id)}" data-ed-opt-i="${i}" value="${escapeHtml(opt)}" placeholder="${optPh}">
-              <button type="button" class="tpl-ed-ico-btn" data-ed-opt-del="${escapeHtml(field.id)}" data-ed-opt-i="${i}" ${canDel ? '' : 'disabled '}aria-label="ვარიანტის წაშლა">×</button>
+              <button type="button" class="tpl-ed-ico-btn" data-ed-opt-del="${escapeHtml(field.id)}" data-ed-opt-i="${i}" ${canDel ? '' : 'disabled '}aria-label="${uiT('delOption')}">×</button>
             </div>`;
           });
-          optsHtml += `<button type="button" class="tpl-ed-add-main" style="margin:0" data-ed-opt-add="${escapeHtml(field.id)}">+ ვარიანტი</button></div>`;
+          optsHtml += `<button type="button" class="tpl-ed-add-main" style="margin:0" data-ed-opt-add="${escapeHtml(field.id)}">${uiT('addOption')}</button></div>`;
         }
         let extra = '';
         if (field.type === 'toggle' || field.type === 'checkbox' || field.type === 'electric') {
-          extra = `<input class="tpl-ed-inp" type="text" data-ed-off-text="${escapeHtml(field.id)}" value="${escapeHtml(field.offText || '')}" placeholder="სტანდარტული ტექსტი" style="margin-top:8px">`;
-          extra += `<input class="tpl-ed-inp" type="text" data-ed-on-text="${escapeHtml(field.id)}" value="${escapeHtml(field.onText || '')}" placeholder="ჩართულზე" style="margin-top:8px">`;
+          extra = `<input class="tpl-ed-inp" type="text" data-ed-off-text="${escapeHtml(field.id)}" value="${escapeHtml(field.offText || '')}" placeholder="${uiT('phOffText')}" style="margin-top:8px">`;
+          extra += `<input class="tpl-ed-inp" type="text" data-ed-on-text="${escapeHtml(field.id)}" value="${escapeHtml(field.onText || '')}" placeholder="${uiT('phOnText')}" style="margin-top:8px">`;
         }
         return `<div class="tpl-ed-field-card" data-field-card="${escapeHtml(field.id)}">
           <div class="tpl-ed-field-card-top">
             <span class="tpl-ed-field-type">${escapeHtml(tplFieldTypeTitle(field.type === 'choice' ? (field.layout === 'dropdown' ? 'dropdown' : 'preset') : field.type))}</span>
             <div class="tpl-ed-field-actions">
-              <button type="button" class="tpl-ed-ico-btn" data-ed-move="${escapeHtml(field.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="ზემოთ">↑</button>
-              <button type="button" class="tpl-ed-ico-btn" data-ed-move="${escapeHtml(field.id)}" data-dir="1" ${idx === fields.length - 1 ? 'disabled' : ''} aria-label="ქვემოთ">↓</button>
-              <button type="button" class="tpl-ed-ico-btn" data-ed-del="${escapeHtml(field.id)}" aria-label="წაშლა">×</button>
+              <button type="button" class="tpl-ed-ico-btn" data-ed-move="${escapeHtml(field.id)}" data-dir="-1" ${idx === 0 ? 'disabled' : ''} aria-label="${uiT('moveUp')}">↑</button>
+              <button type="button" class="tpl-ed-ico-btn" data-ed-move="${escapeHtml(field.id)}" data-dir="1" ${idx === fields.length - 1 ? 'disabled' : ''} aria-label="${uiT('moveDown')}">↓</button>
+              <button type="button" class="tpl-ed-ico-btn" data-ed-del="${escapeHtml(field.id)}" aria-label="${uiT('delete')}">×</button>
             </div>
           </div>
-          <input class="tpl-ed-inp" type="text" data-ed-label="${escapeHtml(field.id)}" value="${label}" placeholder="ველის სახელი" maxlength="80">
+          <input class="tpl-ed-inp" type="text" data-ed-label="${escapeHtml(field.id)}" value="${label}" placeholder="${uiT('phFieldNameShort')}" maxlength="80">
           ${extra}
           ${optsHtml}
         </div>`;
@@ -5929,7 +5930,7 @@ ${ALDAGI_DETAILS}`;
       const draft = getTplDraft();
       const fields = normalizeCustomFields(draft.fields);
       if ($('tpl-ed-preview-title')) {
-        $('tpl-ed-preview-title').textContent = (draft.title || '').trim() || 'შაბლონი';
+        $('tpl-ed-preview-title').textContent = (draft.title || '').trim() || uiT('template');
       }
       const box = $('tpl-ed-preview-fields');
       const fake = { id: '__preview__', fields };
@@ -5944,23 +5945,23 @@ ${ALDAGI_DETAILS}`;
         return [{
           id: 'lang',
           type: 'preset',
-          label: 'ენა',
-          options: ['ქართული', 'ინგლისური', 'ორივე']
+          label: uiT('secLanguage'),
+          options: [uiT('langKa'), uiT('langEn'), uiT('langBoth')]
         }];
       }
       if (id === 'aldagi') {
         return [
-          { id: 'tariff', type: 'currency', label: 'ტარიფი ($)' },
-          { id: 'car', type: 'currency', label: 'ავტომობილი ($)' },
-          { id: 'franchise', type: 'preset', label: 'ფრანშიზა (%)', options: OFFER_LIMITS.franchise.slice() },
-          { id: 'third', type: 'preset', label: 'მესამე პირი', options: OFFER_LIMITS.third.slice() },
-          { id: 'health', type: 'preset', label: 'მძღოლისა და მგზავრების ჯანმრთელობა', options: OFFER_LIMITS.health.slice() },
+          { id: 'tariff', type: 'currency', label: uiT('labelTariff') },
+          { id: 'car', type: 'currency', label: uiT('labelCar') },
+          { id: 'franchise', type: 'preset', label: uiT('labelFranchise'), options: OFFER_LIMITS.franchise.slice() },
+          { id: 'third', type: 'preset', label: uiT('labelThird'), options: OFFER_LIMITS.third.slice() },
+          { id: 'health', type: 'preset', label: uiT('labelHealth'), options: OFFER_LIMITS.health.slice() },
           {
             id: 'electric',
             type: 'checkbox',
-            label: 'ავტომობილის ტიპი',
-            title: 'ავტომობილი ელექტროა',
-            hint: 'დატენვაზე 20% · EV Power',
+            label: uiT('labelCarType'),
+            title: uiT('labelElectric'),
+            hint: uiT('labelElectricHint'),
             onText: '\n\nფრანშიზა 20% ელექტრო ნაწილებზე.',
             offText: ''
           }
@@ -5968,14 +5969,14 @@ ${ALDAGI_DETAILS}`;
       }
       if (id === 'home') {
         return [
-          { id: 'property', type: 'currency', label: 'ქონების, რემონტის/ავეჯის/ტექნიკის ლიმიტი ($)' },
+          { id: 'property', type: 'currency', label: uiT('labelHomeProperty') },
           {
             id: 'contents',
             type: 'preset',
-            label: 'რემონტის/ავეჯის/ტექნიკის ლიმიტი',
+            label: uiT('labelHomeContents'),
             options: HOME_CONTENTS_ALL.map(n => n + '$')
           },
-          { id: 'third', type: 'preset', label: 'მესამე პირის ლიმიტი', options: HOME_THIRD_LIMITS.slice() }
+          { id: 'third', type: 'preset', label: uiT('labelHomeThird'), options: HOME_THIRD_LIMITS.slice() }
         ];
       }
       return [];
@@ -6106,7 +6107,7 @@ ${ALDAGI_DETAILS}`;
       const fields = normalizeCustomFields(draft.fields).map(f => {
         if (f.type === 'dropdown' || f.type === 'preset' || f.type === 'percent' || f.type === 'choice' || f.type === 'percent_of') {
           const options = (f.options || []).map(o => String(o || '').trim()).filter(Boolean);
-          return { ...f, options: options.length ? options : ['ოფცია 1'] };
+          return { ...f, options: options.length ? options : [uiTf('optionN',{n:1})] };
         }
         return f;
       });
@@ -6161,7 +6162,7 @@ ${ALDAGI_DETAILS}`;
       scheduleCustomEnTranslate(id, true);
       tplEditorState.isNew = false;
       closeTplEditor({ discard: false });
-      showAppToast('შაბლონი შენახულია', 1600);
+      showAppToast(uiT('tplSaved'), 1600);
     }
     function syncFieldModalType() {
       const type = $('field-type')?.value || 'text';
@@ -6186,7 +6187,7 @@ ${ALDAGI_DETAILS}`;
         if (sel) {
           sel.innerHTML = money.length
             ? money.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.label || f.id)}</option>`).join('')
-            : '<option value="">ჯერ დაამატე თანხის ველი</option>';
+            : `<option value="">${uiT('addCurrencyFirst')}</option>`;
         }
       }
     }
@@ -6222,7 +6223,7 @@ ${ALDAGI_DETAILS}`;
       if (type === 'choice' || type === 'percent_of') {
         field.options = parseOptionsText($('field-options')?.value || '');
         if (!field.options.length) {
-          showAppToast('ოფციები ჩაწერე', 2000);
+          showAppToast(uiT('writeOptions'), 2000);
           return;
         }
         const lay = $('field-layout')?.value || 'row';
@@ -6231,7 +6232,7 @@ ${ALDAGI_DETAILS}`;
       if (type === 'percent_of') {
         field.source = $('field-source')?.value || '';
         if (!field.source) {
-          showAppToast('ჯერ დაამატე თანხის ველი', 2200);
+          showAppToast(uiT('addCurrencyFirst'), 2200);
           return;
         }
       }
@@ -6245,10 +6246,10 @@ ${ALDAGI_DETAILS}`;
           insertChipAtCaret(field);
         }
         openTplFieldNamePrompt(id);
-        showAppToast('ველი დამატებულია', 1600);
+        showAppToast(uiT('fieldAdded'), 1600);
       } else {
         renderSmsList();
-        showAppToast('ველი დამატებულია — ჩასმა {{' + id + '}}', 2600);
+        showAppToast(uiTf('fieldAddedToken', { id }), 2600);
       }
     }
 
@@ -6430,6 +6431,182 @@ The main requirement is that the car is in a washed condition. It must be photog
         toastAppKa: 'აპი: ქართული',
         toastAppEn: 'აპი: English',
         editTpl: 'შაბლონის რედაქტირება',
+        
+        enterNumber: 'შეიყვანე ნომერი',
+        stopDialFirst: 'ჯერ გააჩერე დარეკვა',
+        pastedNums: 'ჩასმულია · {n} ნომერი',
+        numNotFound: 'ნომერი ვერ მოიძებნა',
+        finishedOk: 'დასრულდა ✓',
+        stoppedResume: 'გაჩერებულია · განაგრძე {a}/{b}-დან',
+        stopped: 'გაჩერებულია',
+        cleared: 'გასუფთავდა',
+        stopBulkFirst: 'ჯერ გააჩერე მასობრივი',
+        clearedDone: 'გასუფთავებულია',
+        pickTplStatus: 'აირჩიე შაბლონი',
+        enterNums: 'ჩაწერე ნომრები',
+        fillInTemplates: '{err} — შეავსე შაბლონებში',
+        tplTextEmpty: 'შაბლონის ტექსტი ცარიელია',
+        fillTplFields: 'შეავსე შაბლონის ველები',
+        autoSend: 'ავტო გაგზავნა · {ch}',
+        finishedSent: 'დასრულდა · გაგზავნილი {a}/{b}',
+        finished: 'დასრულდა',
+        pasteFailed: 'ჩასმა ვერ მოხერხდა',
+        savedResume: 'შენახულია · განაგრძე {a}/{b}-დან',
+        confirmDelTpl: 'წავშალოთ ეს შაბლონი?',
+        confirmDelField: 'წავშალოთ ეს ველი?',
+        fieldAddedNamed: 'ველი დამატებულია: {name}',
+        fieldNotAdded: 'ველი არ დაემატა',
+        toggleTextsRequired: 'მონიშვნისთვის სტანდარტული და ჩართულის ტექსტი სავალდებულოა',
+        nameFieldFirst: 'ჯერ დაარქვი ველს სახელი',
+        markSwapFirst: 'ჯერ ტექსტიდან მონიშნე შესაცვლელი მონაკვეთი',
+        writeOnText: 'ჩაწერე ტექსტი, რითაც შეიცვლება ჩართვაზე',
+        writeDifferentOn: 'ჩართულზე სხვა ტექსტი ჩაწერე',
+        tplSaved: 'შაბლონი შენახულია',
+        writeOptions: 'ოფციები ჩაწერე',
+        addCurrencyFirst: 'ჯერ დაამატე თანხის ველი',
+        fieldAdded: 'ველი დამატებულია',
+        fieldAddedToken: 'ველი დამატებულია — ჩასმა {{{{{id}}}}}',
+        translatingEn: 'ინგლისური თარგმნა…',
+        translatedEn: 'ინგლისური მზადაა',
+        badNumber: 'ნომერი არასწორია',
+        copiedViber: 'ტექსტი კოპირებულია — Viber-ში ჩასვი',
+        copiedTelegram: 'ტექსტი კოპირებულია — Telegram-ში ჩასვი',
+        pinAdded: 'სწრაფ გაგზავნაში დაემატა',
+        pinRemoved: 'სწრაფი გაგზავნიდან ამოიშალა',
+        nameTplFirst: 'ჯერ ჩაწერე შაბლონის სახელი',
+        keepOneOption: 'ერთი ვარიანტი მაინც უნდა დარჩეს',
+        tplRestored: 'შაბლონი აღდგა',
+        caretHintWrite: 'დაწერე ტექსტი, კურსორი დააყენე სასურველ ადგილას, შემდეგ დაამატე ველი',
+        caretHintHere: 'ველი ჩაჯდება აქ: …',
+        resumeBtn: 'განაგრძე ({a}/{b})',
+        noNumberEnter: 'ნომერი არ არის — შეიყვანე ზემოთ',
+        enterPhoneBang: 'შეიყვანე ტელეფონის ნომერი!',
+        afterCallNextN: 'დიახ, შემდეგი ({a}/{b})',
+        finish: 'დასრულება',
+        bulkHintMany: '{n} ნომერი · {ch}-ით სათითაოდ გაიგზავნება. თითოეულის შემდეგ შემდეგზე გადახვალ.',
+        bulkHintOne: 'ერთი ნომერი · {ch}-ით გაგზავნა.',
+        bulkHintEmpty: 'ჩასვი ნომრები. გაგზავნა სათითაოდ — WhatsApp ან SMS.',
+        afterBulkWhat: 'რა გავაკეთოთ ამ ნომერთან?',
+        tokensHint: 'ჯერ დაამატე ველები — აქ გამოჩნდება ჩასასმელი ცვლადები.',
+        fieldsEmpty: 'ველები ჯერ არაა. დააჭირე „+ ველი“ — აირჩიე ტიპი და მიაწერე სახელი.',
+        pickerEmpty: 'სწრაფი გაგზავნის შაბლონი არაა მონიშნული.\nშაბლონებში დააჭირე ★-ს.',
+        pickerAddEmpty: 'დამატებისთვის შაბლონი აღარ არის — ყველა უკვე სიაშია',
+        restore: 'აღდგენა',
+        newTemplate: 'ახალი შაბლონი',
+        markLabel: 'მონიშვნა',
+        onLabel: 'ჩართულია',
+        optionN: 'ოფცია {n}',
+        option: 'ოფცია',
+        addOption: '+ ვარიანტი',
+        phOffText: 'სტანდარტული ტექსტი',
+        phOnText: 'ჩართულზე',
+        phPresetOpt: 'მაგ: 5000$ ან 10%',
+        phExample150: 'მაგ: 150$',
+        phExample10k: 'მაგ: 10000$',
+        phExample40k: 'მაგ: 40000$',
+        tplName: 'შაბლონის სახელი',
+        tplDesc: 'აღწერა (არასავალდებულო)',
+        tplNameHint: 'შეარჩიე ნათელი სახელი — შემდეგ დაწერე ტექსტი და მონიშნე სად ჩაისმება ველი.',
+        tplTextTitle: 'ტექსტი',
+        tplTextHint: 'დაწერე ტექსტი, კურსორი დააყენე სასურველ ადგილას და დააჭირე „ველის დამატებას“ — ველი იქ გამოჩნდება განსხვავებული ტექსტით და მაშინვე დაარქმევ სახელს.',
+        caretHint: 'კურსორი ტექსტში დააყენე — შემდეგ დაამატე ველი',
+        addFieldAtCursor: '＋ ველის დამატება',
+        fieldsTune: 'ველების მორგება',
+        fieldsTuneHint: 'აქ დაამატე/დაარედაქტირე ველები. ახალი ველის დამატებისას ტექსტიდან აირჩევ სად ჩაჯდეს.',
+        addField: '+ ველი',
+        preview: 'გადახედვა',
+        previewHint: 'შეავსე ველები და ნახე შედეგი — შემდეგ შეინახე.',
+        pickFieldType: 'რა ტიპის ველი ჩავსვათ?',
+        typeText: 'ტექსტი',
+        typeTextDesc: 'სახელი, ქალაქი, შენიშვნა…',
+        demoName: 'სახელი',
+        demoGiorgi: 'გიორგი',
+        typeNumber: 'რიცხვი',
+        typeNumberDesc: 'რაოდენობა, ასაკი…',
+        demoQty: 'რაოდენობა',
+        typeMoney: 'თანხა',
+        typeMoneyDesc: 'დოლარი / ლარი (ძირითადი $)',
+        demoMoney: 'თანხა',
+        typeDropdown: uiT('typeDropdown'),
+        typeDropdownDesc: 'სია არჩევანით',
+        demoChoice: 'არჩევანი',
+        demoOpt2: uiTf('optionN',{n:2}),
+        typeButtons: 'ღილაკები',
+        typeButtonsDesc: 'თანხა ან პროცენტი',
+        typeToggle: 'მონიშვნა',
+        typeToggleDesc: 'ტექსტის მონაკვეთის შეცვლა',
+        toggleDescLong: 'ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით.',
+        typeDate: 'თარიღი',
+        typeDateDesc: 'ერთი თარიღი',
+        typeRange: 'პერიოდი',
+        typeRangeDesc: 'დასაწყისი და დასასრული',
+        rangeStart: 'დასაწყისი',
+        rangeEnd: 'დასასრული',
+        nameTheField: 'ველს სახელი დაარქვი',
+        confirm: 'დადასტურება',
+        markSwapTitle: 'მონიშნე მონაკვეთი ტექსტიდან',
+        swapHint: 'ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით. დანარჩენი ტექსტი უცვლელი რჩება.',
+        existingText: 'არსებული ტექსტი — გადაადგილე ყვითელი წერტილები ან დააჭირე ასოს',
+        markedSegment: 'მონიშნული მონაკვეთი (სტანდარტული)',
+        onReplace: 'ჩართულზე შეიცვლება',
+        whereInsert: 'სად ჩავამატოთ ტექსტში?',
+        whereInsertHint: 'კურსორი დააყენე იმ ადგილას, სადაც ველი გინდა — შემდეგ დააჭირე ჩასმას.',
+        insertHere: 'ჩასმა ამ ადგილას',
+        addFieldTitle: 'ველის დამატება',
+        fieldName: 'სახელი',
+        fieldType: 'ტიპი',
+        typeMoneyOpt: 'თანხა ($)',
+        typeLimitOpt: 'ლიმიტი / არჩევანი',
+        typePctOpt: '%-ით დათვლა',
+        optionsPerLine: 'ოფციები (თითო ხაზზე)',
+        layout: 'განლაგება',
+        layoutRow: 'სიგანეზე (ღილაკები რიგში)',
+        layoutCol: 'სიგრძეზე (ღილაკები ქვემოთ)',
+        layoutDropdown: uiT('typeDropdown'),
+        fromWhichMoney: 'რომელი თანხიდან?',
+        add: 'დამატება',
+        sendTitle: 'გაგზავნა',
+        confirmSend: 'ნამდვილად გსურთ ამ ნომერზე გაგზავნა?',
+        numberWord: 'ნომერი',
+        textWord: 'ტექსტი',
+        phTplTitle: 'მაგ: შეთავაზება კლიენტისთვის',
+        phTplDesc: 'რაში გამოიყენება ეს შაბლონი',
+        phTplText: 'მაგ: გამარჯობა, თქვენი თანხაა ',
+        phFieldName: 'მაგ: თანხა, სახელი, ქალაქი…',
+        phFieldNameShort: 'ველის სახელი',
+        phSwapOff: 'ტექსტში მონიშნე მონაკვეთი…',
+        phSwapOn: 'მაგ: EV Power 20% დატენვაზე',
+        phPlaceEmpty: 'ტექსტი ჯერ ცარიელია',
+        nextDot: 'შემდეგი: {n}',
+        sentNext: 'გაგზავნილია · შემდეგი ({a}/{b})',
+        sentFinish: uiT('sentFinish'),
+        skipFinish: uiT('skipFinish'),
+        tplAddPlus: '+ დამატება',
+        
+        nameEllipsis: 'სახელი…',
+        pickFieldHere: 'ამ ადგილას რა ველი ჩავამატოთ?',
+        pickFieldAdd: 'რა ტიპის ველი დავამატოთ?',
+        markToggleText: 'მონიშნე ტექსტი, რომელიც შეიცვლება ჩართვაზე — ან კურსორი დააყენე ჩასასმელ ადგილას',
+        ready: 'მზადაა',
+        pickPercent: 'აირჩიე %',
+        calcShown: 'დათვლა: {n}',
+        
+        moveUp: 'ზემოთ',
+        moveDown: 'ქვემოთ',
+        delete: 'წაშლა',
+        currency: 'ვალუტა',
+        fieldWord: 'ველი',
+        phExample1k: 'მაგ: 1000',
+
+        channelPick: uiT('channelPick'),
+        quickSend: uiT('quickSend'),
+        pinOn: 'სწრაფ გაგზავნაში ჩართვა',
+        pinOff: uiT('pinOff'),
+        newField: 'ახალი ველი',
+        delOption: 'ვარიანტის წაშლა',
+        layoutWide: uiT('layoutWide'),
+        layoutTall: uiT('layoutTall'),
+        limitWord: 'ლიმიტი',
         dayStats: 'დღეს: {n} ზარი',
         refreshing: 'განახლება…'
       },
@@ -6544,6 +6721,182 @@ The main requirement is that the car is in a washed condition. It must be photog
         toastAppKa: 'App: Georgian',
         toastAppEn: 'App: English',
         editTpl: 'Edit template',
+        
+        enterNumber: 'Enter a number',
+        stopDialFirst: 'Stop dialing first',
+        pastedNums: 'Pasted · {n} numbers',
+        numNotFound: 'No number found',
+        finishedOk: 'Done ✓',
+        stoppedResume: 'Stopped · resume from {a}/{b}',
+        stopped: 'Stopped',
+        cleared: 'Cleared',
+        stopBulkFirst: 'Stop bulk send first',
+        clearedDone: 'Cleared',
+        pickTplStatus: 'Pick a template',
+        enterNums: 'Enter numbers',
+        fillInTemplates: '{err} — fill in the templates',
+        tplTextEmpty: 'Template text is empty',
+        fillTplFields: 'Fill in template fields',
+        autoSend: 'Auto send · {ch}',
+        finishedSent: 'Done · sent {a}/{b}',
+        finished: 'Done',
+        pasteFailed: 'Paste failed',
+        savedResume: 'Saved · resume from {a}/{b}',
+        confirmDelTpl: 'Delete this template?',
+        confirmDelField: 'Delete this field?',
+        fieldAddedNamed: 'Field added: {name}',
+        fieldNotAdded: 'Field was not added',
+        toggleTextsRequired: 'Standard and ON texts are required for a toggle',
+        nameFieldFirst: 'Name the field first',
+        markSwapFirst: 'Select the text segment to replace first',
+        writeOnText: 'Enter the text used when toggled on',
+        writeDifferentOn: 'Enter a different ON text',
+        tplSaved: 'Template saved',
+        writeOptions: 'Enter options',
+        addCurrencyFirst: 'Add a money field first',
+        fieldAdded: 'Field added',
+        fieldAddedToken: 'Field added — insert {{{{{id}}}}}',
+        translatingEn: 'Translating to English…',
+        translatedEn: 'English ready',
+        badNumber: 'Invalid number',
+        copiedViber: 'Copied — paste in Viber',
+        copiedTelegram: 'Copied — paste in Telegram',
+        pinAdded: 'Added to quick send',
+        pinRemoved: 'Removed from quick send',
+        nameTplFirst: 'Enter a template name first',
+        keepOneOption: 'Keep at least one option',
+        tplRestored: 'Template restored',
+        caretHintWrite: 'Write text, place the cursor, then add a field',
+        caretHintHere: 'Field will insert here: …',
+        resumeBtn: 'Resume ({a}/{b})',
+        noNumberEnter: 'No number — enter one above',
+        enterPhoneBang: 'Enter a phone number!',
+        afterCallNextN: 'Yes, next ({a}/{b})',
+        finish: 'Finish',
+        bulkHintMany: '{n} numbers · sending one by one via {ch}. After each, you continue to the next.',
+        bulkHintOne: 'One number · send via {ch}.',
+        bulkHintEmpty: 'Paste numbers. Send one by one — WhatsApp or SMS.',
+        afterBulkWhat: 'What should we do with this number?',
+        tokensHint: 'Add fields first — insertable variables appear here.',
+        fieldsEmpty: 'No fields yet. Tap “+ Field” — pick a type and name it.',
+        pickerEmpty: 'No quick-send templates selected.\nOn Templates, tap ★.',
+        pickerAddEmpty: 'Nothing left to add — all templates are already listed',
+        restore: 'restore',
+        newTemplate: 'New template',
+        markLabel: 'Toggle',
+        onLabel: 'Enabled',
+        optionN: 'Option {n}',
+        option: 'Option',
+        addOption: '+ Option',
+        phOffText: 'Standard text',
+        phOnText: 'When enabled',
+        phPresetOpt: 'e.g. 5000$ or 10%',
+        phExample150: 'e.g. 150$',
+        phExample10k: 'e.g. 10000$',
+        phExample40k: 'e.g. 40000$',
+        tplName: 'Template name',
+        tplDesc: 'Description (optional)',
+        tplNameHint: 'Pick a clear name — then write the text and mark where a field goes.',
+        tplTextTitle: 'Text',
+        tplTextHint: 'Write the text, place the cursor, then tap “Add field” — the field appears there and you can name it right away.',
+        caretHint: 'Place the cursor in the text — then add a field',
+        addFieldAtCursor: '＋ Add field',
+        fieldsTune: 'Customize fields',
+        fieldsTuneHint: 'Add/edit fields here. When adding a new one, you choose where it goes in the text.',
+        addField: '+ Field',
+        preview: 'Preview',
+        previewHint: 'Fill the fields and check the result — then save.',
+        pickFieldType: 'What type of field?',
+        typeText: 'Text',
+        typeTextDesc: 'Name, city, note…',
+        demoName: 'Name',
+        demoGiorgi: 'George',
+        typeNumber: 'Number',
+        typeNumberDesc: 'Quantity, age…',
+        demoQty: 'Quantity',
+        typeMoney: 'Amount',
+        typeMoneyDesc: 'USD / GEL (default $)',
+        demoMoney: 'Amount',
+        typeDropdown: 'Dropdown',
+        typeDropdownDesc: 'List with choices',
+        demoChoice: 'Choice',
+        demoOpt2: 'Option 2',
+        typeButtons: 'Buttons',
+        typeButtonsDesc: 'Amount or percent',
+        typeToggle: 'Toggle',
+        typeToggleDesc: 'Replace a text segment',
+        toggleDescLong: 'When enabled, the selected text segment is replaced with your preferred text.',
+        typeDate: 'Date',
+        typeDateDesc: 'A single date',
+        typeRange: 'Range',
+        typeRangeDesc: 'Start and end',
+        rangeStart: 'Start',
+        rangeEnd: 'End',
+        nameTheField: 'Name the field',
+        confirm: 'Confirm',
+        markSwapTitle: 'Select a text segment',
+        swapHint: 'When enabled, the selected segment is replaced with your text. The rest stays the same.',
+        existingText: 'Existing text — drag the yellow handles or tap a letter',
+        markedSegment: 'Selected segment (standard)',
+        onReplace: 'Replaced when on',
+        whereInsert: 'Where to insert in the text?',
+        whereInsertHint: 'Place the cursor where you want the field — then tap insert.',
+        insertHere: 'Insert here',
+        addFieldTitle: 'Add field',
+        fieldName: 'Name',
+        fieldType: 'Type',
+        typeMoneyOpt: 'Amount ($)',
+        typeLimitOpt: 'Limit / choice',
+        typePctOpt: 'Percent of amount',
+        optionsPerLine: 'Options (one per line)',
+        layout: 'Layout',
+        layoutRow: 'Horizontal (buttons in a row)',
+        layoutCol: 'Vertical (buttons stacked)',
+        layoutDropdown: 'Dropdown',
+        fromWhichMoney: 'From which amount?',
+        add: 'Add',
+        sendTitle: 'Send',
+        confirmSend: 'Send to this number?',
+        numberWord: 'Number',
+        textWord: 'Text',
+        phTplTitle: 'e.g. Offer for a client',
+        phTplDesc: 'What this template is for',
+        phTplText: 'e.g. Hello, your amount is ',
+        phFieldName: 'e.g. amount, name, city…',
+        phFieldNameShort: 'Field name',
+        phSwapOff: 'Select a segment in the text…',
+        phSwapOn: 'e.g. EV Power 20% on charging',
+        phPlaceEmpty: 'Text is empty',
+        nextDot: 'Next: {n}',
+        sentNext: 'Sent · next ({a}/{b})',
+        sentFinish: 'Sent · finish',
+        skipFinish: 'Skip · finish',
+        tplAddPlus: '+ Add',
+        
+        nameEllipsis: 'Name…',
+        pickFieldHere: 'What field to insert here?',
+        pickFieldAdd: 'What type of field to add?',
+        markToggleText: 'Select the text that changes when enabled — or place the cursor to insert',
+        ready: 'Ready',
+        pickPercent: 'Pick %',
+        calcShown: 'Calc: {n}',
+        
+        moveUp: 'Up',
+        moveDown: 'Down',
+        delete: 'Delete',
+        currency: 'Currency',
+        fieldWord: 'Field',
+        phExample1k: 'e.g. 1000',
+
+        channelPick: 'Choose channel',
+        quickSend: 'Quick send',
+        pinOn: 'Add to quick send',
+        pinOff: 'Remove from quick send',
+        newField: 'New field',
+        delOption: 'Delete option',
+        layoutWide: 'Horizontal',
+        layoutTall: 'Vertical',
+        limitWord: 'Limit',
         dayStats: 'Today: {n} calls',
         refreshing: 'Updating…'
       }
@@ -6554,6 +6907,11 @@ The main requirement is that the car is in a washed condition. It must be photog
     function uiT(key) {
       const pack = UI_I18N[uiLang()] || UI_I18N.ka;
       return (pack && pack[key]) || UI_I18N.ka[key] || key;
+    }
+    function uiTf(key, vars) {
+      let s = uiT(key);
+      if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(String(vars[k])); });
+      return s;
     }
     function syncMsgLangToggle() {
       const lang = msgLang();
@@ -6601,6 +6959,10 @@ The main requirement is that the car is in a washed condition. It must be photog
         const k = el.getAttribute('data-i18n-placeholder');
         if (k) el.setAttribute('placeholder', uiT(k));
       });
+      document.querySelectorAll('[data-i18n-data-placeholder]').forEach(el => {
+        const k = el.getAttribute('data-i18n-data-placeholder');
+        if (k) el.setAttribute('data-placeholder', uiT(k));
+      });
       document.querySelectorAll('[data-i18n-aria]').forEach(el => {
         const k = el.getAttribute('data-i18n-aria');
         if (k) el.setAttribute('aria-label', uiT(k));
@@ -6622,6 +6984,15 @@ The main requirement is that the car is in a washed condition. It must be photog
       try { updateSmsCardTargets(); } catch {}
       try { updateStartBtn(); } catch {}
       try { updateBulkBar(); } catch {}
+      try {
+        if (typeof tplEditorState !== 'undefined' && tplEditorState && tplEditorState.open) {
+          if (typeof renderTplEditorFields === 'function') renderTplEditorFields();
+          if (typeof renderTplTokenBar === 'function') renderTplTokenBar();
+          if (typeof updateTplCaretHint === 'function') updateTplCaretHint();
+        }
+      } catch {}
+      try { if (typeof rebuildTplPickerButtons === 'function') rebuildTplPickerButtons(); } catch {}
+      try { if (typeof rebuildTplPickerAddList === 'function') rebuildTplPickerAddList(); } catch {}
       } finally {
         applyingUiLang = false;
       }
@@ -6696,13 +7067,13 @@ The main requirement is that the car is in a washed condition. It must be photog
       const run = async () => {
         const ka = getSmsEdit(tplId, 'ka');
         if (ka == null) return;
-        if (msgLang() === 'en' || immediate) showAppToast('ინგლისური თარგმნა…', 1200);
+        if (msgLang() === 'en' || immediate) showAppToast(uiT('translatingEn'), 1200);
         const en = await translateKaToEn(ka);
         const all = loadSmsEdits();
         all[tplId + '__en'] = en;
         try { localStorage.setItem(SMS_EDITS_KEY, JSON.stringify(all)); } catch {}
         if (msgLang() === 'en') refreshCustomPreview(tplId);
-        if (msgLang() === 'en' || immediate) showAppToast('ინგლისური მზადაა', 1400);
+        if (msgLang() === 'en' || immediate) showAppToast(uiT('translatedEn'), 1400);
       };
       if (immediate) run();
       else customEnTranslateTimers[tplId] = setTimeout(run, 450);
@@ -7056,7 +7427,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const row = document.createElement('div');
       row.className = 'num-row';
       const id = `ccn-${stamp}-${i}`;
-      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ნომერი"><span class="num-mark"></span><span class="num-row-actions"><button type="button" class="row-sms" data-row-send="sms">${channelLabel('sms', 'SMS')}</button>${chatDropdownHtml(true)}</span>`;
+      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${uiT('numberWord')}"><span class="num-mark"></span><span class="num-row-actions"><button type="button" class="row-sms" data-row-send="sms">${channelLabel('sms', 'SMS')}</button>${chatDropdownHtml(true)}</span>`;
       return row;
     }
 
@@ -7449,9 +7820,9 @@ The main requirement is that the car is in a washed condition. It must be photog
       const q = parse(getNumsText());
       const done = calledCountInList(q);
       if (q.length && done > 0 && done < q.length) {
-        $('start').textContent = `განაგრძე (${done}/${q.length})`;
+        $('start').textContent = uiTf('resumeBtn', { a: done, b: q.length });
       } else {
-        $('start').textContent = 'დაწყება';
+        $('start').textContent = uiT('start');
       }
     }
 
@@ -7574,7 +7945,7 @@ The main requirement is that the car is in a washed condition. It must be photog
 
     function start() {
       S.q = parse(getNumsText());
-      if (!S.q.length) { setStatus('შეიყვანე ნომერი'); return; }
+      if (!S.q.length) { setStatus(uiT('enterNumber')); return; }
 
       const done = calledCountInList(S.q);
       if (done === 0 || done >= S.q.length) {
@@ -7605,7 +7976,7 @@ The main requirement is that the car is in a washed condition. It must be photog
 
     function applyPaste(pasted) {
       if (!pasted) return;
-      if (S.run) { setStatus('ჯერ გააჩერე დარეკვა'); return; }
+      if (S.run) { setStatus(uiT('stopDialFirst')); return; }
       const existing = getNumsRaw();
       const incoming = String(pasted).split(/[\n,;\t]+/).map(l => l.trim()).filter(Boolean);
       const cleaned = [];
@@ -7622,7 +7993,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       renderNumRows(rows);
       getNumInputs().forEach((inp, i) => { inp.value = cleaned[i] || ''; });
       onNumsChange();
-      setStatus(cleaned.length ? `ჩასმულია · ${cleaned.length} ნომერი` : 'ნომერი ვერ მოიძებნა');
+      setStatus(cleaned.length ? uiTf('pastedNums', { n: cleaned.length }) : uiT('numNotFound'));
     }
 
     function finishCall() {
@@ -7664,7 +8035,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       syncFromDial();
       saveSession();
       updateStartBtn();
-      setStatus('დასრულდა ✓');
+      setStatus(uiT('finishedOk'));
     }
 
     function stopAll() {
@@ -7675,9 +8046,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       updateStartBtn();
       const q = parse(getNumsText());
       const doneN = calledCountInList(q);
-      setStatus(doneN > 0 && doneN < q.length
-        ? `გაჩერებულია · განაგრძე ${doneN}/${q.length}-დან`
-        : 'გაჩერებულია');
+      setStatus(doneN > 0 && doneN < q.length ? uiTf('stoppedResume', { a: doneN, b: q.length }) : uiT('stopped'));
     }
 
     /** ერთი დაჭერა: აჩერებს სესიას და სრულად ასუფთავებს ნომრებს */
@@ -7698,7 +8067,7 @@ The main requirement is that the car is in a washed condition. It must be photog
 
       $('start').classList.remove('hide');
       $('stop').classList.add('hide');
-      $('start').textContent = 'დაწყება';
+      $('start').textContent = uiT('start');
       $('after-call-modal')?.classList.add('hide');
       $('time-modal')?.classList.add('hide');
 
@@ -7720,7 +8089,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       if ($('sms-num')) $('sms-num').value = '';
       count();
       markNumRows();
-      setStatus('გასუფთავდა');
+      setStatus(uiT('cleared'));
 
       // iOS ხშირად ავტომატურად აბრუნებს tel ველებს — ხელახლა ვასუფთავებთ
       const wipe = () => {
@@ -7786,7 +8155,7 @@ The main requirement is that the car is in a washed condition. It must be photog
     function sendWaTo(num, msg) {
       const n = intlDigits(num);
       if (!n) {
-        showAppToast('ნომერი არასწორია', 2000);
+        showAppToast(uiT('badNumber'), 2000);
         return;
       }
       const full = String(msg || '');
@@ -7805,7 +8174,7 @@ The main requirement is that the car is in a washed condition. It must be photog
     function sendViberTo(num, msg) {
       const n = intlDigits(num);
       copyTextQuiet(msg);
-      showAppToast('ტექსტი კოპირებულია — Viber-ში ჩასვი', 2800);
+      showAppToast(uiT('copiedViber'), 2800);
       location.href = 'viber://chat?number=' + n;
     }
 
@@ -7813,7 +8182,7 @@ The main requirement is that the car is in a washed condition. It must be photog
     function sendTelegramTo(num, msg) {
       const n = intlDigits(num);
       copyTextQuiet(msg);
-      showAppToast('ტექსტი კოპირებულია — Telegram-ში ჩასვი', 2800);
+      showAppToast(uiT('copiedTelegram'), 2800);
       location.href = 'tg://resolve?phone=' + n;
     }
 
@@ -7842,7 +8211,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       box.classList.toggle('is-editing', !!tplPickerState.editing);
       if (editBtn) {
         editBtn.classList.toggle('on', !!tplPickerState.editing);
-        editBtn.textContent = tplPickerState.editing ? 'მზადაა' : 'რედაქტირება';
+        editBtn.textContent = tplPickerState.editing ? uiT('ready') : uiT('edit');
       }
       if (addBtn) addBtn.classList.toggle('hide', !tplPickerState.editing);
       if (addList && (!tplPickerState.editing || !tplPickerState.showAdd)) {
@@ -7868,7 +8237,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           del.type = 'button';
           del.className = 'tpl-picker-del';
           del.dataset.delPicker = tpl;
-          del.setAttribute('aria-label', 'სწრაფი გაგზავნიდან ამოშლა');
+          del.setAttribute('aria-label', uiT('pinOff'));
           del.textContent = '×';
           row.appendChild(del);
         }
@@ -7876,7 +8245,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       };
 
       if (!visible.length && !tplPickerState.editing) {
-        list.innerHTML = '<div class="tpl-picker-empty">სწრაფი გაგზავნის შაბლონი არაა მონიშნული.<br>შაბლონებში დააჭირე ★-ს, ან დააჭირე რედაქტირებას.</div>';
+        list.innerHTML = `<div class="tpl-picker-empty">${uiT('pickerEmpty').replace('\n', '<br>')}</div>`;
       } else {
         visible.forEach(e => addRow(e.id, e.label || e.title));
       }
@@ -7894,14 +8263,14 @@ The main requirement is that the car is in a washed condition. It must be photog
       const hiddenBuiltins = BUILTIN_TPL_CATALOG.filter(e => isSmsHidden(e.id));
       addList.classList.remove('hide');
       if (!available.length && !hiddenBuiltins.length) {
-        addList.innerHTML = '<div class="tpl-picker-add-empty">დამატებისთვის შაბლონი აღარ არის — ყველა უკვე სიაშია</div>';
+        addList.innerHTML = `<div class="tpl-picker-add-empty">${uiT('pickerAddEmpty')}</div>`;
         return;
       }
       const parts = available.map(e =>
         `<button type="button" class="tpl-add-item" data-add-tpl="${escapeHtml(e.id)}">+ ${escapeHtml(e.title)}</button>`
       );
       hiddenBuiltins.forEach(e => {
-        parts.push(`<button type="button" class="tpl-add-item" data-restore-tpl="${escapeHtml(e.id)}">+ ${escapeHtml(e.title)} <small style="color:var(--dim)">(აღდგენა)</small></button>`);
+        parts.push(`<button type="button" class="tpl-add-item" data-restore-tpl="${escapeHtml(e.id)}">+ ${escapeHtml(e.title)} <small style="color:var(--dim)">(${uiT('restore')})</small></button>`);
       });
       addList.innerHTML = parts.join('');
     }
@@ -7961,9 +8330,9 @@ The main requirement is that the car is in a washed condition. It must be photog
         };
         return `
           <span class="field-label">${uiT('labelTariff')}</span>
-          <input class="field-inp" id="fill-tariff" type="text" inputmode="decimal" value="${escapeHtml(tariff)}" placeholder="მაგ: 150$">
+          <input class="field-inp" id="fill-tariff" type="text" inputmode="decimal" value="${escapeHtml(tariff)}" placeholder="${uiT('phExample150')}">
           <span class="field-label">${uiT('labelCar')}</span>
-          <input class="field-inp" id="fill-car" type="text" inputmode="decimal" value="${escapeHtml(car)}" placeholder="მაგ: 10000$">
+          <input class="field-inp" id="fill-car" type="text" inputmode="decimal" value="${escapeHtml(car)}" placeholder="${uiT('phExample10k')}">
           <span class="field-label">${uiT('labelFranchise')}</span>
           ${limPickHtml('franchise', OFFER_LIMITS.franchise, pendingFill.draft.franchise)}
           <span class="field-label">${uiT('labelThird')}</span>
@@ -7987,7 +8356,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           : `<div class="lim-pick-hint">${uiT('needProperty')}</div>`;
         return `
           <span class="field-label">${uiT('labelHomeProperty')}</span>
-          <input class="field-inp" id="fill-property" type="text" inputmode="decimal" value="${escapeHtml(property)}" placeholder="მაგ: 40000$">
+          <input class="field-inp" id="fill-property" type="text" inputmode="decimal" value="${escapeHtml(property)}" placeholder="${uiT('phExample40k')}">
           <span class="field-label">${uiT('labelHomeContents')}</span>
           <div id="fill-contents-wrap">${contentsHtml}</div>
           <span class="field-label">${uiT('labelHomeThird')}</span>
@@ -8042,7 +8411,7 @@ The main requirement is that the car is in a washed condition. It must be photog
             const opts = Array.isArray(f.options) ? f.options : [];
             html += limPickHtml(f.id, opts, v);
           } else if (f.type === 'money' || f.type === 'currency') {
-            html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" inputmode="decimal" value="${escapeHtml(v)}" placeholder="მაგ: 1000">`;
+            html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" inputmode="decimal" value="${escapeHtml(v)}" placeholder="${uiT('phExample1k')}">`;
           } else {
             html += `<input class="field-inp" data-fill-inp="${escapeHtml(f.id)}" type="text" value="${escapeHtml(v)}" placeholder="${escapeHtml(f.placeholder || f.label || '')}">`;
           }
@@ -8313,7 +8682,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       }
       const msg = msgForTpl(id, num);
       if (!String(msg || '').trim()) {
-        showAppToast('შაბლონის ტექსტი ცარიელია', 1600);
+        showAppToast(uiT('tplTextEmpty'), 1600);
         return;
       }
       hideTemplatePicker();
@@ -8330,7 +8699,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         numEl.textContent = formatPhoneDisplay(num);
         numEl.classList.remove('missing');
       } else {
-        numEl.textContent = 'ნომერი არ არის — შეიყვანე ზემოთ';
+        numEl.textContent = uiT('noNumberEnter');
         numEl.classList.add('missing');
       }
       $('send-preview').textContent = msg;
@@ -8360,7 +8729,7 @@ The main requirement is that the car is in a washed condition. It must be photog
 
     function confirmSend() {
       if (!pendingSend.num) {
-        $('send-num').textContent = 'შეიყვანე ტელეფონის ნომერი!';
+        $('send-num').textContent = uiT('enterPhoneBang');
         $('send-num').classList.add('missing');
         return;
       }
@@ -8455,11 +8824,11 @@ The main requirement is that the car is in a washed condition. It must be photog
       }
       const msg = msgForTpl(id, n);
       if (!String(msg || '').trim()) {
-        showAppToast('შაბლონის ტექსტი ცარიელია', 1600);
+        showAppToast(uiT('tplTextEmpty'), 1600);
         return;
       }
       if (msgLooksIncomplete(msg)) {
-        showAppToast('შეავსე შაბლონის ველები', 1800);
+        showAppToast(uiT('fillTplFields'), 1800);
         return;
       }
       showSendConfirm(n, msg, type, ttl);
@@ -8483,7 +8852,7 @@ The main requirement is that the car is in a washed condition. It must be photog
     function showAfterCall(n) {
       const box = $('after-call-modal');
       const lbl = box?.querySelector('.lbl');
-      if (lbl) lbl.textContent = 'გადავიდეთ შემდეგზე?';
+      if (lbl) lbl.textContent = uiT('afterCallTitle');
       const hasNext = S.run && S.i < S.q.length;
       const next = hasNext ? S.q[S.i] : n;
       $('after-call-num').textContent = formatPhoneDisplay(next);
@@ -8494,11 +8863,11 @@ The main requirement is that the car is in a washed condition. It must be photog
       $('after-call-next').classList.toggle('hide', !hasNext);
       $('after-call-done').classList.toggle('hide', false);
       if (hasNext) {
-        $('after-call-next').textContent = `დიახ, შემდეგი (${S.i + 1}/${S.q.length})`;
-        $('after-call-done').textContent = 'არა';
+        $('after-call-next').textContent = uiTf('afterCallNextN', { a: S.i + 1, b: S.q.length });
+        $('after-call-done').textContent = uiT('no');
       } else {
         $('after-call-next').classList.add('hide');
-        $('after-call-done').textContent = 'დასრულება';
+        $('after-call-done').textContent = uiT('finish');
       }
       $('after-call-modal').classList.remove('hide');
     }
@@ -8552,11 +8921,11 @@ The main requirement is that the car is in a washed condition. It must be photog
       const n = parse(getBulkNumsText()).length;
       const ch = bulkChannel() === 'wa' ? 'WhatsApp' : 'SMS';
       if (n > 1) {
-        el.textContent = `${n} ნომერი · ${ch}-ით სათითაოდ გაიგზავნება. თითოეულის შემდეგ შემდეგზე გადახვალ.`;
+        el.textContent = uiTf('bulkHintMany', { n, ch });
       } else if (n === 1) {
-        el.textContent = `ერთი ნომერი · ${ch}-ით გაგზავნა.`;
+        el.textContent = uiTf('bulkHintOne', { ch });
       } else {
-        el.textContent = 'ჩასვი ნომრები. გაგზავნა სათითაოდ — WhatsApp ან SMS.';
+        el.textContent = uiT('bulkHintEmpty');
       }
     }
 
@@ -8585,7 +8954,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const row = document.createElement('div');
       row.className = 'num-row';
       const id = `bcn-${stamp}-${i}`;
-      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ნომერი"><span class="num-mark"></span>`;
+      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${uiT('numberWord')}"><span class="num-mark"></span>`;
       return row;
     }
     function renderBulkNumRows(count, focusIdx) {
@@ -8681,7 +9050,7 @@ The main requirement is that the car is in a washed condition. It must be photog
     }
     function applyBulkPaste(pasted) {
       if (!pasted) return;
-      if (B.run) { setStatus('ჯერ გააჩერე მასობრივი'); return; }
+      if (B.run) { setStatus(uiT('stopBulkFirst')); return; }
       const existing = getBulkNumsRaw();
       const incoming = String(pasted).split(/[\n,;\t]+/).map(l => l.trim()).filter(Boolean);
       const cleaned = [];
@@ -8698,7 +9067,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       renderBulkNumRows(rows);
       getBulkNumInputs().forEach((inp, i) => { inp.value = cleaned[i] || ''; });
       onBulkNumsChange();
-      setStatus(cleaned.length ? `ჩასმულია · ${cleaned.length} ნომერი` : 'ნომერი ვერ მოიძებნა');
+      setStatus(cleaned.length ? uiTf('pastedNums', { n: cleaned.length }) : uiT('numNotFound'));
     }
     function clearBulkNums(e) {
       if (e) {
@@ -8717,7 +9086,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       onBulkNumsChange();
       bulkNumSaveLock--;
       saveBulkNums();
-      setStatus('გასუფთავებულია');
+      setStatus(uiT('clearedDone'));
     }
     function initBulkNumList() {
       renderBulkNumRows(NUM_ROWS_START);
@@ -8771,41 +9140,41 @@ The main requirement is that the car is in a washed condition. It must be photog
       const q = parse(getBulkNumsText());
       const done = q.filter(n => B.sent[normNum(n)]).length;
       if (done > 0 && done < q.length) {
-        $('start').textContent = `განაგრძე (${done}/${q.length})`;
+        $('start').textContent = uiTf('resumeBtn', { a: done, b: q.length });
       } else if (q.length) {
-        $('start').textContent = 'დაწყება';
+        $('start').textContent = uiT('start');
       } else {
-        $('start').textContent = 'დაწყება';
+        $('start').textContent = uiT('start');
       }
     }
     function startBulk() {
       fillBulkTplSelect();
       const tpl = $('bulk-tpl')?.value || B.tpl;
       if (!tpl) {
-        setStatus('აირჩიე შაბლონი');
+        setStatus(uiT('pickTplStatus'));
         return;
       }
       B.tpl = tpl;
       B.channel = bulkChannel();
       B.q = parse(getBulkNumsText());
       if (!B.q.length) {
-        setStatus('ჩაწერე ნომრები');
+        setStatus(uiT('enterNums'));
         return;
       }
       if (tplHasFillableFields(tpl)) {
         const err = validateTplFill(tpl, draftFromCards(tpl));
         if (err) {
-          setStatus(err + ' — შეავსე შაბლონებში');
+          setStatus(uiTf('fillInTemplates', { err }));
           return;
         }
       }
       const msg = msgForTpl(tpl, B.q[0]);
       if (!String(msg || '').trim()) {
-        setStatus('შაბლონის ტექსტი ცარიელია');
+        setStatus(uiT('tplTextEmpty'));
         return;
       }
       if (msgLooksIncomplete(msg)) {
-        setStatus('შეავსე შაბლონის ველები');
+        setStatus(uiT('fillTplFields'));
         return;
       }
       const done = B.q.filter(n => B.sent[normNum(n)]).length;
@@ -8825,7 +9194,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       saveBulkSession();
       updateBulkBar();
       renderBulkList();
-      setStatus(`ავტო გაგზავნა · ${channelTitle(B.channel)}`, true);
+      setStatus(uiTf('autoSend', { ch: channelTitle(B.channel) }), true);
       sendBulkCurrent();
     }
     function sendBulkCurrent() {
@@ -8836,7 +9205,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const num = B.q[B.i];
       const msg = msgForTpl(B.tpl, num);
       if (!String(msg || '').trim()) {
-        setStatus('შაბლონის ტექსტი ცარიელია');
+        setStatus(uiT('tplTextEmpty'));
         stopBulk();
         return;
       }
@@ -8881,22 +9250,22 @@ The main requirement is that the car is in a washed condition. It must be photog
       const next = hasNext ? B.q[B.i + 1] : n;
       const box = $('after-call-modal');
       const lbl = box?.querySelector('.lbl');
-      if (lbl) lbl.textContent = 'რა გავაკეთოთ ამ ნომერთან?';
+      if (lbl) lbl.textContent = uiT('afterBulkWhat');
       $('after-call-num').textContent = formatPhoneDisplay(n);
       $('after-call-num').dataset.raw = tel(n);
       const note = $('after-call-note');
       if (note) {
         note.textContent = channelTitle(B.channel) + ' · ' + (listBulkTplOptions().find(o => o.id === B.tpl)?.title || B.tpl)
-          + (hasNext ? ` · შემდეგი: ${formatPhoneDisplay(next)}` : '');
+          + (hasNext ? ` · ${uiTf('nextDot', { n: formatPhoneDisplay(next) })}` : '');
         note.classList.remove('hide');
       }
       $('after-call-next').classList.remove('hide');
-      $('after-call-next').textContent = hasNext ? `გაგზავნილია · შემდეგი (${B.i + 2}/${B.q.length})` : 'გაგზავნილია · დასრულება';
+      $('after-call-next').textContent = hasNext ? uiTf('sentNext', { a: B.i + 2, b: B.q.length }) : uiT('sentFinish');
       $('after-call-skip')?.classList.remove('hide');
       const skip = $('after-call-skip');
-      if (skip) skip.textContent = hasNext ? 'გამოტოვება' : 'გამოტოვება · დასრულება';
+      if (skip) skip.textContent = hasNext ? uiT('skip') : uiT('skipFinish');
       $('after-call-done').classList.remove('hide');
-      $('after-call-done').textContent = 'გაჩერება';
+      $('after-call-done').textContent = uiT('stop');
       box?.classList.remove('hide');
     }
     function showAfterBulk(n) {
@@ -8939,7 +9308,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       renderBulkList();
       const q = parse(getBulkNumsText());
       const done = q.filter(n => B.sent[normNum(n)]).length;
-      setStatus(done ? `დასრულდა · გაგზავნილი ${done}/${q.length}` : 'დასრულდა');
+      setStatus(done ? uiTf('finishedSent', { a: done, b: q.length }) : uiT('finished'));
     }
     function stopBulk(opts = {}) {
       B.run = false;
@@ -8953,9 +9322,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (opts.silent) return;
       const q = parse(getBulkNumsText());
       const done = q.filter(n => B.sent[normNum(n)]).length;
-      setStatus(done > 0 && done < q.length
-        ? `გაჩერებულია · განაგრძე ${done}/${q.length}-დან`
-        : 'გაჩერებულია');
+      setStatus(done > 0 && done < q.length ? uiTf('stoppedResume', { a: done, b: q.length }) : uiT('stopped'));
     }
 
 
@@ -8980,7 +9347,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const id = opts.id ? ` id="${opts.id}"` : '';
       const rows = opts.rows || 4;
       const long = opts.long ? ' long' : '';
-      const label = opts.label || 'ტექსტი';
+      const label = opts.label || uiT('textWord');
       return `<div class="sms-edit-wrap">
             <div class="sms-edit-actions">
               <button type="button" class="sms-copy-btn" data-copy-tpl="${tpl}" aria-label="${uiT('copy')}" title="${uiT('copy')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
@@ -9076,9 +9443,9 @@ The main requirement is that the car is in a washed condition. It must be photog
           </div>
           <div class="offer-fields">
             <span class="field-label">${uiT('labelTariff')}</span>
-            <input class="field-inp" id="offer-tariff" type="text" inputmode="decimal" placeholder="მაგ: 150$">
+            <input class="field-inp" id="offer-tariff" type="text" inputmode="decimal" placeholder="${uiT('phExample150')}">
             <span class="field-label">${uiT('labelCar')}</span>
-            <input class="field-inp" id="offer-car" type="text" inputmode="decimal" placeholder="მაგ: 10000$">
+            <input class="field-inp" id="offer-car" type="text" inputmode="decimal" placeholder="${uiT('phExample10k')}">
             <span class="field-label">${uiT('labelFranchise')}</span>
             <div class="lim-pick" id="offer-franchise">
               ${OFFER_LIMITS.franchise.map(v => `<button type="button" data-k="franchise" data-val="${v}" class="${v === offerPick.franchise ? 'on' : ''}">${v}</button>`).join('')}
@@ -9125,7 +9492,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           </div>
           <div class="offer-fields">
             <span class="field-label">${uiT('labelHomeProperty')}</span>
-            <input class="field-inp" id="home-property" type="text" inputmode="decimal" placeholder="მაგ: 40000$">
+            <input class="field-inp" id="home-property" type="text" inputmode="decimal" placeholder="${uiT('phExample40k')}">
             <span class="field-label">${uiT('labelHomeContents')}</span>
             <div id="home-contents-wrap">
               ${homeContentsPickHtml()}
@@ -9430,7 +9797,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         const hint = card?.querySelector(`.tpl-field-row[data-field-id="${fieldId}"] .sms-hint`);
         if (hint) {
           const shown = fieldDisplayValue(field, getFieldVals(tplId), c.fields);
-          hint.textContent = shown ? ('დათვლა: ' + shown) : 'აირჩიე %';
+          hint.textContent = shown ? uiTf('calcShown', { n: shown }) : uiT('pickPercent');
         }
       }
       normalizeCustomFields(c?.fields).filter(f => f.type === 'percent_of' && f.source === fieldId)
@@ -9438,7 +9805,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
           const hint = card?.querySelector(`.tpl-field-row[data-field-id="${f.id}"] .sms-hint`);
           if (!hint) return;
           const shown = fieldDisplayValue(f, getFieldVals(tplId), c.fields);
-          hint.textContent = shown ? ('დათვლა: ' + shown) : 'აირჩიე %';
+          hint.textContent = shown ? uiTf('calcShown', { n: shown }) : uiT('pickPercent');
         });
       refreshCustomPreview(tplId);
     }
@@ -9486,8 +9853,8 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         setInPicker(id, on);
         pinBtn.classList.toggle('on', on);
         pinBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        pinBtn.setAttribute('aria-label', on ? 'სწრაფი გაგზავნიდან ამოშლა' : 'სწრაფ გაგზავნაში ჩართვა');
-        showAppToast(on ? 'სწრაფ გაგზავნაში დაემატა' : 'სწრაფი გაგზავნიდან ამოიშალა', 1200);
+        pinBtn.setAttribute('aria-label', on ? uiT('pinOff') : 'სწრაფ გაგზავნაში ჩართვა');
+        showAppToast(on ? uiT('pinAdded') : uiT('pinRemoved'), 1200);
         return;
       }
       const delBtn = e.target.closest('.sms-del-btn');
@@ -9496,7 +9863,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         e.stopPropagation();
         const id = delBtn.dataset.delTpl;
         if (!id) return;
-        if (!confirm('წავშალოთ ეს შაბლონი?')) return;
+        if (!confirm(uiT('confirmDelTpl'))) return;
         deleteSmsTpl(id);
         setInPicker(id, false);
         renderSmsList();
@@ -9520,7 +9887,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         const fieldId = delFieldBtn.dataset.field;
         const c = getCustomSms(tplId);
         if (!c) return;
-        if (!confirm('წავშალოთ ეს ველი?')) return;
+        if (!confirm(uiT('confirmDelField'))) return;
         updateCustomSmsFields(tplId, normalizeCustomFields(c.fields).filter(f => f.id !== fieldId));
         const vals = getFieldVals(tplId);
         delete vals[fieldId];
@@ -9582,7 +9949,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
           const row = optBtn.closest('.tpl-field-row')?.querySelector('.sms-hint');
           if (row) {
             const shown = fieldDisplayValue(field, getFieldVals(tplId), c.fields);
-            row.textContent = shown ? ('დათვლა: ' + shown) : 'აირჩიე %';
+            row.textContent = shown ? uiTf('calcShown', { n: shown }) : uiT('pickPercent');
           }
         }
         refreshCustomPreview(tplId);
@@ -9708,7 +10075,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     $('tpl-ed-next')?.addEventListener('click', () => {
       syncDraftFromEditorInputs();
       if (tplEditorState.step === 1 && !(getTplDraft().title || '').trim()) {
-        showAppToast('ჯერ ჩაწერე შაბლონის სახელი', 1600);
+        showAppToast(uiT('nameTplFirst'), 1600);
         $('tpl-ed-title')?.focus();
         return;
       }
@@ -9848,7 +10215,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       const del = e.target.closest('[data-ed-del]');
       if (del) {
         e.preventDefault();
-        if (!confirm('წავშალოთ ეს ველი?')) return;
+        if (!confirm(uiT('confirmDelField'))) return;
         removeTplField(del.dataset.edDel);
         return;
       }
@@ -9863,7 +10230,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         if (!field) return;
         const options = (field.options || []).slice();
         if (options.length <= 1) {
-          showAppToast('ერთი ვარიანტი მაინც უნდა დარჩეს', 1400);
+          showAppToast(uiT('keepOneOption'), 1400);
           return;
         }
         options.splice(idx, 1);
@@ -9902,7 +10269,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
           field.label = label.value;
           if (field.type === 'checkbox' || field.type === 'toggle') field.title = label.value;
           document.querySelectorAll(`#tpl-ed-text .tpl-chip[data-field-id="${CSS.escape(field.id)}"]`).forEach(chip => {
-            chip.textContent = field.label || 'სახელი…';
+            chip.textContent = field.label || uiT('nameEllipsis');
             chip.classList.toggle('unnamed', !(field.label || '').trim());
           });
         }
@@ -10015,7 +10382,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       } catch {}
       const t = window.prompt('ჩასვი ნომრები აქ (თითო ხაზზე ან მძიმით):');
       if (t) applyBulkPaste(t);
-      else setStatus('ჩასმა ვერ მოხერხდა');
+      else setStatus(uiT('pasteFailed'));
     });
     $('bulk-clear')?.addEventListener('click', clearBulkNums);
     $('after-call-next').onclick = () => {
@@ -10066,7 +10433,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         setInPicker(id, false);
         rebuildTplPickerButtons();
         renderSmsList();
-        showAppToast('სწრაფი გაგზავნიდან ამოიშალა', 1400);
+        showAppToast(uiT('pinRemoved'), 1400);
         return;
       }
       const addItem = e.target.closest('[data-add-tpl]');
@@ -10078,7 +10445,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         setInPicker(id, true);
         rebuildTplPickerButtons();
         renderSmsList();
-        showAppToast('სწრაფ გაგზავნაში დაემატა', 1400);
+        showAppToast(uiT('pinAdded'), 1400);
         return;
       }
       const restoreItem = e.target.closest('[data-restore-tpl]');
@@ -10092,7 +10459,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         renderSmsList();
         fillBulkTplSelect();
         rebuildTplPickerButtons();
-        showAppToast('შაბლონი აღდგა', 1400);
+        showAppToast(uiT('tplRestored'), 1400);
         return;
       }
       if (tplPickerState.editing) return;
@@ -10115,7 +10482,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       } catch {}
       const t = window.prompt('ჩასვი ნომრები აქ (თითო ხაზზე ან მძიმით):');
       if (t) applyPaste(t);
-      else setStatus('ჩასმა ვერ მოხერხდა');
+      else setStatus(uiT('pasteFailed'));
     };
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
@@ -10238,7 +10605,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     const resumeDone = calledCountInList(parse(getNumsText()));
     const resumeTotal = parse(getNumsText()).length;
     if (resumeDone > 0 && resumeDone < resumeTotal) {
-      setStatus(`შენახულია · განაგრძე ${resumeDone}/${resumeTotal}-დან`);
+      setStatus(uiTf('savedResume', { a: resumeDone, b: resumeTotal }));
     }
     let savedTab = 'dial';
     try { savedTab = localStorage.getItem('last_tab') || 'dial'; } catch {}
@@ -10248,7 +10615,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       setBulkNumsDisabled(true);
       updateBulkBar();
       renderBulkList();
-      setStatus(`ავტო გაგზავნა · ${channelTitle(B.channel)}`, true);
+      setStatus(uiTf('autoSend', { ch: channelTitle(B.channel) }), true);
       if (B.watch) {
         // Messages/WA-დან დაბრუნება (გვერდი გადაიტვირთა)
         onBulkAppVisible();
