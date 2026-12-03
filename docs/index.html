@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v399</title>
+  <title>Cold Caller v400</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v399.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v399.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v400.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v400.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v399.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v400.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '399';
+    window.__CC_VER = '400';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -348,13 +348,12 @@
 
     .tabs {
       display: flex;
-      gap: 0;
-      margin: 0 16px 12px;
+      gap: 6px;
+      margin: 4px 16px 14px;
+      padding: 0;
       background: transparent;
       border: none;
-      border-bottom: 1px solid var(--line);
       border-radius: 0;
-      padding: 0;
       box-shadow: none;
     }
     .tabs button {
@@ -363,37 +362,23 @@
       border: none;
       background: transparent;
       color: var(--dim);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       font-family: inherit;
-      letter-spacing: -0.01em;
-      padding: 10px 4px 12px;
-      border-radius: 0;
+      letter-spacing: -0.015em;
+      padding: 9px 6px;
+      min-height: 36px;
+      border-radius: 999px;
       box-shadow: none;
-      transition: color .15s ease;
+      transition: color .16s ease, background .16s ease, transform .12s ease;
     }
-    .tabs button::after {
-      content: "";
-      position: absolute;
-      left: 22%;
-      right: 22%;
-      bottom: -1px;
-      height: 2px;
-      border-radius: 2px;
-      background: transparent;
-      transition: background .15s ease, left .15s ease, right .15s ease;
-    }
-    .tabs button:active { opacity: 0.7; }
+    .tabs button::after { display: none; }
+    .tabs button:active { transform: scale(0.98); opacity: 0.9; }
     .tabs button.on {
-      background: transparent;
+      background: var(--accent-soft);
       color: var(--blue);
       font-weight: 700;
       box-shadow: none;
-    }
-    .tabs button.on::after {
-      left: 16%;
-      right: 16%;
-      background: var(--blue);
     }
 
     .body {
@@ -3223,7 +3208,6 @@
     html[data-theme="light"] .tabs {
       background: transparent;
       border: none;
-      border-bottom: 1px solid var(--line);
       box-shadow: none;
       padding: 0;
       border-radius: 0;
@@ -3231,13 +3215,13 @@
     html[data-theme="light"] .tabs button {
       color: var(--dim);
       font-weight: 600;
-      min-height: 0;
+      min-height: 36px;
       background: transparent;
       box-shadow: none;
     }
     html[data-theme="light"] .tabs button.on {
-      background: transparent;
-      color: var(--blue);
+      background: rgba(77, 159, 255, 0.12);
+      color: #2f7fe0;
       box-shadow: none;
     }
 
@@ -3715,7 +3699,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v399</div>
+      <div class="ver" id="app-ver" title="განახლება">v400</div>
     </header>
 
     <div class="tabs">
@@ -3809,7 +3793,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v399</span>
+            <span id="settings-ver">v400</span>
           </div>
         </section>
       </div>
