@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v393</title>
+  <title>Cold Caller v394</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v393.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v393.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v394.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v394.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v393.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v394.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '393';
+    window.__CC_VER = '394';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -131,7 +131,7 @@
       --red: #ff453a;
       --bar: 80px;
       --brand-title: #f2f7fb;
-      --tab-on: #ffffff;
+      --tab-on: #4d9fff;
       --row-active: #1a2a3a;
       --called-bg: rgba(37, 211, 102, 0.09);
       --called-bg-strong: rgba(37, 211, 102, 0.14);
@@ -141,8 +141,8 @@
       --ver-fg: rgba(180, 200, 255, 0.62);
       --ver-bg: rgba(77, 159, 255, 0.08);
       --ver-bd: rgba(77, 159, 255, 0.16);
-      --tab-on-bg: #4d9fff;
-      --tab-on-bd: #7eb8ff;
+      --tab-on-bg: transparent;
+      --tab-on-bd: #4d9fff;
       --muted-2: #7a7a82;
       --muted-3: #55555c;
       --focus-muted: #c8c8ce;
@@ -204,7 +204,7 @@
       --red: #ff3b30;
       --bar: 80px;
       --brand-title: #1c1c1e;
-      --tab-on: #ffffff;
+      --tab-on: #2f7fe0;
       --row-active: rgba(77, 159, 255, 0.14);
       --called-bg: rgba(52, 199, 89, 0.12);
       --called-bg-strong: rgba(52, 199, 89, 0.18);
@@ -214,8 +214,8 @@
       --ver-fg: #2f7fe0;
       --ver-bg: rgba(77, 159, 255, 0.10);
       --ver-bd: rgba(77, 159, 255, 0.22);
-      --tab-on-bg: #3b8aef;
-      --tab-on-bd: #2f7fe0;
+      --tab-on-bg: transparent;
+      --tab-on-bd: #3b8aef;
       --muted-2: #48484a;
       --muted-3: #636366;
       --focus-muted: #1c1c1e;
@@ -348,34 +348,53 @@
 
     .tabs {
       display: flex;
-      gap: 3px;
-      margin: 0 16px 14px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 4px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      gap: 0;
+      margin: 0 16px 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
     }
     .tabs button {
       flex: 1;
+      position: relative;
       border: none;
       background: transparent;
-      color: var(--muted-2);
-      font-size: 12.5px;
+      color: var(--dim);
+      font-size: 13px;
       font-weight: 600;
       font-family: inherit;
       letter-spacing: -0.01em;
-      padding: 9px 4px;
-      min-height: 36px;
-      border-radius: 10px;
-      transition: background .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease;
+      padding: 11px 4px 12px;
+      min-height: 0;
+      border-radius: 0;
+      box-shadow: none;
+      transition: color .15s ease;
     }
-    .tabs button:active { transform: scale(0.985); }
+    .tabs button::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background: transparent;
+      transition: background .15s ease, left .15s ease, right .15s ease;
+    }
+    .tabs button:active { opacity: 0.75; transform: none; }
     .tabs button.on {
-      background: var(--tab-on-bg);
+      background: transparent;
       color: var(--tab-on);
       font-weight: 700;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(126, 184, 255, 0.18);
+      box-shadow: none;
+    }
+    .tabs button.on::after {
+      background: var(--tab-on-bd);
+      left: 8%;
+      right: 8%;
     }
 
     .body {
@@ -3164,9 +3183,9 @@
       cursor: pointer;
     }
     .theme-toggle button.on {
-      background: var(--tab-on-bg);
-      color: var(--tab-on);
-      box-shadow: inset 0 0 0 1px var(--tab-on-bd);
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+      box-shadow: inset 0 0 0 1px var(--chip-on-bd);
     }
     .settings-actions {
       display: flex;
@@ -3203,21 +3222,22 @@
 
     /* Navigation — iOS segmented */
     html[data-theme="light"] .tabs {
-      background: #e8e8ed;
-      border: 1px solid rgba(60, 60, 67, 0.08);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      padding: 4px;
-      border-radius: 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
     }
     html[data-theme="light"] .tabs button {
-      color: var(--muted-2);
+      color: var(--dim);
       font-weight: 600;
-      min-height: 36px;
+      min-height: 0;
     }
     html[data-theme="light"] .tabs button.on {
-      background: var(--tab-on-bg);
+      background: transparent;
       color: var(--tab-on);
-      box-shadow: 0 1px 2px rgba(59, 138, 239, 0.28), 0 0 0 1px rgba(47, 127, 224, 0.12);
+      box-shadow: none;
     }
 
     /* Cards / lists / modals */
@@ -3694,7 +3714,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v393</div>
+      <div class="ver" id="app-ver" title="განახლება">v394</div>
     </header>
 
     <div class="tabs">
@@ -3788,7 +3808,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v393</span>
+            <span id="settings-ver">v394</span>
           </div>
         </section>
       </div>
