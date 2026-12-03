@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v387</title>
+  <title>Cold Caller v388</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v387.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v387.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v388.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v388.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v387.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v388.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '387';
+    window.__CC_VER = '388';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -204,7 +204,7 @@
       --red: #ff3b30;
       --bar: 80px;
       --brand-title: #1c1c1e;
-      --tab-on: #2f7fe0;
+      --tab-on: #ffffff;
       --row-active: rgba(77, 159, 255, 0.14);
       --called-bg: rgba(52, 199, 89, 0.12);
       --called-bg-strong: rgba(52, 199, 89, 0.18);
@@ -214,8 +214,8 @@
       --ver-fg: #2f7fe0;
       --ver-bg: rgba(77, 159, 255, 0.10);
       --ver-bd: rgba(77, 159, 255, 0.22);
-      --tab-on-bg: #ffffff;
-      --tab-on-bd: rgba(60, 60, 67, 0.08);
+      --tab-on-bg: #3b8aef;
+      --tab-on-bd: #2f7fe0;
       --muted-2: #48484a;
       --muted-3: #636366;
       --focus-muted: #1c1c1e;
@@ -242,8 +242,8 @@
       --toast-bg: rgba(28, 28, 30, 0.92);
       --toast-fg: #ffffff;
       --menu-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
-      --ghost-btn: #f2f2f7;
-      --ghost-btn-2: #e5e5ea;
+      --ghost-btn: #eaeaed;
+      --ghost-btn-2: #dedee3;
       --input-bg: #ffffff;
       --btn-primary-bg: #3b8aef;
       --btn-primary-fg: #ffffff;
@@ -3224,9 +3224,9 @@
       min-height: 36px;
     }
     html[data-theme="light"] .tabs button.on {
-      background: #ffffff;
+      background: var(--tab-on-bg);
       color: var(--tab-on);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 1px 2px rgba(59, 138, 239, 0.28);
     }
 
     /* Cards / lists / modals */
@@ -3312,9 +3312,9 @@
     html[data-theme="light"] .tpl-ed-add-main,
     html[data-theme="light"] .sms-card .tpl-edit-open,
     html[data-theme="light"] .tpl-fields-toolbar button {
-      background: var(--soft-fill);
+      background: #ffffff;
       border: 1px dashed var(--border);
-      color: var(--muted-2);
+      color: var(--text);
       border-radius: var(--radius-md);
     }
     html[data-theme="light"] .sms-add-btn {
@@ -3340,9 +3340,9 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
     }
     html[data-theme="light"] .brand-settings.on {
-      background: var(--accent-soft);
-      color: var(--blue);
-      border-color: var(--ver-bd);
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+      border-color: var(--chip-on-bd);
     }
     html[data-theme="light"] .bar {
       background: rgba(242, 242, 247, 0.92);
@@ -3428,8 +3428,8 @@
       background: #ffffff;
     }
     html[data-theme="light"] .offer-check:has(input:checked) {
-      background: #ffffff;
-      border-color: var(--ver-bd);
+      background: var(--accent-soft);
+      border-color: var(--chip-on-bd);
     }
 
     /* Settings */
@@ -3438,9 +3438,9 @@
       border: none;
     }
     html[data-theme="light"] .theme-toggle button.on {
-      background: #ffffff;
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      background: var(--chip-on-bg);
+      color: var(--chip-on-fg);
+      box-shadow: 0 1px 2px rgba(59, 138, 239, 0.25);
     }
     html[data-theme="light"] .settings-actions button.danger {
       color: var(--btn-danger-fg);
@@ -3488,9 +3488,9 @@
       box-shadow: var(--card-shadow);
     }
     html[data-theme="light"] .tpl-ed-ico-btn {
-      background: var(--soft-fill);
+      background: var(--chip-off-bg);
       border-color: var(--border);
-      color: var(--muted-2);
+      color: var(--text);
       border-radius: var(--radius-sm);
     }
     html[data-theme="light"] .tpl-ed-ico-btn:active {
@@ -3574,9 +3574,9 @@
       border: 1px solid var(--border);
     }
     html[data-theme="light"] .field-tools button {
-      background: #ffffff;
+      background: var(--chip-off-bg);
       border-color: var(--border);
-      color: var(--muted-2);
+      color: var(--text);
     }
 
 
@@ -3619,10 +3619,10 @@
     html[data-theme="light"] .sms-card .sms-copy-btn,
     html[data-theme="light"] .sms-card .sms-edit-btn,
     html[data-theme="light"] .sms-card-head .sms-struct-btn {
-      background: #ffffff;
+      background: var(--chip-off-bg);
       border-color: var(--border);
-      color: var(--muted-2);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      color: var(--text);
+      box-shadow: none;
     }
     html[data-theme="light"] .tpl-field-name-actions button:not(.ok),
     html[data-theme="light"] .tpl-field-place-actions button:not(.ok) {
@@ -3668,10 +3668,6 @@
       background: #ffffff;
       border-color: var(--focus-bd);
     }
-    html[data-theme="light"] .tabs button.on {
-      color: #2f7fe0;
-      font-weight: 700;
-    }
     html[data-theme="light"] .sms-hint,
     html[data-theme="light"] #status,
     html[data-theme="light"] .field-label {
@@ -3696,7 +3692,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v387</div>
+      <div class="ver" id="app-ver" title="განახლება">v388</div>
     </header>
 
     <div class="tabs">
@@ -3790,7 +3786,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v387</span>
+            <span id="settings-ver">v388</span>
           </div>
         </section>
       </div>
