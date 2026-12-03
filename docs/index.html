@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v414</title>
+  <title>Cold Caller v415</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v414.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v414.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v415.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v415.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v414.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v415.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '414';
+    window.__CC_VER = '415';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3709,109 +3709,145 @@
 <body>
   <div class="app">
     <header class="brand">
-      <button type="button" class="brand-settings" id="open-settings" aria-label="პარამეტრები" title="პარამეტრები">
+      <button type="button" class="brand-settings" id="open-settings" aria-label="პარამეტრები" title="პარამეტრები" data-i18n-aria="settingsTitle" data-i18n-title="settingsTitle">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"/>
           <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v414</div>
+      <div class="ver" id="app-ver" title="განახლება">v415</div>
     </header>
 
     <div class="tabs">
-      <button class="on" data-v="dial" type="button">დარეკვა</button>
-      <button data-v="sms" type="button">შაბლონები</button>
-      <button data-v="bulk" type="button">მასობრივი</button>
-      <button data-v="history" type="button">ისტორია</button>
+      <button class="on" data-v="dial" type="button" data-i18n="tabDial">დარეკვა</button>
+      <button data-v="sms" type="button" data-i18n="tabSms">შაბლონები</button>
+      <button data-v="bulk" type="button" data-i18n="tabBulk">მასობრივი</button>
+      <button data-v="history" type="button" data-i18n="tabHistory">ისტორია</button>
     </div>
 
     <div class="body">
       <div id="ios-note" class="hide"></div>
-      <div id="status">ჩასვი ნომრები და დააჭირე დაწყებას</div>
+      <div id="status" data-i18n-status-idle="1">ჩასვი ნომრები და დააჭირე დაწყებას</div>
 
       <div class="page on" id="p-dial">
         <div class="num-list" id="num-list"></div>
         <div class="tools">
-          <span><b id="ncount">0</b> ნომერი</span>
+          <span><b id="ncount">0</b> <span data-i18n="numbersWord">ნომერი</span></span>
           <div class="tool-btns">
-            <button class="red" id="clear" type="button">გასუფთავება</button>
-            <button id="paste" type="button">ჩასმა</button>
+            <button class="red" id="clear" type="button" data-i18n="clear">გასუფთავება</button>
+            <button id="paste" type="button" data-i18n="paste">ჩასმა</button>
           </div>
         </div>
       </div>
 
       <div class="page" id="p-sms">
-        <input type="tel" id="sms-num" placeholder="ტელეფონის ნომერი" inputmode="tel">
+        <input type="tel" id="sms-num" placeholder="ტელეფონის ნომერი" inputmode="tel" data-i18n-placeholder="phonePlaceholder">
         <div class="sms-lang-bar">
-          <div class="sms-lang-toggle" id="sms-lang-toggle" role="group" aria-label="გასაგზავნი ტექსტის ენა">
+          <div class="sms-lang-toggle" id="sms-lang-toggle" role="group" aria-label="გასაგზავნი ტექსტის ენა" data-i18n-aria="msgLanguage">
             <button type="button" data-msg-lang="ka">ქარ</button>
             <button type="button" data-msg-lang="en">EN</button>
           </div>
         </div>
-        <p class="sms-hint">შაბლონები შეგიძლია დაამატო ან წაშალო. სწრაფი გაგზავნისთვის დააჭირე ★-ს.</p>
+        <p class="sms-hint" data-i18n="smsHint">შაბლონები შეგიძლია დაამატო ან წაშალო. სწრაფი გაგზავნისთვის დააჭირე ★-ს.</p>
         <div id="sms-list"></div>
-        <button type="button" id="sms-add-tpl" class="sms-add-btn">+ შაბლონის დამატება</button>
+        <button type="button" id="sms-add-tpl" class="sms-add-btn" data-i18n="addTemplate">+ შაბლონის დამატება</button>
       </div>
 
       <div class="page" id="p-bulk">
-        <p class="sms-hint" id="bulk-hint">ნომრები სათითაოდ გაიგზავნება — WhatsApp ან SMS. ტექსტი ჩატში ჩაიწერება.</p>
-        <label class="field-label" for="bulk-tpl">შაბლონი</label>
+        <p class="sms-hint" id="bulk-hint" data-i18n="bulkHint">ნომრები სათითაოდ გაიგზავნება — WhatsApp ან SMS. ტექსტი ჩატში ჩაიწერება.</p>
+        <label class="field-label" for="bulk-tpl" data-i18n="template">შაბლონი</label>
         <select id="bulk-tpl" class="field-inp" aria-label="შაბლონი"></select>
-        <div class="bulk-channel" id="bulk-channel" role="group" aria-label="არხი">
+        <div class="bulk-channel" id="bulk-channel" role="group" aria-label="არხი" data-i18n-aria="channel">
           <button type="button" data-bulk-ch="wa" class="on">WhatsApp</button>
           <button type="button" data-bulk-ch="sms">SMS</button>
         </div>
-        <label class="field-label" for="bulk-preview">გასაგზავნი ტექსტი</label>
+        <label class="field-label" for="bulk-preview" data-i18n="sendText">გასაგზავნი ტექსტი</label>
         <textarea id="bulk-preview" readonly rows="7" aria-label="გასაგზავნი ტექსტი"></textarea>
         <div class="num-list bulk-list" id="bulk-list"></div>
         <div class="tools">
-          <span><b id="bulk-ncount">0</b> ნომერი · გაგზავნილი <b id="bulk-sent">0</b></span>
+          <span><b id="bulk-ncount">0</b> <span data-i18n="numbersWord">ნომერი</span> · <span data-i18n="sentWord">გაგზავნილი</span> <b id="bulk-sent">0</b></span>
           <div class="tool-btns">
-            <button class="red" id="bulk-clear" type="button">გასუფთავება</button>
-            <button id="bulk-paste" type="button">ჩასმა</button>
+            <button class="red" id="bulk-clear" type="button" data-i18n="clear">გასუფთავება</button>
+            <button id="bulk-paste" type="button" data-i18n="paste">ჩასმა</button>
           </div>
         </div>
       </div>
 
       <div class="page" id="p-history">
         <div class="tools" style="margin-bottom:8px">
-          <span id="day-stats">დღეს: 0 ზარი</span>
-          <button class="red" id="clr-hist" type="button">გასუფთავება</button>
+          <span id="day-stats" data-i18n-day-stats="1">დღეს: 0 ზარი</span>
+          <button class="red" id="clr-hist" type="button" data-i18n="clear">გასუფთავება</button>
         </div>
-        <div id="hist"><p class="empty">ცარიელია</p></div>
+        <div id="hist"><p class="empty" data-i18n="empty">ცარიელია</p></div>
       </div>
 
       <div class="page" id="p-settings">
-        <h2 class="settings-h">პარამეტრები</h2>
+        <h2 class="settings-h" data-i18n="settingsTitle">პარამეტრები</h2>
 
         <section class="settings-card">
-          <div class="settings-label">გარეგნობა</div>
+          <div class="settings-label" data-i18n="secLanguage">ენა</div>
           <div class="settings-row">
-            <span>თემა</span>
-            <div class="theme-toggle" id="theme-toggle" role="group" aria-label="თემა">
-              <button type="button" data-theme-set="dark">მუქი</button>
-              <button type="button" data-theme-set="light">ღია</button>
+            <span data-i18n="appLanguage">აპლიკაციის ენა</span>
+            <div class="theme-toggle" id="ui-lang-toggle" role="group" aria-label="აპლიკაციის ენა" data-i18n-aria="appLanguage">
+              <button type="button" data-ui-lang="ka">ქარ</button>
+              <button type="button" data-ui-lang="en">EN</button>
             </div>
           </div>
-          <p class="settings-hint">მუქი ან ღია რეჟიმი ინახება ამ მოწყობილობაზე.</p>
-        </section>
-
-        <section class="settings-card">
-          <div class="settings-label">მონაცემები</div>
-          <div class="settings-actions">
-            <button type="button" id="settings-clr-hist" class="danger">ისტორიის გასუფთავება</button>
-            <button type="button" id="settings-clr-nums" class="danger">დარეკვის ნომრების გასუფთავება</button>
-            <button type="button" id="settings-clr-bulk" class="danger">მასობრივი ნომრების გასუფთავება</button>
-          </div>
-        </section>
-
-        <section class="settings-card">
-          <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
-            <span>ვერსია</span>
-            <span id="settings-ver">v414</span>
+            <span data-i18n="msgLanguage">შაბლონების ენა</span>
+            <div class="theme-toggle" id="settings-msg-lang" role="group" aria-label="შაბლონების ენა" data-i18n-aria="msgLanguage">
+              <button type="button" data-msg-lang-set="ka">ქარ</button>
+              <button type="button" data-msg-lang-set="en">EN</button>
+            </div>
           </div>
+          <p class="settings-hint" data-i18n="langHint">აპის ინტერფეისი და შაბლონების ტექსტები ცალ-ცალკე ირჩევა. არჩევანი ინახება ამ მოწყობილობაზე.</p>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-label" data-i18n="secAppearance">გარეგნობა</div>
+          <div class="settings-row">
+            <span data-i18n="theme">თემა</span>
+            <div class="theme-toggle" id="theme-toggle" role="group" aria-label="თემა" data-i18n-aria="theme">
+              <button type="button" data-theme-set="dark" data-i18n="themeDark">მუქი</button>
+              <button type="button" data-theme-set="light" data-i18n="themeLight">ღია</button>
+            </div>
+          </div>
+          <p class="settings-hint" data-i18n="themeHint">მუქი ან ღია რეჟიმი ინახება ამ მოწყობილობაზე.</p>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-label" data-i18n="secDefaults">ნაგულისხმევი</div>
+          <div class="settings-row">
+            <span data-i18n="defaultBulkChannel">მასობრივი არხი</span>
+            <div class="theme-toggle" id="settings-bulk-ch" role="group" aria-label="მასობრივი არხი" data-i18n-aria="defaultBulkChannel">
+              <button type="button" data-bulk-default="wa">WhatsApp</button>
+              <button type="button" data-bulk-default="sms">SMS</button>
+            </div>
+          </div>
+          <p class="settings-hint" data-i18n="defaultsHint">მასობრივ გაგზავნაში ნაგულისხმევად რომელი არხი გაიხსნას.</p>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-label" data-i18n="secData">მონაცემები</div>
+          <div class="settings-actions">
+            <button type="button" id="settings-clr-hist" class="danger" data-i18n="clrHist">ისტორიის გასუფთავება</button>
+            <button type="button" id="settings-clr-nums" class="danger" data-i18n="clrNums">დარეკვის ნომრების გასუფთავება</button>
+            <button type="button" id="settings-clr-bulk" class="danger" data-i18n="clrBulk">მასობრივი ნომრების გასუფთავება</button>
+            <button type="button" id="settings-clr-custom" class="danger" data-i18n="clrCustom">კასტომ შაბლონების გასუფთავება</button>
+          </div>
+        </section>
+
+        <section class="settings-card">
+          <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
+          <div class="settings-row">
+            <span data-i18n="version">ვერსია</span>
+            <span id="settings-ver">v415</span>
+          </div>
+          <div class="settings-actions" style="margin-top:10px">
+            <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
+          </div>
+          <p class="settings-hint" data-i18n="refreshHint">ქეშს გაასუფთავებს და უახლეს ვერსიას ჩატვირთავს.</p>
         </section>
       </div>
     </div>
@@ -3827,8 +3863,8 @@
   </div>
 
   <div class="bar" id="action-bar">
-    <button class="go" id="start" type="button">დაწყება</button>
-    <button class="stop hide" id="stop" type="button">გაჩერება</button>
+    <button class="go" id="start" type="button" data-i18n="start">დაწყება</button>
+    <button class="stop hide" id="stop" type="button" data-i18n="stop">გაჩერება</button>
   </div>
 
   <div class="overlay hide" id="after-call-modal">
@@ -6265,30 +6301,207 @@ The main requirement is that the car is in a washed condition. It must be photog
     }
 
     const langPick = { intro: 'ka' };
-    // Always start Georgian; EN only for this session if user toggles
+    const UI_LANG_KEY = 'cc_ui_lang';
+    const MSG_LANG_KEY = 'cc_msg_lang';
+    const BULK_CH_KEY = 'cc_bulk_default_ch';
+    let uiLangState = 'ka';
     let msgLangState = 'ka';
     try {
-      localStorage.removeItem('cc_msg_lang');
-      localStorage.removeItem('cc_msg_langs');
-      localStorage.removeItem('cc_ui_lang');
+      const savedUi = localStorage.getItem(UI_LANG_KEY);
+      if (savedUi === 'en' || savedUi === 'ka') uiLangState = savedUi;
+      const savedMsg = localStorage.getItem(MSG_LANG_KEY);
+      if (savedMsg === 'en' || savedMsg === 'ka') msgLangState = savedMsg;
+      else msgLangState = uiLangState;
     } catch {}
-    const UI_STR = {
-      edit: 'შეცვლა',
-      done: 'მზად',
-      saved: 'შენახულია',
-      copied: 'ტექსტი კოპირებულია',
-      copy: 'კოპირება',
-      pickLimit: 'აირჩიე ლიმიტი',
-      needProperty: 'ჯერ ჩაწერე ქონების ლიმიტი'
+    const UI_I18N = {
+      ka: {
+        settingsTitle: 'პარამეტრები',
+        secLanguage: 'ენა',
+        appLanguage: 'აპლიკაციის ენა',
+        msgLanguage: 'შაბლონების ენა',
+        langHint: 'აპის ინტერფეისი და შაბლონების ტექსტები ცალ-ცალკე ირჩევა. არჩევანი ინახება ამ მოწყობილობაზე.',
+        secAppearance: 'გარეგნობა',
+        theme: 'თემა',
+        themeDark: 'მუქი',
+        themeLight: 'ღია',
+        themeHint: 'მუქი ან ღია რეჟიმი ინახება ამ მოწყობილობაზე.',
+        secDefaults: 'ნაგულისხმევი',
+        defaultBulkChannel: 'მასობრივი არხი',
+        defaultsHint: 'მასობრივ გაგზავნაში ნაგულისხმევად რომელი არხი გაიხსნას.',
+        secData: 'მონაცემები',
+        clrHist: 'ისტორიის გასუფთავება',
+        clrNums: 'დარეკვის ნომრების გასუფთავება',
+        clrBulk: 'მასობრივი ნომრების გასუფთავება',
+        clrCustom: 'კასტომ შაბლონების გასუფთავება',
+        secApp: 'აპლიკაცია',
+        version: 'ვერსია',
+        refreshApp: 'აპის განახლების შემოწმება',
+        refreshHint: 'ქეშს გაასუფთავებს და უახლეს ვერსიას ჩატვირთავს.',
+        tabDial: 'დარეკვა',
+        tabSms: 'შაბლონები',
+        tabBulk: 'მასობრივი',
+        tabHistory: 'ისტორია',
+        statusIdle: 'ჩასვი ნომრები და დააჭირე დაწყებას',
+        clear: 'გასუფთავება',
+        paste: 'ჩასმა',
+        numbersWord: 'ნომერი',
+        sentWord: 'გაგზავნილი',
+        phonePlaceholder: 'ტელეფონის ნომერი',
+        smsHint: 'შაბლონები შეგიძლია დაამატო ან წაშალო. სწრაფი გაგზავნისთვის დააჭირე ★-ს.',
+        addTemplate: '+ შაბლონის დამატება',
+        bulkHint: 'ნომრები სათითაოდ გაიგზავნება — WhatsApp ან SMS. ტექსტი ჩატში ჩაიწერება.',
+        template: 'შაბლონი',
+        channel: 'არხი',
+        sendText: 'გასაგზავნი ტექსტი',
+        empty: 'ცარიელია',
+        start: 'დაწყება',
+        stop: 'გაჩერება',
+        edit: 'შეცვლა',
+        done: 'მზად',
+        saved: 'შენახულია',
+        copied: 'ტექსტი კოპირებულია',
+        copy: 'კოპირება',
+        pickLimit: 'აირჩიე ლიმიტი',
+        needProperty: 'ჯერ ჩაწერე ქონების ლიმიტი',
+        confirmClrHist: 'წავშალოთ ზარების ისტორია?',
+        confirmClrNums: 'წავშალოთ დარეკვის ნომრები?',
+        confirmClrBulk: 'წავშალოთ მასობრივი ნომრები?',
+        confirmClrCustom: 'წავშალოთ ყველა კასტომ შაბლონი?',
+        toastClrHist: 'ისტორია გასუფთავებულია',
+        toastClrNums: 'ნომრები გასუფთავებულია',
+        toastClrBulk: 'მასობრივი ნომრები გასუფთავებულია',
+        toastClrCustom: 'კასტომ შაბლონები გასუფთავებულია',
+        toastUiKa: 'ინტერფეისი: ქართული',
+        toastUiEn: 'ინტერფეისი: English',
+        toastMsgKa: 'ტექსტი: ქართული',
+        toastMsgEn: 'ტექსტი: English (ავტო-თარგმანი)',
+        dayStats: 'დღეს: {n} ზარი',
+        refreshing: 'განახლება…'
+      },
+      en: {
+        settingsTitle: 'Settings',
+        secLanguage: 'Language',
+        appLanguage: 'App language',
+        msgLanguage: 'Template language',
+        langHint: 'App UI and template texts can be chosen separately. Saved on this device.',
+        secAppearance: 'Appearance',
+        theme: 'Theme',
+        themeDark: 'Dark',
+        themeLight: 'Light',
+        themeHint: 'Dark or light mode is saved on this device.',
+        secDefaults: 'Defaults',
+        defaultBulkChannel: 'Bulk channel',
+        defaultsHint: 'Default channel for bulk sending.',
+        secData: 'Data',
+        clrHist: 'Clear call history',
+        clrNums: 'Clear dial numbers',
+        clrBulk: 'Clear bulk numbers',
+        clrCustom: 'Clear custom templates',
+        secApp: 'App',
+        version: 'Version',
+        refreshApp: 'Check for app update',
+        refreshHint: 'Clears cache and loads the latest version.',
+        tabDial: 'Dial',
+        tabSms: 'Templates',
+        tabBulk: 'Bulk',
+        tabHistory: 'History',
+        statusIdle: 'Paste numbers and tap Start',
+        clear: 'Clear',
+        paste: 'Paste',
+        numbersWord: 'numbers',
+        sentWord: 'sent',
+        phonePlaceholder: 'Phone number',
+        smsHint: 'You can add or delete templates. Tap ★ for quick send.',
+        addTemplate: '+ Add template',
+        bulkHint: 'Numbers are sent one by one — WhatsApp or SMS. Text is filled into chat.',
+        template: 'Template',
+        channel: 'Channel',
+        sendText: 'Message text',
+        empty: 'Empty',
+        start: 'Start',
+        stop: 'Stop',
+        edit: 'Edit',
+        done: 'Done',
+        saved: 'Saved',
+        copied: 'Text copied',
+        copy: 'Copy',
+        pickLimit: 'Pick a limit',
+        needProperty: 'Enter property limit first',
+        confirmClrHist: 'Clear call history?',
+        confirmClrNums: 'Clear dial numbers?',
+        confirmClrBulk: 'Clear bulk numbers?',
+        confirmClrCustom: 'Delete all custom templates?',
+        toastClrHist: 'History cleared',
+        toastClrNums: 'Numbers cleared',
+        toastClrBulk: 'Bulk numbers cleared',
+        toastClrCustom: 'Custom templates cleared',
+        toastUiKa: 'UI: Georgian',
+        toastUiEn: 'UI: English',
+        toastMsgKa: 'Text: Georgian',
+        toastMsgEn: 'Text: English (auto-translate)',
+        dayStats: 'Today: {n} calls',
+        refreshing: 'Updating…'
+      }
     };
+    function uiLang() { return uiLangState === 'en' ? 'en' : 'ka'; }
     function msgLang() { return msgLangState === 'en' ? 'en' : 'ka'; }
     function isEn(_tpl) { return msgLang() === 'en'; }
-    function uiT(key) { return UI_STR[key] || key; }
+    function uiT(key) {
+      const pack = UI_I18N[uiLang()] || UI_I18N.ka;
+      return (pack && pack[key]) || UI_I18N.ka[key] || key;
+    }
     function syncMsgLangToggle() {
-      const box = document.getElementById('sms-lang-toggle');
-      if (!box) return;
       const lang = msgLang();
-      box.querySelectorAll('[data-msg-lang]').forEach(b => b.classList.toggle('on', b.dataset.msgLang === lang));
+      document.querySelectorAll('#sms-lang-toggle [data-msg-lang]').forEach(b => {
+        b.classList.toggle('on', b.dataset.msgLang === lang);
+      });
+      document.querySelectorAll('#settings-msg-lang [data-msg-lang-set]').forEach(b => {
+        b.classList.toggle('on', b.dataset.msgLangSet === lang);
+      });
+    }
+    function syncUiLangToggle() {
+      const lang = uiLang();
+      document.querySelectorAll('#ui-lang-toggle [data-ui-lang]').forEach(b => {
+        b.classList.toggle('on', b.dataset.uiLang === lang);
+      });
+    }
+    function syncBulkDefaultToggle() {
+      let ch = 'wa';
+      try {
+        const saved = localStorage.getItem(BULK_CH_KEY);
+        if (saved === 'sms' || saved === 'wa') ch = saved;
+      } catch {}
+      document.querySelectorAll('#settings-bulk-ch [data-bulk-default]').forEach(b => {
+        b.classList.toggle('on', b.dataset.bulkDefault === ch);
+      });
+      return ch;
+    }
+    function applyUiLang() {
+      document.documentElement.lang = uiLang() === 'en' ? 'en' : 'ka';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (k) el.textContent = uiT(k);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const k = el.getAttribute('data-i18n-placeholder');
+        if (k) el.setAttribute('placeholder', uiT(k));
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const k = el.getAttribute('data-i18n-aria');
+        if (k) el.setAttribute('aria-label', uiT(k));
+      });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const k = el.getAttribute('data-i18n-title');
+        if (k) el.setAttribute('title', uiT(k));
+      });
+      const status = $('status');
+      if (status && status.hasAttribute('data-i18n-status-idle') && !status.classList.contains('work')) {
+        status.textContent = uiT('statusIdle');
+      }
+      syncUiLangToggle();
+      syncMsgLangToggle();
+      syncBulkDefaultToggle();
+      try { showHist(); } catch {}
     }
     function refreshTplMessage(tpl) {
       removeSmsEdit(tpl);
@@ -6392,11 +6605,23 @@ The main requirement is that the car is in a washed condition. It must be photog
       loadCustomSms().forEach(c => refreshCustomLangDisplay(c.id));
       syncMsgLangToggle();
     }
-    function setMsgLang(lang) {
+    function setMsgLang(lang, opts) {
       lockAllSmsEditing();
       msgLangState = lang === 'en' ? 'en' : 'ka';
+      try { localStorage.setItem(MSG_LANG_KEY, msgLangState); } catch {}
       refreshAllMsgLang();
-      showAppToast(lang === 'en' ? 'ტექსტი: English (ავტო-თარგმანი)' : 'ტექსტი: ქართული', 1600);
+      syncMsgLangToggle();
+      if (!(opts && opts.quiet)) {
+        showAppToast(msgLangState === 'en' ? uiT('toastMsgEn') : uiT('toastMsgKa'), 1600);
+      }
+    }
+    function setUiLang(lang, opts) {
+      uiLangState = lang === 'en' ? 'en' : 'ka';
+      try { localStorage.setItem(UI_LANG_KEY, uiLangState); } catch {}
+      applyUiLang();
+      if (!(opts && opts.quiet)) {
+        showAppToast(uiLangState === 'en' ? uiT('toastUiEn') : uiT('toastUiKa'), 1600);
+      }
     }
 
     const S = { q: [], i: 0, run: false, wait: false, last: '', called: {}, smsManual: false };
@@ -6533,6 +6758,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (v === 'dial') updateStartBtn();
       if (v === 'settings') {
         syncThemeToggle();
+        applyUiLang();
         const sv = $('settings-ver');
         if (sv) sv.textContent = 'v' + (window.__CC_VER || '');
       }
@@ -6982,21 +7208,54 @@ The main requirement is that the car is in a washed condition. It must be photog
       e.preventDefault();
       applyTheme(b.dataset.themeSet, true);
     });
+    $('ui-lang-toggle')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-ui-lang]');
+      if (!b) return;
+      e.preventDefault();
+      setUiLang(b.dataset.uiLang);
+    });
+    $('settings-msg-lang')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-msg-lang-set]');
+      if (!b) return;
+      e.preventDefault();
+      setMsgLang(b.dataset.msgLangSet);
+    });
+    $('settings-bulk-ch')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-bulk-default]');
+      if (!b) return;
+      e.preventDefault();
+      const ch = b.dataset.bulkDefault === 'sms' ? 'sms' : 'wa';
+      try { localStorage.setItem(BULK_CH_KEY, ch); } catch {}
+      syncBulkDefaultToggle();
+      if (!B.run) setBulkChannel(ch);
+    });
     $('settings-clr-hist')?.addEventListener('click', () => {
-      if (!confirm('წავშალოთ ზარების ისტორია?')) return;
+      if (!confirm(uiT('confirmClrHist'))) return;
       localStorage.removeItem('hist');
       showHist();
-      showAppToast('ისტორია გასუფთავებულია', 1400);
+      showAppToast(uiT('toastClrHist'), 1400);
     });
     $('settings-clr-nums')?.addEventListener('click', () => {
-      if (!confirm('წავშალოთ დარეკვის ნომრები?')) return;
+      if (!confirm(uiT('confirmClrNums'))) return;
       clearAll();
-      showAppToast('ნომრები გასუფთავებულია', 1400);
+      showAppToast(uiT('toastClrNums'), 1400);
     });
     $('settings-clr-bulk')?.addEventListener('click', () => {
-      if (!confirm('წავშალოთ მასობრივი ნომრები?')) return;
+      if (!confirm(uiT('confirmClrBulk'))) return;
       clearBulkNums();
-      showAppToast('მასობრივი ნომრები გასუფთავებულია', 1400);
+      showAppToast(uiT('toastClrBulk'), 1400);
+    });
+    $('settings-clr-custom')?.addEventListener('click', () => {
+      if (!confirm(uiT('confirmClrCustom'))) return;
+      saveCustomSms([]);
+      try { renderSmsList(); } catch {}
+      try { fillBulkTplSelect(); } catch {}
+      showAppToast(uiT('toastClrCustom'), 1400);
+    });
+    $('settings-refresh')?.addEventListener('click', () => {
+      showAppToast(uiT('refreshing'), 1200);
+      // reuse header version force-refresh handler
+      setTimeout(() => { try { $('app-ver')?.click(); } catch {} }, 200);
     });
 
 
@@ -7089,7 +7348,7 @@ The main requirement is that the car is in a washed condition. It must be photog
     function showHist() {
       const h = hist();
       const dayEl = $('day-stats');
-      if (dayEl) dayEl.textContent = `დღეს: ${todayCallCount()} ზარი`;
+      if (dayEl) dayEl.textContent = uiT('dayStats').replace('{n}', String(todayCallCount()));
       $('hist').innerHTML = h.length
         ? h.map(x => {
             const raw = tel(x.num || '');
@@ -7104,7 +7363,7 @@ The main requirement is that the car is in a washed condition. It must be photog
               </span>
             </div>`;
           }).join('')
-        : '<p class="empty">ცარიელია</p>';
+        : `<p class="empty">${uiT('empty')}</p>`;
     }
 
     function call() {
@@ -9828,6 +10087,11 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       if (verEl && window.__CC_VER) verEl.textContent = 'v' + window.__CC_VER;
     } catch {}
     try { syncThemeToggle(); } catch {}
+    try {
+      const defCh = syncBulkDefaultToggle();
+      if (!B.run) setBulkChannel(defCh);
+    } catch {}
+    try { applyUiLang(); } catch {}
 
     try { onNumsChange(); } catch {}
     try { updateBulkBar(); } catch {}
