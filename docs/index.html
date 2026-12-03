@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v412</title>
+  <title>Cold Caller v413</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v412.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v412.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v413.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v413.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v412.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v413.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '412';
+    window.__CC_VER = '413';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -747,7 +747,7 @@
       align-items: center;
       gap: 4px;
       margin-bottom: 12px;
-      padding-top: 34px;
+      padding-top: 0;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--line);
       text-align: center;
@@ -756,17 +756,19 @@
       font-size: 15px;
       font-weight: 600;
       margin: 0;
-      padding: 0 10px 2px;
+      padding: 0;
       border: none;
       color: var(--text);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       text-align: center;
       width: 100%;
-      min-height: 0;
-      display: block;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       box-sizing: border-box;
-      line-height: 1.3;
+      line-height: 1.25;
     }
     #send-title {
       letter-spacing: 0.08em;
@@ -1070,9 +1072,9 @@
     .sms-card-head .sms-pin-btn:active,
     .sms-card-head .sms-struct-btn:active { transform: scale(0.94); }
     .sms-card-head.has-del {
-      /* title sits below action buttons — full-width center */
-      padding-left: 0;
-      padding-right: 0;
+      /* equal side pads: × left, star column right — title stays centered */
+      padding-left: 36px;
+      padding-right: 36px;
     }
     .sms-card-head .sms-pin-btn {
       position: absolute;
@@ -1089,11 +1091,13 @@
     .sms-card-head .sms-pin-btn.on .pin-fill { display: block; }
     .sms-card-head .sms-struct-btn {
       position: absolute;
-      top: 0;
-      right: 36px;
+      top: 32px;
+      right: 0;
     }
     .sms-card-head.has-del.has-struct {
-      padding-right: 0;
+      /* edit stacks under star — keep equal side padding for centered title */
+      padding-right: 36px;
+      min-height: 64px;
     }
     #clear:disabled, #bulk-clear:disabled {
       opacity: 0.4;
@@ -3712,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v412</div>
+      <div class="ver" id="app-ver" title="განახლება">v413</div>
     </header>
 
     <div class="tabs">
@@ -3806,7 +3810,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v412</span>
+            <span id="settings-ver">v413</span>
           </div>
         </section>
       </div>
