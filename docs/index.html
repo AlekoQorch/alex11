@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v415</title>
+  <title>Cold Caller v416</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v415.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v415.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v416.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v416.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v415.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v416.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '415';
+    window.__CC_VER = '416';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3716,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v415</div>
+      <div class="ver" id="app-ver" title="განახლება">v416</div>
     </header>
 
     <div class="tabs">
@@ -3794,14 +3794,7 @@
               <button type="button" data-ui-lang="en">EN</button>
             </div>
           </div>
-          <div class="settings-row">
-            <span data-i18n="msgLanguage">შაბლონების ენა</span>
-            <div class="theme-toggle" id="settings-msg-lang" role="group" aria-label="შაბლონების ენა" data-i18n-aria="msgLanguage">
-              <button type="button" data-msg-lang-set="ka">ქარ</button>
-              <button type="button" data-msg-lang-set="en">EN</button>
-            </div>
-          </div>
-          <p class="settings-hint" data-i18n="langHint">აპის ინტერფეისი და შაბლონების ტექსტები ცალ-ცალკე ირჩევა. არჩევანი ინახება ამ მოწყობილობაზე.</p>
+          <p class="settings-hint" data-i18n="langHint">მთელი აპი — ტაბები, შაბლონები, ტექსტები და ღილაკები — ერთ ენაზე გადაერთვება.</p>
         </section>
 
         <section class="settings-card">
@@ -3842,7 +3835,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v415</span>
+            <span id="settings-ver">v416</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -3855,10 +3848,10 @@
 
   <div class="overlay hide" id="perm-modal">
     <div class="box">
-      <div class="lbl">ნებართვები</div>
-      <p>შეტყობინებების ნება საჭიროა ზარის შემდეგ აპში დასაბრუნებლად.</p>
-      <button class="go" id="perm-allow" type="button">Allow შეტყობინებები</button>
-      <button class="skip" id="perm-skip" type="button">გამოტოვება</button>
+      <div class="lbl" data-i18n="permTitle">ნებართვები</div>
+      <p data-i18n="permBody">შეტყობინებების ნება საჭიროა ზარის შემდეგ აპში დასაბრუნებლად.</p>
+      <button class="go" id="perm-allow" type="button" data-i18n="permAllow">Allow შეტყობინებები</button>
+      <button class="skip" id="perm-skip" type="button" data-i18n="skip">გამოტოვება</button>
     </div>
   </div>
 
@@ -3869,27 +3862,27 @@
 
   <div class="overlay hide" id="after-call-modal">
     <div class="box">
-      <div class="lbl">გადავიდეთ შემდეგზე?</div>
+      <div class="lbl" data-i18n="afterCallTitle">გადავიდეთ შემდეგზე?</div>
       <div class="num" id="after-call-num"></div>
       <p id="after-call-note"></p>
-      <button class="go" id="after-call-next" type="button">დიახ, შემდეგი</button>
-      <button class="skip hide" id="after-call-skip" type="button">გამოტოვება</button>
-      <button class="skip" id="after-call-done" type="button">არა</button>
+      <button class="go" id="after-call-next" type="button" data-i18n="afterCallYes">დიახ, შემდეგი</button>
+      <button class="skip hide" id="after-call-skip" type="button" data-i18n="skip">გამოტოვება</button>
+      <button class="skip" id="after-call-done" type="button" data-i18n="no">არა</button>
     </div>
   </div>
 
   <div class="overlay hide" id="tpl-picker-modal">
     <div class="box tpl-picker">
       <div class="tpl-picker-head">
-        <div class="lbl">აირჩიე შაბლონი</div>
+        <div class="lbl" data-i18n="pickTemplate">აირჩიე შაბლონი</div>
       </div>
       <div class="num" id="tpl-picker-num"></div>
       <div class="channel" id="tpl-picker-channel">SMS</div>
-      <button type="button" class="tpl-picker-edit" id="tpl-picker-edit">რედაქტირება</button>
+      <button type="button" class="tpl-picker-edit" id="tpl-picker-edit" data-i18n="edit">რედაქტირება</button>
       <div id="tpl-picker-list"></div>
       <button type="button" class="tpl-picker-add hide" id="tpl-picker-add">+ დამატება</button>
       <div id="tpl-picker-add-list" class="tpl-picker-add-list hide"></div>
-      <button type="button" class="skip" id="tpl-picker-cancel">გაუქმება</button>
+      <button type="button" class="skip" id="tpl-picker-cancel" data-i18n="cancel">გაუქმება</button>
     </div>
   </div>
 
@@ -3897,26 +3890,26 @@
 
   <div class="overlay hide" id="tpl-fill-modal">
     <div class="box box-wide tpl-fill">
-      <div class="lbl">შეავსე ველები</div>
+      <div class="lbl" data-i18n="fillFields">შეავსე ველები</div>
       <div class="num" id="tpl-fill-title"></div>
       <div id="tpl-fill-fields" class="tpl-fill-fields"></div>
       <div class="tpl-fill-err" id="tpl-fill-err"></div>
-      <button class="go" type="button" id="tpl-fill-go">გაგრძელება</button>
-      <button class="skip" type="button" id="tpl-fill-cancel">გაუქმება</button>
+      <button class="go" type="button" id="tpl-fill-go" data-i18n="continue">გაგრძელება</button>
+      <button class="skip" type="button" id="tpl-fill-cancel" data-i18n="cancel">გაუქმება</button>
     </div>
   </div>
 
   <div id="tpl-editor" class="hide" aria-hidden="true">
     <div class="tpl-ed-head">
-      <button type="button" class="tpl-ed-x" id="tpl-ed-close" aria-label="დახურვა">გაუქმება</button>
-      <h2 id="tpl-ed-heading">შაბლონის დამატება</h2>
-      <button type="button" class="tpl-ed-save-top" id="tpl-ed-save-top">შენახვა</button>
+      <button type="button" class="tpl-ed-x" id="tpl-ed-close" aria-label="დახურვა" data-i18n="cancel" data-i18n-aria="close">გაუქმება</button>
+      <h2 id="tpl-ed-heading" data-i18n="tplAdd">შაბლონის დამატება</h2>
+      <button type="button" class="tpl-ed-save-top" id="tpl-ed-save-top" data-i18n="save">შენახვა</button>
     </div>
     <div class="tpl-ed-steps" id="tpl-ed-steps" role="tablist">
-      <button type="button" class="tpl-ed-step on" data-tpl-step-btn="1">1. სახელი</button>
-      <button type="button" class="tpl-ed-step" data-tpl-step-btn="2">2. ტექსტი</button>
-      <button type="button" class="tpl-ed-step" data-tpl-step-btn="3">3. ველები</button>
-      <button type="button" class="tpl-ed-step" data-tpl-step-btn="4">4. გადახედვა</button>
+      <button type="button" class="tpl-ed-step on" data-tpl-step-btn="1" data-i18n="tplStep1">1. სახელი</button>
+      <button type="button" class="tpl-ed-step" data-tpl-step-btn="2" data-i18n="tplStep2">2. ტექსტი</button>
+      <button type="button" class="tpl-ed-step" data-tpl-step-btn="3" data-i18n="tplStep3">3. ველები</button>
+      <button type="button" class="tpl-ed-step" data-tpl-step-btn="4" data-i18n="tplStep4">4. გადახედვა</button>
     </div>
     <div class="tpl-ed-body">
       <section class="tpl-ed-panel" data-tpl-step="1">
@@ -3959,10 +3952,10 @@
       </section>
     </div>
     <div class="tpl-ed-foot">
-      <button type="button" id="tpl-ed-cancel">გაუქმება</button>
-      <button type="button" id="tpl-ed-back" class="hide">უკან</button>
-      <button type="button" id="tpl-ed-next">შემდეგი</button>
-      <button type="button" class="tpl-ed-save hide" id="tpl-ed-save">შენახვა</button>
+      <button type="button" id="tpl-ed-cancel" data-i18n="cancel">გაუქმება</button>
+      <button type="button" id="tpl-ed-back" class="hide" data-i18n="back">უკან</button>
+      <button type="button" id="tpl-ed-next" data-i18n="next">შემდეგი</button>
+      <button type="button" class="tpl-ed-save hide" id="tpl-ed-save" data-i18n="save">შენახვა</button>
     </div>
     <div id="tpl-field-pick" class="tpl-field-pick hide" aria-hidden="true">
       <div class="tpl-field-pick-box">
@@ -4626,16 +4619,27 @@ ${ALDAGI_DETAILS}`;
       const hideId = pickerHideId(id);
       saveHiddenSms(loadHiddenSms().filter(x => x !== hideId));
     }
+    function builtinTplTitle(id) {
+      const map = {
+        aldagi: 'tplAldagi', home: 'tplHome', noanswer: 'tplNoanswer',
+        tariff: 'tplTariff', photos: 'tplPhotos', intro: 'tplIntro', docs: 'tplDocs'
+      };
+      return uiT(map[id] || 'template');
+    }
     function listCatalogTemplates() {
       const out = [];
       BUILTIN_TPL_CATALOG.forEach(e => {
-        if (!isSmsHidden(e.id)) out.push({ id: e.id, title: e.title, label: e.label });
+        if (!isSmsHidden(e.id)) {
+          const title = builtinTplTitle(e.id);
+          out.push({ id: e.id, title, label: title });
+        }
       });
       loadCustomSms().forEach(c => {
+        const title = c.title || uiT('template');
         out.push({
           id: c.id,
-          title: c.title || 'შაბლონი',
-          label: String(c.title || 'შაბლონი').toLocaleUpperCase('ka-GE')
+          title,
+          label: String(title).toLocaleUpperCase(uiLang() === 'en' ? 'en-US' : 'ka-GE')
         });
       });
       return out;
@@ -6023,7 +6027,7 @@ ${ALDAGI_DETAILS}`;
       const b = builtinCatalogEntry(tplId);
       if (!b) return null;
       return {
-        title: b.title || '',
+        title: builtinTplTitle(tplId) || b.title || '',
         description: '',
         text: builtinEditorText(tplId),
         fields: cloneBuiltinFields(tplId)
@@ -6046,7 +6050,8 @@ ${ALDAGI_DETAILS}`;
         tplEditorState.fromBuiltin = !isCustomSmsId(tplId) && !!builtinCatalogEntry(tplId);
       }
       if ($('tpl-ed-heading')) {
-        $('tpl-ed-heading').textContent = isNew ? 'შაბლონის დამატება' : 'შაბლონის რედაქტირება';
+        $('tpl-ed-heading').textContent = isNew ? uiT('tplAdd') : uiT('tplEdit');
+        $('tpl-ed-heading').setAttribute('data-i18n', isNew ? 'tplAdd' : 'tplEdit');
       }
       if ($('tpl-ed-title')) {
         $('tpl-ed-title').value = getTplDraft().title || '';
@@ -6309,9 +6314,9 @@ The main requirement is that the car is in a washed condition. It must be photog
     try {
       const savedUi = localStorage.getItem(UI_LANG_KEY);
       if (savedUi === 'en' || savedUi === 'ka') uiLangState = savedUi;
-      const savedMsg = localStorage.getItem(MSG_LANG_KEY);
-      if (savedMsg === 'en' || savedMsg === 'ka') msgLangState = savedMsg;
-      else msgLangState = uiLangState;
+      // whole-app language: message language always follows UI language
+      msgLangState = uiLangState;
+      localStorage.setItem(MSG_LANG_KEY, msgLangState);
     } catch {}
     const UI_I18N = {
       ka: {
@@ -6319,7 +6324,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         secLanguage: 'ენა',
         appLanguage: 'აპლიკაციის ენა',
         msgLanguage: 'შაბლონების ენა',
-        langHint: 'აპის ინტერფეისი და შაბლონების ტექსტები ცალ-ცალკე ირჩევა. არჩევანი ინახება ამ მოწყობილობაზე.',
+        langHint: 'მთელი აპი — ტაბები, შაბლონები, ტექსტები და ღილაკები — ერთ ენაზე გადაერთვება.',
         secAppearance: 'გარეგნობა',
         theme: 'თემა',
         themeDark: 'მუქი',
@@ -6375,6 +6380,56 @@ The main requirement is that the car is in a washed condition. It must be photog
         toastUiEn: 'ინტერფეისი: English',
         toastMsgKa: 'ტექსტი: ქართული',
         toastMsgEn: 'ტექსტი: English (ავტო-თარგმანი)',
+
+        skip: 'გამოტოვება',
+        no: 'არა',
+        cancel: 'გაუქმება',
+        close: 'დახურვა',
+        save: 'შენახვა',
+        back: 'უკან',
+        next: 'შემდეგი',
+        continue: 'გაგრძელება',
+        pickTemplate: 'აირჩიე შაბლონი',
+        fillFields: 'შეავსე ველები',
+        permTitle: 'ნებართვები',
+        permBody: 'შეტყობინებების ნება საჭიროა ზარის შემდეგ აპში დასაბრუნებლად.',
+        permAllow: 'Allow შეტყობინებები',
+        afterCallTitle: 'გადავიდეთ შემდეგზე?',
+        afterCallYes: 'დიახ, შემდეგი',
+        tplAdd: 'შაბლონის დამატება',
+        tplEdit: 'შაბლონის რედაქტირება',
+        tplStep1: '1. სახელი',
+        tplStep2: '2. ტექსტი',
+        tplStep3: '3. ველები',
+        tplStep4: '4. გადახედვა',
+        noNumber: 'ნომერი არაა',
+        tplAldagi: 'სრული შეთავაზება',
+        tplHome: 'ბინა სრული შეთავაზება',
+        tplNoanswer: 'არ პასუხობს',
+        tplTariff: 'ტარიფის დაანგარიშება',
+        tplPhotos: 'დასურათების ინსტრუქცია',
+        tplIntro: 'პატარა SMS-ის დატოვება',
+        tplDocs: 'დოკუმენტების ლინკი',
+        tplNew: 'ახალი შაბლონი',
+        labelTariff: 'ტარიფი ($)',
+        labelCar: 'ავტომობილი ($)',
+        labelFranchise: 'ფრანშიზა (%)',
+        labelThird: 'მესამე პირი',
+        labelHealth: 'მძღოლისა და მგზავრების ჯანმრთელობა',
+        labelCarType: 'ავტომობილის ტიპი',
+        labelElectric: 'ავტომობილი ელექტროა',
+        labelElectricHint: 'დატენვაზე 20% · EV Power',
+        labelHomeProperty: 'ქონების, რემონტის/ავეჯის/ტექნიკის ლიმიტი ($)',
+        labelHomeContents: 'რემონტის/ავეჯის/ტექნიკის ლიმიტი',
+        labelHomeThird: 'მესამე პირის ლიმიტი',
+        docsHint: 'პირადობა · მართვის მოწმობა · ტექპასპორტი',
+        docsOpen: 'დოკუმენტების ლინკის გახსნა',
+        langKa: 'ქართული',
+        langEn: 'ინგლისური',
+        langBoth: 'ორივე',
+        toastAppKa: 'აპი: ქართული',
+        toastAppEn: 'აპი: English',
+        editTpl: 'შაბლონის რედაქტირება',
         dayStats: 'დღეს: {n} ზარი',
         refreshing: 'განახლება…'
       },
@@ -6383,7 +6438,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         secLanguage: 'Language',
         appLanguage: 'App language',
         msgLanguage: 'Template language',
-        langHint: 'App UI and template texts can be chosen separately. Saved on this device.',
+        langHint: 'The whole app — tabs, templates, texts and buttons — switches to one language.',
         secAppearance: 'Appearance',
         theme: 'Theme',
         themeDark: 'Dark',
@@ -6439,6 +6494,56 @@ The main requirement is that the car is in a washed condition. It must be photog
         toastUiEn: 'UI: English',
         toastMsgKa: 'Text: Georgian',
         toastMsgEn: 'Text: English (auto-translate)',
+
+        skip: 'Skip',
+        no: 'No',
+        cancel: 'Cancel',
+        close: 'Close',
+        save: 'Save',
+        back: 'Back',
+        next: 'Next',
+        continue: 'Continue',
+        pickTemplate: 'Pick a template',
+        fillFields: 'Fill in fields',
+        permTitle: 'Permissions',
+        permBody: 'Notification permission is needed to return to the app after a call.',
+        permAllow: 'Allow notifications',
+        afterCallTitle: 'Go to the next one?',
+        afterCallYes: 'Yes, next',
+        tplAdd: 'Add template',
+        tplEdit: 'Edit template',
+        tplStep1: '1. Name',
+        tplStep2: '2. Text',
+        tplStep3: '3. Fields',
+        tplStep4: '4. Preview',
+        noNumber: 'No number',
+        tplAldagi: 'Full offer',
+        tplHome: 'Home full offer',
+        tplNoanswer: 'No answer',
+        tplTariff: 'Tariff calculation',
+        tplPhotos: 'Photo instructions',
+        tplIntro: 'Short SMS leave-behind',
+        tplDocs: 'Documents link',
+        tplNew: 'New template',
+        labelTariff: 'Tariff ($)',
+        labelCar: 'Vehicle ($)',
+        labelFranchise: 'Franchise (%)',
+        labelThird: 'Third party',
+        labelHealth: 'Driver & passenger health',
+        labelCarType: 'Vehicle type',
+        labelElectric: 'Vehicle is electric',
+        labelElectricHint: '20% on charging · EV Power',
+        labelHomeProperty: 'Property / renovation / furniture / appliances limit ($)',
+        labelHomeContents: 'Renovation / furniture / appliances limit',
+        labelHomeThird: 'Third-party limit',
+        docsHint: 'ID · Driver license · Tech passport',
+        docsOpen: 'Open documents link',
+        langKa: 'Georgian',
+        langEn: 'English',
+        langBoth: 'Both',
+        toastAppKa: 'App: Georgian',
+        toastAppEn: 'App: English',
+        editTpl: 'Edit template',
         dayStats: 'Today: {n} calls',
         refreshing: 'Updating…'
       }
@@ -6476,11 +6581,21 @@ The main requirement is that the car is in a washed condition. It must be photog
       });
       return ch;
     }
+    let applyingUiLang = false;
     function applyUiLang() {
+      if (applyingUiLang) return;
+      applyingUiLang = true;
+      try {
       document.documentElement.lang = uiLang() === 'en' ? 'en' : 'ka';
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
-        if (k) el.textContent = uiT(k);
+        if (!k) return;
+        // keep heading dynamic for edit vs add
+        if (el.id === 'tpl-ed-heading' && typeof tplEditorState !== 'undefined' && tplEditorState && tplEditorState.open && !tplEditorState.isNew) {
+          el.textContent = uiT('tplEdit');
+        } else {
+          el.textContent = uiT(k);
+        }
       });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const k = el.getAttribute('data-i18n-placeholder');
@@ -6502,6 +6617,14 @@ The main requirement is that the car is in a washed condition. It must be photog
       syncMsgLangToggle();
       syncBulkDefaultToggle();
       try { showHist(); } catch {}
+      try { renderSmsList(); } catch {}
+      try { fillBulkTplSelect(); } catch {}
+      try { updateSmsCardTargets(); } catch {}
+      try { updateStartBtn(); } catch {}
+      try { updateBulkBar(); } catch {}
+      } finally {
+        applyingUiLang = false;
+      }
     }
     function refreshTplMessage(tpl) {
       removeSmsEdit(tpl);
@@ -6606,21 +6729,33 @@ The main requirement is that the car is in a washed condition. It must be photog
       syncMsgLangToggle();
     }
     function setMsgLang(lang, opts) {
-      lockAllSmsEditing();
-      msgLangState = lang === 'en' ? 'en' : 'ka';
-      try { localStorage.setItem(MSG_LANG_KEY, msgLangState); } catch {}
-      refreshAllMsgLang();
-      syncMsgLangToggle();
-      if (!(opts && opts.quiet)) {
-        showAppToast(msgLangState === 'en' ? uiT('toastMsgEn') : uiT('toastMsgKa'), 1600);
+      // Message language follows app language unless quiet internal sync
+      if (opts && opts.msgOnly) {
+        lockAllSmsEditing();
+        msgLangState = lang === 'en' ? 'en' : 'ka';
+        try { localStorage.setItem(MSG_LANG_KEY, msgLangState); } catch {}
+        refreshAllMsgLang();
+        syncMsgLangToggle();
+        if (!opts.quiet) {
+          showAppToast(msgLangState === 'en' ? uiT('toastMsgEn') : uiT('toastMsgKa'), 1600);
+        }
+        return;
       }
+      setUiLang(lang, opts);
     }
     function setUiLang(lang, opts) {
-      uiLangState = lang === 'en' ? 'en' : 'ka';
-      try { localStorage.setItem(UI_LANG_KEY, uiLangState); } catch {}
+      const next = lang === 'en' ? 'en' : 'ka';
+      uiLangState = next;
+      msgLangState = next;
+      try {
+        localStorage.setItem(UI_LANG_KEY, uiLangState);
+        localStorage.setItem(MSG_LANG_KEY, msgLangState);
+      } catch {}
+      lockAllSmsEditing();
       applyUiLang();
+      refreshAllMsgLang();
       if (!(opts && opts.quiet)) {
-        showAppToast(uiLangState === 'en' ? uiT('toastUiEn') : uiT('toastUiKa'), 1600);
+        showAppToast(uiLangState === 'en' ? uiT('toastAppEn') : uiT('toastAppKa'), 1600);
       }
     }
 
@@ -7213,12 +7348,6 @@ The main requirement is that the car is in a washed condition. It must be photog
       if (!b) return;
       e.preventDefault();
       setUiLang(b.dataset.uiLang);
-    });
-    $('settings-msg-lang')?.addEventListener('click', e => {
-      const b = e.target.closest('[data-msg-lang-set]');
-      if (!b) return;
-      e.preventDefault();
-      setMsgLang(b.dataset.msgLangSet);
     });
     $('settings-bulk-ch')?.addEventListener('click', e => {
       const b = e.target.closest('[data-bulk-default]');
@@ -7831,17 +7960,17 @@ The main requirement is that the car is in a washed condition. It must be photog
           health: offerPick.health || '20000$'
         };
         return `
-          <span class="field-label">ტარიფი ($)</span>
+          <span class="field-label">${uiT('labelTariff')}</span>
           <input class="field-inp" id="fill-tariff" type="text" inputmode="decimal" value="${escapeHtml(tariff)}" placeholder="მაგ: 150$">
-          <span class="field-label">ავტომობილი ($)</span>
+          <span class="field-label">${uiT('labelCar')}</span>
           <input class="field-inp" id="fill-car" type="text" inputmode="decimal" value="${escapeHtml(car)}" placeholder="მაგ: 10000$">
-          <span class="field-label">ფრანშიზა (%)</span>
+          <span class="field-label">${uiT('labelFranchise')}</span>
           ${limPickHtml('franchise', OFFER_LIMITS.franchise, pendingFill.draft.franchise)}
-          <span class="field-label">მესამე პირი</span>
+          <span class="field-label">${uiT('labelThird')}</span>
           ${limPickHtml('third', OFFER_LIMITS.third, pendingFill.draft.third)}
-          <span class="field-label">მძღოლისა და მგზავრების ჯანმრთელობა</span>
+          <span class="field-label">${uiT('labelHealth')}</span>
           ${limPickHtml('health', OFFER_LIMITS.health, pendingFill.draft.health)}
-          ${electricCheckHtml({ id: 'fill-electric', checked: electric, label: 'ავტომობილის ტიპი', title: 'ავტომობილი ელექტროა', hint: 'დატენვაზე 20% · EV Power' })}
+          ${electricCheckHtml({ id: 'fill-electric', checked: electric, label: uiT('labelCarType'), title: uiT('labelElectric'), hint: uiT('labelElectricHint') })}
         `;
       }
       if (id === 'home') {
@@ -7855,13 +7984,13 @@ The main requirement is that the car is in a washed condition. It must be photog
         const contentOpts = HOME_CONTENTS_ALL.filter(n => !cap || n <= cap).map(n => n + '$');
         const contentsHtml = contentOpts.length
           ? limPickHtml('homeContents', contentOpts, pendingFill.draft.contents)
-          : `<div class="lim-pick-hint">ჯერ შეიყვანე ქონების ლიმიტი</div>`;
+          : `<div class="lim-pick-hint">${uiT('needProperty')}</div>`;
         return `
-          <span class="field-label">ქონების, რემონტის/ავეჯის/ტექნიკის ლიმიტი ($)</span>
+          <span class="field-label">${uiT('labelHomeProperty')}</span>
           <input class="field-inp" id="fill-property" type="text" inputmode="decimal" value="${escapeHtml(property)}" placeholder="მაგ: 40000$">
-          <span class="field-label">რემონტის/ავეჯის/ტექნიკის ლიმიტი</span>
+          <span class="field-label">${uiT('labelHomeContents')}</span>
           <div id="fill-contents-wrap">${contentsHtml}</div>
-          <span class="field-label">მესამე პირის ლიმიტი</span>
+          <span class="field-label">${uiT('labelHomeThird')}</span>
           ${limPickHtml('homeThird', HOME_THIRD_LIMITS, pendingFill.draft.third)}
         `;
       }
@@ -7869,7 +7998,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         const cur = langPick.intro || 'ka';
         pendingFill.draft = { introLang: cur };
         return `
-          <span class="field-label">ენა</span>
+          <span class="field-label">${uiT('secLanguage')}</span>
           <div class="lim-pick" data-fill-pick="introLang">
             <button type="button" data-fill-k="introLang" data-val="ka" class="${cur === 'ka' ? 'on' : ''}">ქართული</button>
             <button type="button" data-fill-k="introLang" data-val="en" class="${cur === 'en' ? 'on' : ''}">ინგლისური</button>
@@ -8384,7 +8513,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const opts = listBulkTplOptions();
       sel.innerHTML = opts.map(o =>
         `<option value="${escapeHtml(o.id)}">${escapeHtml(o.title)}</option>`
-      ).join('') || '<option value="">შაბლონი არაა</option>';
+      ).join('') || `<option value="">${uiT('empty')}</option>`;
       if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
       B.tpl = sel.value || '';
       updateBulkPreview();
@@ -8844,7 +8973,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       btn.innerHTML = (m === 'done' || m === 'saved') ? SMS_DONE_ICON : SMS_EDIT_ICON;
     }
     function smsStructBtn(id) {
-      return `<button type="button" class="sms-struct-btn" data-open-tpl-ed="${escapeHtml(id)}" aria-label="შაბლონის რედაქტირება" title="რედაქტირება">${SMS_STRUCT_ICON}</button>`;
+      return `<button type="button" class="sms-struct-btn" data-open-tpl-ed="${escapeHtml(id)}" aria-label="${uiT('editTpl')}" title="${uiT('edit')}">${SMS_STRUCT_ICON}</button>`;
     }
 
     function smsEditField(tpl, opts = {}) {
@@ -8942,27 +9071,27 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn('aldagi')}
             ${smsStructBtn('aldagi')}
             ${smsPinBtn('aldagi')}
-            <h3>ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ</h3>
-            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
+            <h3>${uiT('tplAldagi')}</h3>
+            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
           <div class="offer-fields">
-            <span class="field-label">ტარიფი ($)</span>
+            <span class="field-label">${uiT('labelTariff')}</span>
             <input class="field-inp" id="offer-tariff" type="text" inputmode="decimal" placeholder="მაგ: 150$">
-            <span class="field-label">ავტომობილი ($)</span>
+            <span class="field-label">${uiT('labelCar')}</span>
             <input class="field-inp" id="offer-car" type="text" inputmode="decimal" placeholder="მაგ: 10000$">
-            <span class="field-label">ფრანშიზა (%)</span>
+            <span class="field-label">${uiT('labelFranchise')}</span>
             <div class="lim-pick" id="offer-franchise">
               ${OFFER_LIMITS.franchise.map(v => `<button type="button" data-k="franchise" data-val="${v}" class="${v === offerPick.franchise ? 'on' : ''}">${v}</button>`).join('')}
             </div>
-            <span class="field-label">მესამე პირი</span>
+            <span class="field-label">${uiT('labelThird')}</span>
             <div class="lim-pick" id="offer-third">
               ${OFFER_LIMITS.third.map(v => `<button type="button" data-k="third" data-val="${v}" class="${v === offerPick.third ? 'on' : ''}">${v}</button>`).join('')}
             </div>
-            <span class="field-label">მძღოლისა და მგზავრების ჯანმრთელობა</span>
+            <span class="field-label">${uiT('labelHealth')}</span>
             <div class="lim-pick" id="offer-health">
               ${OFFER_LIMITS.health.map(v => `<button type="button" data-k="health" data-val="${v}" class="${v === offerPick.health ? 'on' : ''}">${v}</button>`).join('')}
             </div>
-            <span class="field-label">ავტომობილის ტიპი</span>
+            <span class="field-label">${uiT('labelCarType')}</span>
             <label class="offer-check" for="offer-electric">
               <span class="offer-check-ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
@@ -8970,8 +9099,8 @@ The main requirement is that the car is in a washed condition. It must be photog
                 </svg>
               </span>
               <span class="offer-check-copy">
-                <span class="offer-check-title">ავტომობილი ელექტროა</span>
-                <span class="offer-check-hint">დატენვაზე 20% · EV Power</span>
+                <span class="offer-check-title">${uiT('labelElectric')}</span>
+                <span class="offer-check-hint">${uiT('labelElectricHint')}</span>
               </span>
               <input type="checkbox" id="offer-electric">
               <span class="offer-switch" aria-hidden="true"></span>
@@ -8991,17 +9120,17 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn('home')}
             ${smsStructBtn('home')}
             ${smsPinBtn('home')}
-            <h3>ᲑᲘᲜᲐ ᲡᲠᲣᲚᲘ ᲨᲔᲗᲐᲕᲐᲖᲔᲑᲐ</h3>
-            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
+            <h3>${uiT('tplHome')}</h3>
+            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
           <div class="offer-fields">
-            <span class="field-label">ქონების, რემონტის/ავეჯის/ტექნიკის ლიმიტი ($)</span>
+            <span class="field-label">${uiT('labelHomeProperty')}</span>
             <input class="field-inp" id="home-property" type="text" inputmode="decimal" placeholder="მაგ: 40000$">
-            <span class="field-label">რემონტის/ავეჯის/ტექნიკის ლიმიტი</span>
+            <span class="field-label">${uiT('labelHomeContents')}</span>
             <div id="home-contents-wrap">
               ${homeContentsPickHtml()}
             </div>
-            <span class="field-label">მესამე პირის ლიმიტი</span>
+            <span class="field-label">${uiT('labelHomeThird')}</span>
             <div class="lim-pick" id="home-third-pick">
               ${homeThirdPickHtml()}
             </div>
@@ -9020,8 +9149,8 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn('noanswer')}
             ${smsStructBtn('noanswer')}
             ${smsPinBtn('noanswer')}
-            <h3>ᲐᲠ ᲞᲐᲡᲣᲮᲝᲑᲡ</h3>
-            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
+            <h3>${uiT('tplNoanswer')}</h3>
+            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
           ${smsEditField('noanswer', { rows: 4, label: 'არ პასუხობს ტექსტი' })}
           <div class="send-row" data-chat-tpl="noanswer">
@@ -9037,8 +9166,8 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn('tariff')}
             ${smsStructBtn('tariff')}
             ${smsPinBtn('tariff')}
-            <h3>ᲢᲐᲠᲘᲤᲘᲡ ᲓᲐᲐᲜᲒᲐᲠᲘᲨᲔᲑᲐ</h3>
-            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
+            <h3>${uiT('tplTariff')}</h3>
+            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
           ${smsEditField('tariff', { rows: 8, label: 'ტარიფის ტექსტი' })}
           <div class="send-row" data-chat-tpl="tariff">
@@ -9054,8 +9183,8 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn('photos')}
             ${smsStructBtn('photos')}
             ${smsPinBtn('photos')}
-            <h3>ᲓᲐᲡᲣᲠᲐᲗᲔᲑᲘᲡ ᲘᲜᲡᲢᲠᲣᲥᲪᲘᲐ</h3>
-            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
+            <h3>${uiT('tplPhotos')}</h3>
+            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
           ${smsEditField('photos', { id: 'photos-preview', rows: 7, label: 'დასურათების ინსტრუქცია ტექსტი' })}
           <div class="send-row" data-chat-tpl="photos">
@@ -9071,13 +9200,13 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn('intro')}
             ${smsStructBtn('intro')}
             ${smsPinBtn('intro')}
-            <h3>ᲞᲐᲢᲐᲠᲐ SMS-ᲘᲡ ᲓᲐᲢᲝᲕᲔᲑᲐ</h3>
-            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
+            <h3>${uiT('tplIntro')}</h3>
+            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
           <div class="lang-pick">
-            <button type="button" class="${(langPick.intro || 'ka') === 'ka' ? 'on' : ''}" data-lang="ka">ქართული</button>
-            <button type="button" class="${langPick.intro === 'en' ? 'on' : ''}" data-lang="en">ინგლისური</button>
-            <button type="button" class="${langPick.intro === 'both' ? 'on' : ''}" data-lang="both">ორივე</button>
+            <button type="button" class="${(langPick.intro || 'ka') === 'ka' ? 'on' : ''}" data-lang="ka">${uiT('langKa')}</button>
+            <button type="button" class="${langPick.intro === 'en' ? 'on' : ''}" data-lang="en">${uiT('langEn')}</button>
+            <button type="button" class="${langPick.intro === 'both' ? 'on' : ''}" data-lang="both">${uiT('langBoth')}</button>
           </div>
           ${smsEditField('intro', { id: 'intro-preview', rows: 4, label: 'პატარა SMS ტექსტი' })}
           <div class="send-row" data-chat-tpl="intro">
@@ -9093,13 +9222,13 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn('docs')}
             ${smsStructBtn('docs')}
             ${smsPinBtn('docs')}
-            <h3>ᲓᲝᲙᲣᲛᲔᲜᲢᲔᲑᲘᲡ ᲚᲘᲜᲙᲘ</h3>
-            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
+            <h3>${uiT('tplDocs')}</h3>
+            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
-          <p class="sms-hint" style="margin:0 0 8px">პირადობა · მართვის მოწმობა · ტექპასპორტი</p>
+          <p class="sms-hint" style="margin:0 0 8px">${uiT('docsHint')}</p>
           <a class="sms-file" href="${docsVerifyUrl()}" target="_blank" rel="noopener">
             <span class="sms-file-ico">LINK</span>
-            <span>დოკუმენტების ლინკის გახსნა</span>
+            <span>${uiT('docsOpen')}</span>
           </a>
           ${smsEditField('docs', { id: 'docs-preview', rows: 6, label: 'დოკუმენტების ლინკი ტექსტი' })}
           <div class="send-row" data-chat-tpl="docs">
@@ -9115,8 +9244,8 @@ The main requirement is that the car is in a washed condition. It must be photog
             ${smsDelBtn(c.id)}
             ${smsStructBtn(c.id)}
             ${smsPinBtn(c.id)}
-            <h3>${escapeHtml(c.title || 'ახალი შაბლონი')}</h3>
-            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="ნომერი არაა" aria-label="ტელეფონის ნომერი" autocomplete="tel">
+            <h3>${escapeHtml(c.title || uiT('tplNew'))}</h3>
+            <input type="tel" class="sms-to is-empty" data-sms-to inputmode="tel" placeholder="${uiT('noNumber')}" aria-label="${uiT('phonePlaceholder')}" autocomplete="tel">
           </div>
           ${renderCustomFieldsHtml(c)}
           ${smsEditField(c.id, { rows: 8, label: (c.title || 'შაბლონი') + ' ტექსტი' })}
