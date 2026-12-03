@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v386</title>
+  <title>Cold Caller v387</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v386.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v386.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v387.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v387.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v386.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v387.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '386';
+    window.__CC_VER = '387';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2015,10 +2015,18 @@
       text-align: center;
     }
     .tpl-ed-dd-opts {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tpl-ed-opt-row {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin: 0 0 8px;
+      align-items: center;
+      gap: 8px;
+    }
+    .tpl-ed-opt-row .field-inp {
+      flex: 1;
+      min-width: 0;
     }
     .tpl-ed-dd-opts .field-inp {
       margin: 0;
@@ -3688,7 +3696,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v386</div>
+      <div class="ver" id="app-ver" title="განახლება">v387</div>
     </header>
 
     <div class="tabs">
@@ -3782,7 +3790,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v386</span>
+            <span id="settings-ver">v387</span>
           </div>
         </section>
       </div>
@@ -5775,7 +5783,11 @@ ${ALDAGI_DETAILS}`;
           const optPh = field.type === 'preset' ? 'მაგ: 5000$ ან 10%' : 'ოფცია';
           optsHtml = `<div class="tpl-ed-dd-opts" data-ed-opts="${escapeHtml(field.id)}">`;
           opts.forEach((opt, i) => {
-            optsHtml += `<input class="field-inp" type="text" data-ed-opt="${escapeHtml(field.id)}" data-ed-opt-i="${i}" value="${escapeHtml(opt)}" placeholder="${optPh}">`;
+            const canDel = opts.length > 1;
+            optsHtml += `<div class="tpl-ed-opt-row">
+              <input class="field-inp" type="text" data-ed-opt="${escapeHtml(field.id)}" data-ed-opt-i="${i}" value="${escapeHtml(opt)}" placeholder="${optPh}">
+              <button type="button" class="tpl-ed-ico-btn" data-ed-opt-del="${escapeHtml(field.id)}" data-ed-opt-i="${i}" ${canDel ? '' : 'disabled '}aria-label="ვარიანტის წაშლა">×</button>
+            </div>`;
           });
           optsHtml += `<button type="button" class="tpl-ed-add-main" style="margin:0" data-ed-opt-add="${escapeHtml(field.id)}">+ ვარიანტი</button></div>`;
         }
@@ -9429,6 +9441,25 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         e.preventDefault();
         if (!confirm('წავშალოთ ეს ველი?')) return;
         removeTplField(del.dataset.edDel);
+        return;
+      }
+      const delOpt = e.target.closest('[data-ed-opt-del]');
+      if (delOpt) {
+        e.preventDefault();
+        if (delOpt.disabled) return;
+        const fieldId = delOpt.dataset.edOptDel;
+        const idx = +delOpt.dataset.edOptI;
+        const draft = getTplDraft();
+        const field = draft.fields.find(f => f.id === fieldId);
+        if (!field) return;
+        const options = (field.options || []).slice();
+        if (options.length <= 1) {
+          showAppToast('ერთი ვარიანტი მაინც უნდა დარჩეს', 1400);
+          return;
+        }
+        options.splice(idx, 1);
+        field.options = options;
+        renderTplEditorFields();
         return;
       }
       const addOpt = e.target.closest('[data-ed-opt-add]');
