@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v417</title>
+  <title>Cold Caller v418</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v417.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v417.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v418.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v418.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v417.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v418.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '417';
+    window.__CC_VER = '418';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3716,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v417</div>
+      <div class="ver" id="app-ver" title="განახლება">v418</div>
     </header>
 
     <div class="tabs">
@@ -3835,7 +3835,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v417</span>
+            <span id="settings-ver">v418</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5045,7 +5045,7 @@ ${ALDAGI_DETAILS}`;
       { key: 'text', title: 'ტექსტი' },
       { key: 'number', title: 'რიცხვი' },
       { key: 'currency', title: 'თანხა' },
-      { key: 'dropdown', title: uiT('typeDropdown') },
+      { key: 'dropdown', title: 'ჩამოსაშლელი' },
       { key: 'preset', title: 'ღილაკები' },
       { key: 'checkbox', title: 'მონიშვნა' },
       { key: 'date', title: 'თარიღი' },
@@ -6901,12 +6901,20 @@ The main requirement is that the car is in a washed condition. It must be photog
         refreshing: 'Updating…'
       }
     };
-    function uiLang() { return uiLangState === 'en' ? 'en' : 'ka'; }
-    function msgLang() { return msgLangState === 'en' ? 'en' : 'ka'; }
+    function uiLang() {
+      try { return uiLangState === 'en' ? 'en' : 'ka'; } catch { return 'ka'; }
+    }
+    function msgLang() {
+      try { return msgLangState === 'en' ? 'en' : 'ka'; } catch { return 'ka'; }
+    }
     function isEn(_tpl) { return msgLang() === 'en'; }
     function uiT(key) {
-      const pack = UI_I18N[uiLang()] || UI_I18N.ka;
-      return (pack && pack[key]) || UI_I18N.ka[key] || key;
+      try {
+        const pack = (UI_I18N && (UI_I18N[uiLang()] || UI_I18N.ka)) || null;
+        if (pack && pack[key] != null) return pack[key];
+        if (UI_I18N && UI_I18N.ka && UI_I18N.ka[key] != null) return UI_I18N.ka[key];
+      } catch {}
+      return key;
     }
     function uiTf(key, vars) {
       let s = uiT(key);
