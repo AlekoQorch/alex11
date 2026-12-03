@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v383</title>
+  <title>Cold Caller v384</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v383.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v383.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v384.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v384.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v383.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v384.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '383';
+    window.__CC_VER = '384';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3688,7 +3688,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v383</div>
+      <div class="ver" id="app-ver" title="განახლება">v384</div>
     </header>
 
     <div class="tabs">
@@ -3782,7 +3782,7 @@
           <div class="settings-label">აპლიკაცია</div>
           <div class="settings-row">
             <span>ვერსია</span>
-            <span id="settings-ver">v383</span>
+            <span id="settings-ver">v384</span>
           </div>
         </section>
       </div>
@@ -4971,7 +4971,7 @@ ${ALDAGI_DETAILS}`;
       id: '', isNew: false, open: false, draft: null, step: 1,
       insertAtCursor: false, savedRange: null, namingFieldId: '',
       pendingField: null, pendingInsert: false
-    };
+    , fromBuiltin: false };
     const TPL_FIELD_TYPES = [
       { key: 'text', title: 'ტექსტი' },
       { key: 'number', title: 'რიცხვი' },
@@ -5865,26 +5865,51 @@ ${ALDAGI_DETAILS}`;
       }
       updateTplPreviewTextOnly();
     }
-    function openTplEditor(tplId, isNew) {
-      lockAllSmsEditing();
-      closeFieldPick();
-      clearFieldVals('__preview__');
-      tplEditorState.id = tplId;
-      tplEditorState.isNew = !!isNew;
-      tplEditorState.open = true;
-      if (isNew) {
-        tplEditorState.draft = emptyTplDraft();
-      } else {
-        const c = getCustomSms(tplId);
-        if (!c) return;
-        tplEditorState.draft = {
+    function builtinCatalogEntry(id) {
+      return BUILTIN_TPL_CATALOG.find(e => e.id === id) || null;
+    }
+    function draftFromExistingTpl(tplId) {
+      const c = getCustomSms(tplId);
+      if (c) {
+        return {
           title: c.title || '',
           description: c.description || '',
           text: getSmsEdit(tplId, 'ka') ?? '',
           fields: normalizeCustomFields(c.fields).map(f => ({ ...f, options: Array.isArray(f.options) ? f.options.slice() : f.options }))
         };
       }
-      if ($('tpl-ed-heading')) $('tpl-ed-heading').textContent = isNew ? 'შაბლონის დამატება' : 'შაბლონის რედაქტირება';
+      const b = builtinCatalogEntry(tplId);
+      if (!b) return null;
+      const saved = getSmsEdit(tplId, 'ka');
+      const text = (saved != null && String(saved).trim())
+        ? saved
+        : (defaultMsgForTpl(tplId, getPhone()) || '');
+      return {
+        title: b.title || '',
+        description: '',
+        text,
+        fields: []
+      };
+    }
+    function openTplEditor(tplId, isNew) {
+      lockAllSmsEditing();
+      closeFieldPick();
+      clearFieldVals('__preview__');
+      tplEditorState.id = tplId || '';
+      tplEditorState.isNew = !!isNew;
+      tplEditorState.open = true;
+      tplEditorState.fromBuiltin = false;
+      if (isNew) {
+        tplEditorState.draft = emptyTplDraft();
+      } else {
+        const draft = draftFromExistingTpl(tplId);
+        if (!draft) return;
+        tplEditorState.draft = draft;
+        tplEditorState.fromBuiltin = !isCustomSmsId(tplId) && !!builtinCatalogEntry(tplId);
+      }
+      if ($('tpl-ed-heading')) {
+        $('tpl-ed-heading').textContent = isNew ? 'შაბლონის დამატება' : 'შაბლონის რედაქტირება';
+      }
       if ($('tpl-ed-title')) {
         $('tpl-ed-title').value = getTplDraft().title || '';
         $('tpl-ed-title').readOnly = false;
@@ -5912,6 +5937,7 @@ ${ALDAGI_DETAILS}`;
       tplEditorState.open = false;
       tplEditorState.id = '';
       tplEditorState.isNew = false;
+      tplEditorState.fromBuiltin = false;
       tplEditorState.draft = null;
       tplEditorState.step = 1;
       const ed = $('tpl-editor');
@@ -5953,6 +5979,27 @@ ${ALDAGI_DETAILS}`;
         try { localStorage.setItem(SMS_EDITS_KEY, JSON.stringify(all)); } catch {}
         setInPicker(id, true);
         tplEditorState.id = id;
+      } else if (tplEditorState.fromBuiltin) {
+        // Keep built-in card UI; persist edited text. If fields were added, fork to custom.
+        if (fields.length) {
+          const srcBuiltin = id;
+          const pinned = isInPicker(srcBuiltin);
+          id = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          const list = loadCustomSms();
+          list.push({ id, title, description, fields });
+          saveCustomSms(list);
+          const all = loadSmsEdits();
+          all[id] = text;
+          all[id + '__en'] = '';
+          try { localStorage.setItem(SMS_EDITS_KEY, JSON.stringify(all)); } catch {}
+          deleteSmsTpl(srcBuiltin);
+          setInPicker(srcBuiltin, false);
+          setInPicker(id, pinned);
+          tplEditorState.id = id;
+        } else {
+          saveSmsEdit(id, text, 'ka');
+        }
+        tplEditorState.fromBuiltin = false;
       } else {
         const list = loadCustomSms();
         const item = list.find(x => x.id === id);
@@ -8970,15 +9017,8 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       if (openEdBtn) {
         e.preventDefault();
         const tid = openEdBtn.dataset.openTplEd;
-        if (isCustomSmsId(tid)) {
-          openTplEditor(tid, false);
-        } else {
-          const ta = document.querySelector(`textarea.sms-edit[data-tpl="${tid}"]`);
-          if (!ta) return;
-          const unlocking = ta.hasAttribute('readonly');
-          if (unlocking) lockAllSmsEditing(ta);
-          setSmsEditing(ta, unlocking, unlocking ? undefined : { toast: true });
-        }
+        if (!tid) return;
+        openTplEditor(tid, false);
         return;
       }
 
