@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v419</title>
+  <title>Cold Caller v420</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v419.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v419.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v420.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v420.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v419.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v420.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '419';
+    window.__CC_VER = '420';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3716,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v419</div>
+      <div class="ver" id="app-ver" title="განახლება">v420</div>
     </header>
 
     <div class="tabs">
@@ -3835,7 +3835,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v419</span>
+            <span id="settings-ver">v420</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4624,6 +4624,33 @@ ${ALDAGI_DETAILS}`;
     function looksGeorgian(text) {
       return /[\u10A0-\u10FF]/.test(String(text || ''));
     }
+    function isNumericOrSymbolOnly(text) {
+      return /^[\d\s$₾€£¥₽%.,\-+_/():]+$/.test(String(text || '').trim());
+    }
+    /** Any user string that may need EN translation (global, not only Georgian). */
+    function needsEnTranslation(text) {
+      const s = String(text || '').trim();
+      if (!s || isNumericOrSymbolOnly(s)) return false;
+      if (COMMON_KA_EN[s]) return true;
+      // Non-ASCII letters/scripts (ka, ru, ar, zh, accents, etc.)
+      if (/[^\u0000-\u007F]/.test(s)) return true;
+      // Latin ASCII words — Autodetect (es/fr/de without accents, etc.)
+      return /[A-Za-z]{2,}/.test(s);
+    }
+    function detectSourceLang(text) {
+      const s = String(text || '');
+      if (/[\u10A0-\u10FF]/.test(s)) return 'ka';
+      if (/[\u0400-\u04FF]/.test(s)) return 'ru';
+      if (/[\u0600-\u06FF]/.test(s)) return 'ar';
+      if (/[\u4E00-\u9FFF]/.test(s)) return 'zh-CN';
+      if (/[\u3040-\u30FF]/.test(s)) return 'ja';
+      if (/[\uAC00-\uD7AF]/.test(s)) return 'ko';
+      if (/[\u0E00-\u0E7F]/.test(s)) return 'th';
+      if (/[\u0590-\u05FF]/.test(s)) return 'he';
+      if (/[\u0900-\u097F]/.test(s)) return 'hi';
+      if (/[\u0370-\u03FF]/.test(s)) return 'el';
+      return 'Autodetect';
+    }
     function displayUserTextEn(text) {
       const s = String(text == null ? '' : text);
       if (!s) return s;
@@ -4659,7 +4686,7 @@ ${ALDAGI_DETAILS}`;
           if (Array.isArray(f.options)) f.options.forEach(o => { if (o != null) set.add(String(o)); });
         });
       });
-      return [...set].filter(looksGeorgian);
+      return [...set].filter(needsEnTranslation);
     }
     function loadCustomSms() {
       try {
@@ -4669,6 +4696,11 @@ ${ALDAGI_DETAILS}`;
     }
     function saveCustomSms(list) {
       try { localStorage.setItem(SMS_CUSTOM_KEY, JSON.stringify(list || [])); } catch {}
+      try {
+        if (typeof uiLang === 'function' && uiLang() === 'en') {
+          setTimeout(() => { try { ensureCustomTextsEn(true); } catch {} }, 0);
+        }
+      } catch {}
     }
     function loadHiddenSms() {
       try {
@@ -7108,9 +7140,10 @@ The main requirement is that the car is in a washed condition. It must be photog
       }
     }
     const customEnTranslateTimers = {};
-    async function translateKaToEn(text) {
+    async function translateToEn(text, fromLang) {
       const src = String(text || '');
       if (!src.trim()) return '';
+      if (COMMON_KA_EN[src]) return COMMON_KA_EN[src];
       const tokens = [];
       const masked = src.replace(/\{\{\s*[a-zA-Z0-9_]+\s*\}\}/g, m => {
         const i = tokens.length;
@@ -7126,33 +7159,45 @@ The main requirement is that the car is in a washed condition. It must be photog
         } else buf += part;
       });
       if (buf) chunks.push(buf);
+      const pairLang = fromLang || detectSourceLang(src);
       const outParts = [];
       for (const chunk of chunks) {
         if (!chunk.trim()) { outParts.push(chunk); continue; }
-        try {
-          const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunk) + '&langpair=ka|en';
-          const res = await fetch(url);
-          const data = await res.json();
-          let piece = (data && data.responseData && data.responseData.translatedText) || chunk;
-          // MyMemory sometimes returns the query echoed with ERROR
-          if (/MYMEMORY WARNING/i.test(piece)) piece = chunk;
-          outParts.push(piece);
-        } catch {
-          outParts.push(chunk);
+        let piece = chunk;
+        const pairs = [pairLang + '|en'];
+        if (pairLang !== 'Autodetect') pairs.push('Autodetect|en');
+        for (const pair of pairs) {
+          try {
+            const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(chunk) + '&langpair=' + encodeURIComponent(pair);
+            const res = await fetch(url);
+            const data = await res.json();
+            let got = (data && data.responseData && data.responseData.translatedText) || '';
+            if (/MYMEMORY WARNING/i.test(got)) got = '';
+            if (got && got.trim()) { piece = got; break; }
+          } catch {}
         }
+        outParts.push(piece);
       }
       let out = outParts.join('');
       out = out.replace(/\[\[T(\d+)\]\]/g, (_, i) => tokens[+i] || '');
       return out;
     }
+    function translateKaToEn(text) { return translateToEn(text, 'ka'); }
     let customTextsEnBusy = false;
     async function ensureCustomTextsEn(forceRender) {
       if (uiLang() !== 'en' && msgLang() !== 'en') return;
       if (customTextsEnBusy) return;
       const needed = collectCustomUserTexts();
-      if (!needed.length) return;
+      if (!needed.length) {
+        if (forceRender) {
+          try { renderSmsList(); } catch {}
+          try { fillBulkTplSelect(); } catch {}
+          try { if (typeof rebuildTplPickerButtons === 'function') rebuildTplPickerButtons(); } catch {}
+        }
+        return;
+      }
       const cache = loadCustomTextEnCache();
-      const missing = needed.filter(t => !COMMON_KA_EN[t] && !cache[t]);
+      const missing = needed.filter(t => !COMMON_KA_EN[t] && !Object.prototype.hasOwnProperty.call(cache, t));
       if (!missing.length) {
         if (forceRender) {
           try { renderSmsList(); } catch {}
@@ -7163,12 +7208,14 @@ The main requirement is that the car is in a washed condition. It must be photog
       }
       customTextsEnBusy = true;
       try {
+        if (missing.length) showAppToast(uiT('translatingEn'), 1200);
         for (const t of missing) {
           try {
-            const en = await translateKaToEn(t);
-            if (en && en !== t) cache[t] = en;
-            else if (COMMON_KA_EN[t]) cache[t] = COMMON_KA_EN[t];
-          } catch {}
+            const en = await translateToEn(t);
+            cache[t] = (en && String(en).trim()) ? String(en).trim() : t;
+          } catch {
+            cache[t] = t;
+          }
         }
         customTextEnCache = cache;
         saveCustomTextEnCache();
@@ -7177,6 +7224,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           try { fillBulkTplSelect(); } catch {}
           try { if (typeof rebuildTplPickerButtons === 'function') rebuildTplPickerButtons(); } catch {}
         }
+        if (missing.length) showAppToast(uiT('translatedEn'), 1400);
       } finally {
         customTextsEnBusy = false;
       }
@@ -7188,10 +7236,11 @@ The main requirement is that the car is in a washed condition. It must be photog
         const ka = getSmsEdit(tplId, 'ka');
         if (ka == null) return;
         if (msgLang() === 'en' || immediate) showAppToast(uiT('translatingEn'), 1200);
-        const en = await translateKaToEn(ka);
+        const en = await translateToEn(ka);
         const all = loadSmsEdits();
         all[tplId + '__en'] = en;
         try { localStorage.setItem(SMS_EDITS_KEY, JSON.stringify(all)); } catch {}
+        try { ensureCustomTextsEn(true); } catch {}
         if (msgLang() === 'en') refreshCustomPreview(tplId);
         if (msgLang() === 'en' || immediate) showAppToast(uiT('translatedEn'), 1400);
       };
