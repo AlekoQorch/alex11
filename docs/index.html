@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v421</title>
+  <title>Cold Caller v422</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v421.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v421.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v422.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v422.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v421.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v422.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '421';
+    window.__CC_VER = '422';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3716,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v421</div>
+      <div class="ver" id="app-ver" title="განახლება">v422</div>
     </header>
 
     <div class="tabs">
@@ -3835,7 +3835,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v421</span>
+            <span id="settings-ver">v422</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -9007,21 +9007,10 @@ The main requirement is that the car is in a washed condition. It must be photog
       const n = num != null ? num : getPhone();
       const entry = listCatalogTemplates().find(x => x.id === id);
       const ttl = title || entry?.label || entry?.title || uiT('send');
-      // Templates tab: use values already on the card — do not reopen fill modal
-      if (tplHasFillableFields(id)) {
-        const err = validateTplFill(id, draftFromCards(id));
-        if (err) {
-          showAppToast(err, 2000);
-          return;
-        }
-      }
+      // Templates tab: send as-is from the card — fields optional, no fill modal
       const msg = msgForTpl(id, n);
       if (!String(msg || '').trim()) {
         showAppToast(uiT('tplTextEmpty'), 1600);
-        return;
-      }
-      if (msgLooksIncomplete(msg)) {
-        showAppToast(uiT('fillTplFields'), 1800);
         return;
       }
       showSendConfirm(n, msg, type, ttl);
@@ -9354,20 +9343,9 @@ The main requirement is that the car is in a washed condition. It must be photog
         setStatus(uiT('enterNums'));
         return;
       }
-      if (tplHasFillableFields(tpl)) {
-        const err = validateTplFill(tpl, draftFromCards(tpl));
-        if (err) {
-          setStatus(uiTf('fillInTemplates', { err }));
-          return;
-        }
-      }
       const msg = msgForTpl(tpl, B.q[0]);
       if (!String(msg || '').trim()) {
         setStatus(uiT('tplTextEmpty'));
-        return;
-      }
-      if (msgLooksIncomplete(msg)) {
-        setStatus(uiT('fillTplFields'));
         return;
       }
       const done = B.q.filter(n => B.sent[normNum(n)]).length;
