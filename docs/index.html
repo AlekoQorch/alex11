@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v420</title>
+  <title>Cold Caller v421</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v420.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v420.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v421.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v421.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v420.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v421.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '420';
+    window.__CC_VER = '421';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -3716,7 +3716,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v420</div>
+      <div class="ver" id="app-ver" title="განახლება">v421</div>
     </header>
 
     <div class="tabs">
@@ -3835,7 +3835,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v420</span>
+            <span id="settings-ver">v421</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4914,9 +4914,9 @@ ${ALDAGI_DETAILS}`;
       const data = tplId
         ? ` data-custom-electric="${escapeHtml(tplId)}" data-field="${escapeHtml(fid)}"`
         : '';
-      const lab = label || 'ავტომობილის ტიპი';
-      const tit = title || 'ავტომობილი ელექტროა';
-      const hn = hint || 'დატენვაზე 20% · EV Power';
+      const lab = label || uiT('labelCarType');
+      const tit = title || uiT('labelElectric');
+      const hn = hint || uiT('labelElectricHint');
       const hintHtml = hn
         ? `<span class="offer-check-hint">${escapeHtml(hn)}</span>`
         : '';
@@ -6456,6 +6456,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         tabBulk: 'მასობრივი',
         tabHistory: 'ისტორია',
         statusIdle: 'ჩასვი ნომრები და დააჭირე დაწყებას',
+        send: 'გაგზავნა',
         clear: 'გასუფთავება',
         paste: 'ჩასმა',
         numbersWord: 'ნომერი',
@@ -6477,6 +6478,13 @@ The main requirement is that the car is in a washed condition. It must be photog
         copy: 'კოპირება',
         pickLimit: 'აირჩიე ლიმიტი',
         needProperty: 'ჯერ ჩაწერე ქონების ლიმიტი',
+        needCarValue: 'შეიყვანე ავტომობილის ღირებულება',
+        needThird: 'აირჩიე მესამე პირის ლიმიტი',
+        needHealth: 'აირჩიე ჯანმრთელობის ლიმიტი',
+        needPropertyLimit: 'შეიყვანე ქონების ლიმიტი',
+        needContents: 'აირჩიე რემონტის/ავეჯის ლიმიტი',
+        needLang: 'აირჩიე ენა',
+        fillFieldNamed: 'შეავსე: {name}',
         confirmClrHist: 'წავშალოთ ზარების ისტორია?',
         confirmClrNums: 'წავშალოთ დარეკვის ნომრები?',
         confirmClrBulk: 'წავშალოთ მასობრივი ნომრები?',
@@ -6527,7 +6535,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         labelHealth: 'მძღოლისა და მგზავრების ჯანმრთელობა',
         labelCarType: 'ავტომობილის ტიპი',
         labelElectric: 'ავტომობილი ელექტროა',
-        labelElectricHint: 'დატენვაზე 20% · EV Power',
+        labelElectricHint: 'დატენვაზე 20%',
         labelHomeProperty: 'ქონების, რემონტის/ავეჯის/ტექნიკის ლიმიტი ($)',
         labelHomeContents: 'რემონტის/ავეჯის/ტექნიკის ლიმიტი',
         labelHomeThird: 'მესამე პირის ლიმიტი',
@@ -6746,6 +6754,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         tabBulk: 'Bulk',
         tabHistory: 'History',
         statusIdle: 'Paste numbers and tap Start',
+        send: 'Send',
         clear: 'Clear',
         paste: 'Paste',
         numbersWord: 'numbers',
@@ -6767,6 +6776,13 @@ The main requirement is that the car is in a washed condition. It must be photog
         copy: 'Copy',
         pickLimit: 'Pick a limit',
         needProperty: 'Enter property limit first',
+        needCarValue: 'Enter vehicle value',
+        needThird: 'Choose third-party limit',
+        needHealth: 'Choose health limit',
+        needPropertyLimit: 'Enter property limit',
+        needContents: 'Choose contents limit',
+        needLang: 'Choose a language',
+        fillFieldNamed: 'Fill in: {name}',
         confirmClrHist: 'Clear call history?',
         confirmClrNums: 'Clear dial numbers?',
         confirmClrBulk: 'Clear bulk numbers?',
@@ -7074,6 +7090,11 @@ The main requirement is that the car is in a washed condition. It must be photog
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
         const k = el.getAttribute('data-i18n-placeholder');
         if (k) el.setAttribute('placeholder', uiT(k));
+      });
+      // dial/bulk rows may predate data-i18n-placeholder
+      document.querySelectorAll('.num-inp').forEach(el => {
+        el.setAttribute('placeholder', uiT('numberWord'));
+        el.setAttribute('data-i18n-placeholder', 'numberWord');
       });
       document.querySelectorAll('[data-i18n-data-placeholder]').forEach(el => {
         const k = el.getAttribute('data-i18n-data-placeholder');
@@ -7597,7 +7618,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const row = document.createElement('div');
       row.className = 'num-row';
       const id = `ccn-${stamp}-${i}`;
-      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${uiT('numberWord')}"><span class="num-mark"></span><span class="num-row-actions"><button type="button" class="row-sms" data-row-send="sms">${channelLabel('sms', 'SMS')}</button>${chatDropdownHtml(true)}</span>`;
+      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${uiT('numberWord')}" data-i18n-placeholder="numberWord"><span class="num-mark"></span><span class="num-row-actions"><button type="button" class="row-sms" data-row-send="sms">${channelLabel('sms', 'SMS')}</button>${chatDropdownHtml(true)}</span>`;
       return row;
     }
 
@@ -8539,9 +8560,9 @@ The main requirement is that the car is in a washed condition. It must be photog
         return `
           <span class="field-label">${uiT('secLanguage')}</span>
           <div class="lim-pick" data-fill-pick="introLang">
-            <button type="button" data-fill-k="introLang" data-val="ka" class="${cur === 'ka' ? 'on' : ''}">ქართული</button>
-            <button type="button" data-fill-k="introLang" data-val="en" class="${cur === 'en' ? 'on' : ''}">ინგლისური</button>
-            <button type="button" data-fill-k="introLang" data-val="both" class="${cur === 'both' ? 'on' : ''}">ორივე</button>
+            <button type="button" data-fill-k="introLang" data-val="ka" class="${cur === 'ka' ? 'on' : ''}">${uiT('langKa')}</button>
+            <button type="button" data-fill-k="introLang" data-val="en" class="${cur === 'en' ? 'on' : ''}">${uiT('langEn')}</button>
+            <button type="button" data-fill-k="introLang" data-val="both" class="${cur === 'both' ? 'on' : ''}">${uiT('langBoth')}</button>
           </div>
         `;
       }
@@ -8602,7 +8623,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         pendingFill.draft.contents = '';
       }
       if (!contentOpts.length) {
-        wrap.innerHTML = `<div class="lim-pick-hint">ჯერ შეიყვანე ქონების ლიმიტი</div>`;
+        wrap.innerHTML = `<div class="lim-pick-hint">${uiT('needProperty')}</div>`;
         return;
       }
       wrap.innerHTML = limPickHtml('homeContents', contentOpts, pendingFill.draft.contents);
@@ -8780,19 +8801,19 @@ The main requirement is that the car is in a washed condition. It must be photog
 
     function validateTplFill(id, draft) {
       if (id === 'aldagi') {
-        if (!String(draft.car || '').trim()) return 'შეიყვანე ავტომობილის ღირებულება';
-        if (!draft.third) return 'აირჩიე მესამე პირის ლიმიტი';
-        if (!draft.health) return 'აირჩიე ჯანმრთელობის ლიმიტი';
+        if (!String(draft.car || '').trim()) return uiT('needCarValue');
+        if (!draft.third) return uiT('needThird');
+        if (!draft.health) return uiT('needHealth');
         return '';
       }
       if (id === 'home') {
-        if (!String(draft.property || '').trim()) return 'შეიყვანე ქონების ლიმიტი';
-        if (!String(draft.contents || '').trim()) return 'აირჩიე რემონტის/ავეჯის ლიმიტი';
-        if (!String(draft.third || '').trim()) return 'აირჩიე მესამე პირის ლიმიტი';
+        if (!String(draft.property || '').trim()) return uiT('needPropertyLimit');
+        if (!String(draft.contents || '').trim()) return uiT('needContents');
+        if (!String(draft.third || '').trim()) return uiT('needThird');
         return '';
       }
       if (id === 'intro') {
-        if (!draft.introLang) return 'აირჩიე ენა';
+        if (!draft.introLang) return uiT('needLang');
         return '';
       }
       if (isCustomSmsId(id)) {
@@ -8800,7 +8821,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         const fields = normalizeCustomFields(c?.fields);
         for (const f of fields) {
           if (f.type === 'checkbox' || f.type === 'toggle' || f.type === 'electric') continue;
-          if (!String(draft[f.id] || '').trim()) return `შეავსე: ${f.label || f.id}`;
+          if (!String(draft[f.id] || '').trim()) return uiTf('fillFieldNamed', { name: displayUserText(f.label || f.id) });
         }
         return '';
       }
@@ -8825,7 +8846,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       else if (id === 'intro') msg = introMsg(draft.introLang || 'ka');
       else msg = msgForTpl(id, num);
       if (!String(msg || '').trim()) {
-        showTplFillErr('შაბლონის ტექსტი ცარიელია');
+        showTplFillErr(uiT('tplTextEmpty'));
         return;
       }
       hideTplFill();
@@ -8845,7 +8866,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const id = normalizeTplId(tpl);
       const entry = listCatalogTemplates().find(x => x.id === id);
       if (!entry) return;
-      const title = entry.label || entry.title || 'ᲒᲐᲒᲖᲐᲕᲜᲐ';
+      const title = entry.label || entry.title || uiT('send');
       if (tplHasFillableFields(id)) {
         showTplFill(id, title);
         return;
@@ -8863,7 +8884,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       pendingSend.num = num ? tel(num) : '';
       pendingSend.msg = msg;
       pendingSend.type = type;
-      $('send-title').textContent = title || 'ᲒᲐᲒᲖᲐᲕᲜᲐ';
+      $('send-title').textContent = title || uiT('send');
       const numEl = $('send-num');
       if (num) {
         numEl.textContent = formatPhoneDisplay(num);
@@ -8985,12 +9006,14 @@ The main requirement is that the car is in a washed condition. It must be photog
       const id = normalizeTplId(tpl);
       const n = num != null ? num : getPhone();
       const entry = listCatalogTemplates().find(x => x.id === id);
-      const ttl = title || entry?.label || entry?.title || 'ᲒᲐᲒᲖᲐᲕᲜᲐ';
+      const ttl = title || entry?.label || entry?.title || uiT('send');
+      // Templates tab: use values already on the card — do not reopen fill modal
       if (tplHasFillableFields(id)) {
-        pendingTpl.num = tel(n || '');
-        pendingTpl.type = normalizeChannel(type);
-        showTplFill(id, ttl);
-        return;
+        const err = validateTplFill(id, draftFromCards(id));
+        if (err) {
+          showAppToast(err, 2000);
+          return;
+        }
       }
       const msg = msgForTpl(id, n);
       if (!String(msg || '').trim()) {
@@ -9008,7 +9031,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const card = btn.closest('.sms-card');
       const title = card?.querySelector('h3')?.textContent
         || card?.querySelector('[data-custom-title]')?.value
-        || 'გაგზავნა';
+        || uiT('send');
       const n = getPhone();
       const action = btn.dataset.send;
       const tpl = action?.replace(/-sms$/, '') || card?.dataset.id;
@@ -9016,7 +9039,7 @@ The main requirement is that the car is in a washed condition. It must be photog
     }
 
     function openChatFromMenu(chat, tpl, title) {
-      beginSendTpl(tpl, chat, title || 'ᲒᲐᲒᲖᲐᲕᲜᲐ', getPhone());
+      beginSendTpl(tpl, chat, title || uiT('send'), getPhone());
     }
 
     function showAfterCall(n) {
@@ -9124,7 +9147,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const row = document.createElement('div');
       row.className = 'num-row';
       const id = `bcn-${stamp}-${i}`;
-      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${uiT('numberWord')}"><span class="num-mark"></span>`;
+      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${uiT('numberWord')}" data-i18n-placeholder="numberWord"><span class="num-mark"></span>`;
       return row;
     }
     function renderBulkNumRows(count, focusIdx) {
