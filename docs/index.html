@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v424</title>
+  <title>Cold Caller v425</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v424.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v424.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v425.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v425.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v424.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v425.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '424';
+    window.__CC_VER = '425';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1595,13 +1595,13 @@
       font-weight: 400;
     }
     .tpl-field-place {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      z-index: 7;
+      z-index: 10040;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: max(10px, env(safe-area-inset-top, 0px)) 12px max(10px, env(safe-area-inset-bottom, 0px));
+      padding: 10px 12px;
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
@@ -1653,7 +1653,7 @@
     .tpl-field-place-box .tpl-ed-textarea,
     #tpl-place-text {
       flex: 1 1 auto;
-      min-height: 120px;
+      min-height: 72px;
       max-height: none;
       height: 100%;
       margin-top: 0;
@@ -1668,8 +1668,10 @@
       gap: 8px;
       margin-top: 10px;
       flex: 0 0 auto;
-      padding-top: 2px;
+      padding-top: 8px;
       background: var(--elevated);
+      border-top: 1px solid var(--border);
+      z-index: 2;
     }
     .tpl-field-place-actions button {
       flex: 1;
@@ -3788,7 +3790,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v424</div>
+      <div class="ver" id="app-ver" title="განახლება">v425</div>
     </header>
 
     <div class="tabs">
@@ -3907,7 +3909,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v424</span>
+            <span id="settings-ver">v425</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5558,6 +5560,57 @@ ${ALDAGI_DETAILS}`;
       renderTplTokenBar();
       showAppToast(uiTf('fieldAddedNamed', { name: field.label || field.id }), 1600);
     }
+    function syncTplPlaceToKeyboard() {
+      const overlay = $('tpl-field-place');
+      if (!overlay || overlay.classList.contains('hide')) return;
+      const vv = window.visualViewport;
+      const box = overlay.querySelector('.tpl-field-place-box');
+      if (!vv) {
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.right = '0';
+        overlay.style.bottom = '0';
+        overlay.style.height = '';
+        overlay.style.width = '';
+        if (box) box.style.maxHeight = '';
+        return;
+      }
+      // Fit overlay to the visible viewport so Insert stays above the keyboard
+      const top = Math.max(0, vv.offsetTop || 0);
+      const height = Math.max(180, vv.height || window.innerHeight || 0);
+      overlay.style.top = top + 'px';
+      overlay.style.left = (vv.offsetLeft || 0) + 'px';
+      overlay.style.width = (vv.width || window.innerWidth) + 'px';
+      overlay.style.height = height + 'px';
+      overlay.style.bottom = 'auto';
+      overlay.style.right = 'auto';
+      if (box) {
+        const pad = 20;
+        box.style.maxHeight = Math.max(160, height - pad) + 'px';
+      }
+    }
+    function bindTplPlaceKeyboard() {
+      if (window.__ccTplPlaceKbBound) return;
+      window.__ccTplPlaceKbBound = true;
+      const sync = () => syncTplPlaceToKeyboard();
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', sync);
+        window.visualViewport.addEventListener('scroll', sync);
+      }
+      window.addEventListener('resize', sync);
+    }
+    function clearTplPlaceKeyboardLayout() {
+      const overlay = $('tpl-field-place');
+      if (!overlay) return;
+      overlay.style.top = '';
+      overlay.style.left = '';
+      overlay.style.right = '';
+      overlay.style.bottom = '';
+      overlay.style.height = '';
+      overlay.style.width = '';
+      const box = overlay.querySelector('.tpl-field-place-box');
+      if (box) box.style.maxHeight = '';
+    }
     function openTplFieldPlace() {
       const box = $('tpl-field-place');
       const place = $('tpl-place-text');
@@ -5572,9 +5625,12 @@ ${ALDAGI_DETAILS}`;
       if (hint) {
         hint.textContent = pending && pending.type === 'checkbox' ? uiT('markToggleText') : uiT('whereInsertHint');
       }
+      bindTplPlaceKeyboard();
       box.classList.remove('hide');
       box.setAttribute('aria-hidden', 'false');
+      syncTplPlaceToKeyboard();
       setTimeout(() => {
+        syncTplPlaceToKeyboard();
         place.focus();
         place.scrollTop = 0;
         try {
@@ -5586,15 +5642,16 @@ ${ALDAGI_DETAILS}`;
           sel.addRange(range);
           tplEditorState.savedRange = range.cloneRange();
         } catch (_) {}
-        // Keep Insert button visible after keyboard/layout
-        try { $('tpl-field-place-ok')?.scrollIntoView({ block: 'nearest' }); } catch {}
+        syncTplPlaceToKeyboard();
       }, 40);
+      setTimeout(syncTplPlaceToKeyboard, 320);
     }
     function closeTplFieldPlace() {
       const box = $('tpl-field-place');
       if (!box) return;
       box.classList.add('hide');
       box.setAttribute('aria-hidden', 'true');
+      clearTplPlaceKeyboardLayout();
     }
     function cancelTplFieldPlace() {
       closeTplFieldPlace();
