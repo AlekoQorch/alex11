@@ -9,8 +9,8 @@
   "orientation": "portrait",
   "lang": "ka",
   "icons": [
-    { "src": "icons/apple-touch-icon-v422.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-192-v422.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512-v422.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "icons/apple-touch-icon-v423.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192-v423.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-v423.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
