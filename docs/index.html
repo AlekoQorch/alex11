@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v423</title>
+  <title>Cold Caller v424</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v423.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v423.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v424.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v424.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v423.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v424.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '423';
+    window.__CC_VER = '424';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1496,7 +1496,16 @@
     }
     .tpl-field-swap-box {
       width: min(100%, 420px);
-      max-height: 90%;
+      max-height: min(92dvh, 92vh);
+      max-height: min(92svh, 92vh);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .tpl-field-swap-box .tpl-swap-picker {
+      flex: 1 1 auto;
+      min-height: 120px;
+      max-height: none;
       overflow: auto;
     }
     .tpl-field-swap-box .tpl-ed-hint {
@@ -1590,23 +1599,28 @@
       inset: 0;
       z-index: 7;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: max(10px, env(safe-area-inset-top, 0px)) 12px max(10px, env(safe-area-inset-bottom, 0px));
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
+      box-sizing: border-box;
     }
     .tpl-field-place.hide { display: none; }
     .tpl-field-place-box {
       width: min(100%, 420px);
-      max-height: 85%;
-      overflow: auto;
-      padding: 16px 14px 14px;
+      max-height: min(92dvh, 92vh);
+      max-height: min(92svh, 92vh);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 14px 14px 12px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--elevated);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-sizing: border-box;
     }
     .tpl-field-place-head {
       display: flex;
@@ -1614,6 +1628,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 8px;
+      flex: 0 0 auto;
     }
     .tpl-field-place-title {
       flex: 1;
@@ -1624,14 +1639,37 @@
       color: var(--text);
       padding-top: 2px;
     }
-    .tpl-field-place-box .tpl-ed-textarea {
-      min-height: 160px;
+    .tpl-field-place-box > .tpl-ed-hint {
+      flex: 0 0 auto;
+    }
+    .tpl-field-place-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
       margin-top: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .tpl-field-place-box .tpl-ed-textarea,
+    #tpl-place-text {
+      flex: 1 1 auto;
+      min-height: 120px;
+      max-height: none;
+      height: 100%;
+      margin-top: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      font-size: 15px;
+      line-height: 1.45;
+      resize: none;
     }
     .tpl-field-place-actions {
       display: flex;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
+      flex: 0 0 auto;
+      padding-top: 2px;
+      background: var(--elevated);
     }
     .tpl-field-place-actions button {
       flex: 1;
@@ -3750,7 +3788,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v423</div>
+      <div class="ver" id="app-ver" title="განახლება">v424</div>
     </header>
 
     <div class="tabs">
@@ -3869,7 +3907,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v423</span>
+            <span id="settings-ver">v424</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4108,7 +4146,9 @@
           <button type="button" class="tpl-field-name-x" id="tpl-field-place-x" aria-label="დახურვა">×</button>
         </div>
         <p class="tpl-ed-hint" style="margin:0" data-i18n="whereInsertHint">კურსორი დააყენე იმ ადგილას, სადაც ველი გინდა — შემდეგ დააჭირე ჩასმას.</p>
-        <div id="tpl-place-text" class="tpl-ed-textarea" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="ტექსტი ჯერ ცარიელია" aria-label="ტექსტი ჩასმისთვის"></div>
+        <div class="tpl-field-place-scroll">
+          <div id="tpl-place-text" class="tpl-ed-textarea" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="ტექსტი ჯერ ცარიელია" aria-label="ტექსტი ჩასმისთვის"></div>
+        </div>
         <div class="tpl-field-place-actions">
           <button type="button" id="tpl-field-place-ok" class="ok" data-i18n="insertHere">ჩასმა ამ ადგილას</button>
         </div>
@@ -5527,6 +5567,7 @@ ${ALDAGI_DETAILS}`;
       // ძირითადი ტექსტიდან სინქი
       if ($('tpl-ed-text')) draft.text = serializeTplRichText($('tpl-ed-text')) || draft.text;
       loadTplRichText(draft.text || '', place);
+      place.scrollTop = 0;
       const hint = box.querySelector('.tpl-ed-hint');
       if (hint) {
         hint.textContent = pending && pending.type === 'checkbox' ? uiT('markToggleText') : uiT('whereInsertHint');
@@ -5535,15 +5576,18 @@ ${ALDAGI_DETAILS}`;
       box.setAttribute('aria-hidden', 'false');
       setTimeout(() => {
         place.focus();
+        place.scrollTop = 0;
         try {
           const range = document.createRange();
           range.selectNodeContents(place);
-          range.collapse(false);
+          range.collapse(true);
           const sel = window.getSelection();
           sel.removeAllRanges();
           sel.addRange(range);
           tplEditorState.savedRange = range.cloneRange();
         } catch (_) {}
+        // Keep Insert button visible after keyboard/layout
+        try { $('tpl-field-place-ok')?.scrollIntoView({ block: 'nearest' }); } catch {}
       }, 40);
     }
     function closeTplFieldPlace() {
@@ -6168,10 +6212,18 @@ ${ALDAGI_DETAILS}`;
     function draftFromExistingTpl(tplId) {
       const c = getCustomSms(tplId);
       if (c) {
+        const savedKa = getSmsEdit(tplId, 'ka');
+        // Prefer structured template text (keeps {{field}} chips), fall back to SMS edit
+        const structured = (c.text != null && String(c.text).trim() !== '') ? String(c.text) : '';
+        const fromEdit = savedKa != null ? String(savedKa) : '';
+        const text = structured
+          || (/\{\{[a-zA-Z0-9_]+\}\}/.test(fromEdit) ? fromEdit : '')
+          || fromEdit
+          || '';
         return {
           title: c.title || '',
           description: c.description || '',
-          text: getSmsEdit(tplId, 'ka') ?? '',
+          text,
           fields: normalizeCustomFields(c.fields).map(f => ({ ...f, options: Array.isArray(f.options) ? f.options.slice() : f.options }))
         };
       }
@@ -6265,7 +6317,7 @@ ${ALDAGI_DETAILS}`;
       if (tplEditorState.isNew) {
         id = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const list = loadCustomSms();
-        list.push({ id, title, description, fields });
+        list.push({ id, title, description, fields, text });
         saveCustomSms(list);
         const all = loadSmsEdits();
         all[id] = text;
@@ -6281,7 +6333,7 @@ ${ALDAGI_DETAILS}`;
           const pinned = isInPicker(srcBuiltin);
           id = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
           const list = loadCustomSms();
-          list.push({ id, title, description, fields });
+          list.push({ id, title, description, fields, text });
           saveCustomSms(list);
           const all = loadSmsEdits();
           all[id] = text;
@@ -6302,6 +6354,7 @@ ${ALDAGI_DETAILS}`;
           item.title = title;
           item.description = description;
           item.fields = fields;
+          item.text = text;
           saveCustomSms(list);
         } else {
           updateCustomSmsFields(id, fields);
@@ -10964,6 +11017,22 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       function settle() {
         measure();
         clearTimeout(t);
+        t = setTimeout(measure, 180);
+      }
+      window.addEventListener('resize', settle);
+      window.addEventListener('orientationchange', settle);
+      window.addEventListener('pageshow', settle);
+      if (window.ResizeObserver) {
+        try { new ResizeObserver(measure).observe(bar); } catch (_) {}
+      }
+      settle();
+    })();
+
+  </script>
+  <div id="sms-saved-toast" class="sms-saved-toast" role="status" aria-live="polite">Saved</div>
+</body>
+</html>
+      clearTimeout(t);
         t = setTimeout(measure, 180);
       }
       window.addEventListener('resize', settle);
