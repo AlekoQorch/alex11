@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v430</title>
+  <title>Cold Caller v431</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v430.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v430.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v431.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v431.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v430.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v431.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '430';
+    window.__CC_VER = '431';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -422,7 +422,7 @@
       box-sizing: border-box;
     }
     /* Single-line inputs: fixed height keeps iOS caret centered on the glyphs */
-    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not(.num-inp) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not(.num-inp):not(.sms-to) {
       height: 48px;
       min-height: 48px;
       padding-top: 0;
@@ -460,9 +460,18 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      overflow: hidden;
+      overflow: visible;
       margin-bottom: 16px;
       box-shadow: var(--card-shadow);
+    }
+    .num-list .num-row:first-child {
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+    }
+    .num-list .num-row:last-child {
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      border-bottom: none;
     }
     .num-row {
       display: flex;
@@ -809,7 +818,7 @@
       background: transparent;
       font-size: 12px;
       font-weight: 500;
-      line-height: 1.2;
+      line-height: 1.2 !important;
       color: var(--muted-2);
       font-family: ui-monospace, "SF Mono", "Menlo", "Cascadia Mono", "Roboto Mono", monospace;
       font-variant-numeric: tabular-nums;
@@ -818,11 +827,15 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      padding: 0;
-      margin: 2px 0 0;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 0 !important;
+      margin: 2px 0 0 !important;
       outline: none;
       -webkit-appearance: none;
       appearance: none;
+      caret-color: var(--blue);
     }
     .sms-to::placeholder {
       color: var(--muted-3);
@@ -965,9 +978,9 @@
     .sms-saved-toast {
       position: fixed;
       left: 50%;
-      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(var(--bar, 80px) + 16px + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%) translateY(12px);
-      z-index: 120;
+      z-index: 10050;
       padding: 10px 16px;
       border-radius: 999px;
       border: 1px solid rgba(31, 170, 82, 0.45);
@@ -1240,20 +1253,63 @@
       margin: 10px 0 6px;
     }
     #field-modal .box input,
-    #field-modal .box select,
-    #field-modal .box textarea {
+    #field-modal .box select {
       width: 100%;
       box-sizing: border-box;
-      padding: 11px 12px;
+      height: 48px;
+      min-height: 48px;
+      padding: 0 12px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--input-bg);
       color: var(--text);
       font-size: 15px;
       font-family: inherit;
+      line-height: 48px;
+      caret-color: var(--blue);
     }
-    #field-modal .box textarea { min-height: 88px; resize: vertical; }
-    #field-modal .box .go { margin-top: 14px; }
+    #field-modal .box select { line-height: normal; }
+    #field-modal .box textarea {
+      width: 100%;
+      box-sizing: border-box;
+      height: auto;
+      min-height: 88px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+      line-height: 1.45;
+      resize: vertical;
+      caret-color: var(--text);
+    }
+    #field-modal .box {
+      max-width: 340px;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      text-align: left;
+      min-height: 0;
+    }
+    #field-modal .box .lbl { text-align: center; flex: 0 0 auto; }
+    #field-modal .field-modal-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      margin: 4px 0 0;
+    }
+    #field-modal .field-modal-actions {
+      flex: 0 0 auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    #field-modal .box .go { margin-top: 8px; }
     #field-modal { z-index: 10020; }
 
     #tpl-editor {
@@ -1264,6 +1320,9 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--text);
+      box-sizing: border-box;
+      overflow: hidden;
+      min-height: 0;
     }
     #tpl-editor.hide { display: none !important; }
     .tpl-ed-head {
@@ -1463,20 +1522,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: max(12px, env(safe-area-inset-top, 0px))
+               max(14px, env(safe-area-inset-right, 0px))
+               max(12px, env(safe-area-inset-bottom, 0px))
+               max(14px, env(safe-area-inset-left, 0px));
       background: var(--overlay);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .tpl-field-name.hide { display: none; }
     .tpl-field-name-box {
       position: relative;
       width: min(100%, 340px);
+      max-width: 100%;
+      max-height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       padding: 18px 16px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--elevated);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-sizing: border-box;
     }
     .tpl-field-name-head {
       display: flex;
@@ -1484,6 +1555,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 10px;
+      flex: 0 0 auto;
     }
     .tpl-field-name-title {
       flex: 1;
@@ -1511,8 +1583,12 @@
     .tpl-field-name-x:active {
       background: var(--ghost-btn-2);
     }
-    .tpl-field-name-box .tpl-ed-inp { margin: 0 0 12px; }
+    .tpl-field-name-box .tpl-ed-inp {
+      flex: 0 0 auto;
+      margin: 0 0 12px;
+    }
     .tpl-field-name-actions {
+      flex: 0 0 auto;
       display: flex;
       gap: 8px;
     }
@@ -1540,12 +1616,19 @@
       flex-direction: column;
       min-height: 0;
     }
-    .tpl-field-swap-box .tpl-swap-picker {
+    .tpl-field-swap-box .tpl-swap-scroll {
       flex: 1 1 auto;
       min-height: 0;
-      max-height: none;
-      overflow: auto;
+      overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      margin-top: 4px;
+    }
+    .tpl-field-swap-box .tpl-swap-picker {
+      flex: none;
+      min-height: 120px;
+      max-height: none;
+      overflow: visible;
     }
     .tpl-field-swap-box .tpl-ed-hint {
       margin: 0 0 10px;
@@ -1869,18 +1952,23 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: max(14px, env(safe-area-inset-top, 0px)) 16px calc(14px + env(safe-area-inset-bottom, 0px));
       background: var(--sheet-overlay);
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
       width: min(420px, 100%);
-      max-height: 80%;
+      max-height: 100%;
+      min-height: 0;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 14px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--elevated);
+      box-sizing: border-box;
     }
     .tpl-field-pick-title {
       margin: 0 0 10px;
@@ -2141,17 +2229,20 @@
     }
     .tpl-ed-sms-card .lim-pick button.tpl-ed-lim-btn input {
       width: 100%;
-      height: 100%;
+      height: 100% !important;
+      min-height: 0 !important;
       box-sizing: border-box;
-      margin: 0;
-      padding: 8px 4px;
+      margin: 0 !important;
+      padding: 8px 4px !important;
       border: 0;
       background: transparent;
       color: var(--dim);
       font-size: 13px;
       font-family: inherit;
+      line-height: normal !important;
       text-align: center;
       outline: none;
+      caret-color: var(--blue);
     }
     .tpl-ed-sms-card .lim-pick button.tpl-ed-lim-btn input:focus {
       color: var(--text);
@@ -2228,12 +2319,15 @@
       display: flex;
       align-items: flex-end;
       background: var(--sheet-overlay);
-      padding: 14px;
-      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      padding: max(14px, env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
       width: 100%;
+      max-height: 100%;
+      min-height: 0;
       padding: 14px;
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -2241,6 +2335,9 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
     }
     .tpl-field-pick-title {
       font-size: 14px;
@@ -2512,6 +2609,7 @@
       left: 0;
       right: 0;
       top: calc(100% + 6px);
+      bottom: auto;
       z-index: 90;
       width: 100%;
       min-width: 0;
@@ -2523,10 +2621,15 @@
       overflow: hidden;
       box-shadow: var(--menu-shadow);
     }
+    .chat-dd-menu.drop-up {
+      top: auto;
+      bottom: calc(100% + 6px);
+    }
     .chat-dd-menu::before {
       content: "";
       position: absolute;
       top: -5px;
+      bottom: auto;
       left: 18px;
       right: auto;
       width: 10px;
@@ -2535,6 +2638,14 @@
       border-left: 1px solid var(--border);
       border-top: 1px solid var(--border);
       transform: rotate(45deg);
+    }
+    .chat-dd-menu.drop-up::before {
+      top: auto;
+      bottom: -5px;
+      border-left: none;
+      border-top: none;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
     .chat-dd-menu.hide { display: none !important; }
     .sms-card .chat-dd-menu button,
@@ -2956,17 +3067,30 @@
     .overlay {
       position: fixed; inset: 0;
       background: var(--overlay);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px; z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(12px, env(safe-area-inset-top, 0px))
+               max(16px, env(safe-area-inset-right, 0px))
+               max(12px, env(safe-area-inset-bottom, 0px))
+               max(16px, env(safe-area-inset-left, 0px));
+      z-index: 10000;
+      box-sizing: border-box;
+      overflow: hidden;
     }
     .box {
       background: var(--surface);
       border-radius: 14px;
       padding: 22px 18px;
       width: 100%; max-width: 300px;
+      max-height: 100%;
       text-align: center;
       border: 1px solid var(--border);
       box-shadow: var(--card-shadow);
+      box-sizing: border-box;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 0;
     }
     .box .lbl { font-size: 13px; color: var(--dim); }
     .box .num { font-size: 21px; font-weight: 700; margin: 8px 0 18px; }
@@ -3007,18 +3131,41 @@
     
     .box.tpl-fill {
       max-width: 340px;
-      max-height: 82vh;
-      overflow-y: auto;
+      max-height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       text-align: left;
+      min-height: 0;
+      padding-bottom: 14px;
+    }
+    .box.tpl-fill .tpl-fill-head {
+      flex: 0 0 auto;
     }
     .box.tpl-fill .num {
       text-align: center;
       font-size: 16px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin: 4px 0 14px;
+      margin: 4px 0 10px;
     }
     .box.tpl-fill .lbl { text-align: center; }
+    .tpl-fill-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      margin: 0 0 8px;
+    }
+    .tpl-fill-actions {
+      flex: 0 0 auto;
+      padding-top: 4px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .tpl-fill-actions .go { margin-top: 8px; }
+    .tpl-fill-actions .skip { margin-top: 8px; }
     .tpl-fill-fields .field-label { margin-top: 10px; }
     .tpl-fill-fields .field-label:first-child { margin-top: 0; }
     .tpl-fill-fields .field-inp { width: 100%; }
@@ -3060,9 +3207,28 @@
     .tpl-fill-err.on { display: block; }
     .box.tpl-picker {
       max-width: 320px;
-      max-height: 80vh;
-      overflow-y: auto;
+      max-height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       text-align: left;
+      min-height: 0;
+    }
+    .box.tpl-picker .tpl-picker-head,
+    .box.tpl-picker > .num,
+    .box.tpl-picker > .channel,
+    .box.tpl-picker > .tpl-picker-edit,
+    .box.tpl-picker > .tpl-picker-add,
+    .box.tpl-picker > .skip {
+      flex: 0 0 auto;
+    }
+    .box.tpl-picker #tpl-picker-list,
+    .box.tpl-picker .tpl-picker-add-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
     }
     .box.tpl-picker .num {
       text-align: center;
@@ -3199,8 +3365,34 @@
     .box p { font-size: 14px; color: var(--dim); margin: 8px 0 16px; line-height: 1.5; }
     .box-wide { max-width: 340px; text-align: left; }
     .box-wide .num { text-align: center; }
-    .send-modal-inner { width: 100%; max-width: 420px; }
-    .send-confirm-card { margin-bottom: 0; }
+    .send-modal-inner {
+      width: 100%;
+      max-width: 420px;
+      max-height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .send-confirm-card {
+      margin-bottom: 0;
+      max-height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .send-confirm-card > h3,
+    .send-confirm-card > .send-ask,
+    .send-confirm-card > .field-label,
+    .send-confirm-card > .send-to,
+    .send-confirm-card > .send-row {
+      flex: 0 0 auto;
+    }
+    .send-confirm-card > .sms-text {
+      flex: 1 1 auto;
+      min-height: 80px;
+    }
     .send-ask {
       font-size: 14px;
       color: var(--dim);
@@ -3220,7 +3412,13 @@
       word-break: break-all;
     }
     .send-to.missing { color: var(--red); font-weight: 600; font-size: 15px; }
-    .send-confirm-card .sms-text { margin-bottom: 12px; max-height: 260px; overflow-y: auto; }
+    .send-confirm-card .sms-text {
+      margin-bottom: 12px;
+      max-height: min(40vh, 260px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      min-height: 0;
+    }
     .send-confirm-card .send-row button {
       flex: 1;
       padding: 12px;
@@ -3533,7 +3731,7 @@
       border-color: var(--border);
     }
     html[data-theme="light"] .num-list {
-      overflow: hidden;
+      overflow: visible;
     }
     html[data-theme="light"] .num-row:active {
       background: var(--row-active);
@@ -3865,7 +4063,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v430</div>
+      <div class="ver" id="app-ver" title="განახლება">v431</div>
     </header>
 
     <div class="tabs">
@@ -3984,7 +4182,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v430</span>
+            <span id="settings-ver">v431</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4039,12 +4237,18 @@
 
   <div class="overlay hide" id="tpl-fill-modal">
     <div class="box box-wide tpl-fill">
-      <div class="lbl" data-i18n="fillFields">შეავსე ველები</div>
-      <div class="num" id="tpl-fill-title"></div>
-      <div id="tpl-fill-fields" class="tpl-fill-fields"></div>
-      <div class="tpl-fill-err" id="tpl-fill-err"></div>
-      <button class="go" type="button" id="tpl-fill-go" data-i18n="continue">გაგრძელება</button>
-      <button class="skip" type="button" id="tpl-fill-cancel" data-i18n="cancel">გაუქმება</button>
+      <div class="tpl-fill-head">
+        <div class="lbl" data-i18n="fillFields">შეავსე ველები</div>
+        <div class="num" id="tpl-fill-title"></div>
+      </div>
+      <div class="tpl-fill-scroll">
+        <div id="tpl-fill-fields" class="tpl-fill-fields"></div>
+        <div class="tpl-fill-err" id="tpl-fill-err"></div>
+      </div>
+      <div class="tpl-fill-actions">
+        <button class="go" type="button" id="tpl-fill-go" data-i18n="continue">გაგრძელება</button>
+        <button class="skip" type="button" id="tpl-fill-cancel" data-i18n="cancel">გაუქმება</button>
+      </div>
     </div>
   </div>
 
@@ -4200,17 +4404,19 @@
           <div class="tpl-field-place-title" data-i18n="markSwapTitle">მონიშნე მონაკვეთი ტექსტიდან</div>
           <button type="button" class="tpl-field-name-x" id="tpl-field-swap-x" aria-label="დახურვა">×</button>
         </div>
-        <p class="tpl-ed-hint" data-i18n="swapHint">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით. დანარჩენი ტექსტი უცვლელი რჩება.</p>
-        <label class="field-label" for="tpl-swap-text" data-i18n="existingText">არსებული ტექსტი — გადაადგილე ყვითელი წერტილები ან დააჭირე ასოს</label>
-        <div id="tpl-swap-text" class="tpl-swap-picker" role="listbox" aria-label="ტექსტი მონიშვნისთვის" data-placeholder="ტექსტი ჯერ ცარიელია">
-          <div id="tpl-swap-chars" class="tpl-swap-chars" data-placeholder="ტექსტი ჯერ ცარიელია"></div>
-          <div class="tpl-swap-handle start" id="tpl-swap-h-start" aria-hidden="true"></div>
-          <div class="tpl-swap-handle end" id="tpl-swap-h-end" aria-hidden="true"></div>
+        <div class="tpl-swap-scroll">
+          <p class="tpl-ed-hint" data-i18n="swapHint">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით. დანარჩენი ტექსტი უცვლელი რჩება.</p>
+          <label class="field-label" for="tpl-swap-text" data-i18n="existingText">არსებული ტექსტი — გადაადგილე ყვითელი წერტილები ან დააჭირე ასოს</label>
+          <div id="tpl-swap-text" class="tpl-swap-picker" role="listbox" aria-label="ტექსტი მონიშვნისთვის" data-placeholder="ტექსტი ჯერ ცარიელია">
+            <div id="tpl-swap-chars" class="tpl-swap-chars" data-placeholder="ტექსტი ჯერ ცარიელია"></div>
+            <div class="tpl-swap-handle start" id="tpl-swap-h-start" aria-hidden="true"></div>
+            <div class="tpl-swap-handle end" id="tpl-swap-h-end" aria-hidden="true"></div>
+          </div>
+          <label class="field-label" for="tpl-field-swap-off" data-i18n="markedSegment">მონიშნული მონაკვეთი (სტანდარტული)</label>
+          <input id="tpl-field-swap-off" class="tpl-ed-inp" type="text" placeholder="ტექსტში მონიშნე მონაკვეთი…" maxlength="240" autocomplete="off" readonly>
+          <label class="field-label" for="tpl-field-swap-on" data-i18n="onReplace">ჩართულზე შეიცვლება</label>
+          <input id="tpl-field-swap-on" class="tpl-ed-inp" type="text" placeholder="მაგ: EV Power 20% დატენვაზე" maxlength="240" autocomplete="off">
         </div>
-        <label class="field-label" for="tpl-field-swap-off" data-i18n="markedSegment">მონიშნული მონაკვეთი (სტანდარტული)</label>
-        <input id="tpl-field-swap-off" class="tpl-ed-inp" type="text" placeholder="ტექსტში მონიშნე მონაკვეთი…" maxlength="240" autocomplete="off" readonly>
-        <label class="field-label" for="tpl-field-swap-on" data-i18n="onReplace">ჩართულზე შეიცვლება</label>
-        <input id="tpl-field-swap-on" class="tpl-ed-inp" type="text" placeholder="მაგ: EV Power 20% დატენვაზე" maxlength="240" autocomplete="off">
         <div class="tpl-field-place-actions">
           <button type="button" id="tpl-field-swap-ok" class="ok" data-i18n="confirm">დადასტურება</button>
         </div>
@@ -4236,33 +4442,37 @@
   <div class="overlay hide" id="field-modal">
     <div class="box">
       <div class="lbl" data-i18n="addFieldTitle">ველის დამატება</div>
-      <label for="field-label" data-i18n="fieldName">სახელი</label>
-      <input id="field-label" type="text" placeholder="მაგ: მესამე პირი / ტარიფი ($)">
-      <label for="field-type" data-i18n="fieldType">ტიპი</label>
-      <select id="field-type">
-        <option value="text" data-i18n="typeText">ტექსტი</option>
-        <option value="money" data-i18n="typeMoneyOpt">თანხა ($)</option>
-        <option value="choice" data-i18n="typeLimitOpt">ლიმიტი / არჩევანი</option>
-        <option value="percent_of" data-i18n="typePctOpt">%-ით დათვლა</option>
-      </select>
-      <div id="field-options-wrap">
-        <label for="field-options" data-i18n="optionsPerLine">ოფციები (თითო ხაზზე)</label>
-        <textarea id="field-options" placeholder="5000$&#10;10000$&#10;25000$&#10;50000$"></textarea>
-      </div>
-      <div id="field-layout-wrap" class="hide">
-        <label for="field-layout" data-i18n="layout">განლაგება</label>
-        <select id="field-layout">
-          <option value="row" data-i18n="layoutRow">სიგანეზე (ღილაკები რიგში)</option>
-          <option value="col" data-i18n="layoutCol">სიგრძეზე (ღილაკები ქვემოთ)</option>
-          <option value="dropdown" data-i18n="typeDropdown">ჩამოსაშლელი</option>
+      <div class="field-modal-scroll">
+        <label for="field-label" data-i18n="fieldName">სახელი</label>
+        <input id="field-label" type="text" placeholder="მაგ: მესამე პირი / ტარიფი ($)">
+        <label for="field-type" data-i18n="fieldType">ტიპი</label>
+        <select id="field-type">
+          <option value="text" data-i18n="typeText">ტექსტი</option>
+          <option value="money" data-i18n="typeMoneyOpt">თანხა ($)</option>
+          <option value="choice" data-i18n="typeLimitOpt">ლიმიტი / არჩევანი</option>
+          <option value="percent_of" data-i18n="typePctOpt">%-ით დათვლა</option>
         </select>
+        <div id="field-options-wrap">
+          <label for="field-options" data-i18n="optionsPerLine">ოფციები (თითო ხაზზე)</label>
+          <textarea id="field-options" placeholder="5000$&#10;10000$&#10;25000$&#10;50000$"></textarea>
+        </div>
+        <div id="field-layout-wrap" class="hide">
+          <label for="field-layout" data-i18n="layout">განლაგება</label>
+          <select id="field-layout">
+            <option value="row" data-i18n="layoutRow">სიგანეზე (ღილაკები რიგში)</option>
+            <option value="col" data-i18n="layoutCol">სიგრძეზე (ღილაკები ქვემოთ)</option>
+            <option value="dropdown" data-i18n="typeDropdown">ჩამოსაშლელი</option>
+          </select>
+        </div>
+        <div id="field-source-wrap" class="hide">
+          <label for="field-source" data-i18n="fromWhichMoney">რომელი თანხიდან?</label>
+          <select id="field-source"></select>
+        </div>
       </div>
-      <div id="field-source-wrap" class="hide">
-        <label for="field-source" data-i18n="fromWhichMoney">რომელი თანხიდან?</label>
-        <select id="field-source"></select>
+      <div class="field-modal-actions">
+        <button class="go" type="button" id="field-save" data-i18n="add">დამატება</button>
+        <button class="skip" type="button" id="field-cancel" data-i18n="cancel">გაუქმება</button>
       </div>
-      <button class="go" type="button" id="field-save" data-i18n="add">დამატება</button>
-      <button class="skip" type="button" id="field-cancel" data-i18n="cancel">გაუქმება</button>
     </div>
   </div>
 
@@ -4317,6 +4527,20 @@
       if (!menu) return;
       dd.classList.toggle('open', !!open);
       menu.classList.toggle('hide', !open);
+      menu.classList.remove('drop-up');
+      if (open) {
+        // Prefer opening upward when near the bottom bar / viewport edge
+        requestAnimationFrame(() => {
+          if (!dd.classList.contains('open')) return;
+          const rect = dd.getBoundingClientRect();
+          const menuH = menu.scrollHeight || 140;
+          const spaceBelow = (window.innerHeight || 0) - rect.bottom - 12;
+          const bar = document.querySelector('.bar');
+          const barTop = bar ? bar.getBoundingClientRect().top : (window.innerHeight || 0);
+          const room = Math.min(spaceBelow, barTop - rect.bottom - 8);
+          if (room < menuH + 8 && rect.top > menuH + 24) menu.classList.add('drop-up');
+        });
+      }
       if (caret) caret.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
     function closeAllChatMenus(except) {
@@ -5590,15 +5814,24 @@ ${ALDAGI_DETAILS}`;
         ? pending
         : getTplDraft().fields.find(f => f.id === fieldId);
       inp.value = (field && field.label && field.label !== uiT('newField')) ? field.label : '';
+      bindTplPlaceKeyboard();
       box.classList.remove('hide');
       box.setAttribute('aria-hidden', 'false');
-      setTimeout(() => { inp.focus(); try { inp.select(); } catch (_) {} }, 40);
+      syncTplPlaceToKeyboard();
+      setTimeout(() => {
+        syncTplPlaceToKeyboard();
+        inp.focus();
+        try { inp.select(); } catch (_) {}
+        syncTplPlaceToKeyboard();
+      }, 40);
+      setTimeout(syncTplPlaceToKeyboard, 320);
     }
     function hideTplFieldNameUi() {
       const box = $('tpl-field-name');
       if (!box) return;
       box.classList.add('hide');
       box.setAttribute('aria-hidden', 'true');
+      clearTplModalKeyboardLayout('tpl-field-name');
       tplEditorState.namingFieldId = '';
     }
     function clearTplPendingField() {
@@ -5635,11 +5868,22 @@ ${ALDAGI_DETAILS}`;
       renderTplTokenBar();
       showAppToast(uiTf('fieldAddedNamed', { name: field.label || field.id }), 1600);
     }
-    function syncTplModalToKeyboard(overlayId) {
+    const TPL_VIEWPORT_MODALS = [
+      { id: 'tpl-field-place', box: '.tpl-field-place-box' },
+      { id: 'tpl-field-swap', box: '.tpl-field-place-box' },
+      { id: 'tpl-field-name', box: '.tpl-field-name-box' },
+      { id: 'tpl-fill-modal', box: '.box' },
+      { id: 'field-modal', box: '.box' },
+      { id: 'tpl-picker-modal', box: '.box' },
+      { id: 'send-modal', box: '.send-modal-inner' },
+      { id: 'perm-modal', box: '.box' },
+      { id: 'after-call-modal', box: '.box' }
+    ];
+    function syncTplModalToKeyboard(overlayId, boxSel) {
       const overlay = $(overlayId);
       if (!overlay || overlay.classList.contains('hide')) return;
       const vv = window.visualViewport;
-      const box = overlay.querySelector('.tpl-field-place-box');
+      const box = overlay.querySelector(boxSel || '.tpl-field-place-box, .tpl-field-name-box, .send-modal-inner, .box');
       if (!vv) {
         overlay.style.top = '0';
         overlay.style.left = '0';
@@ -5648,7 +5892,7 @@ ${ALDAGI_DETAILS}`;
         overlay.style.height = '';
         overlay.style.width = '';
       } else {
-        // Fit overlay to visible viewport so dialog + Insert/Confirm stay on screen
+        // Fit overlay to visible viewport so dialog + primary actions stay on screen
         const top = Math.max(0, vv.offsetTop || 0);
         const height = Math.max(180, Math.round(vv.height || window.innerHeight || 0));
         overlay.style.top = top + 'px';
@@ -5658,13 +5902,12 @@ ${ALDAGI_DETAILS}`;
         overlay.style.bottom = 'auto';
         overlay.style.right = 'auto';
       }
-      // max-height = overlay content box (CSS already applies safe-area padding)
       if (box) {
         const apply = () => {
           const cs = getComputedStyle(overlay);
           const pt = parseFloat(cs.paddingTop) || 0;
           const pb = parseFloat(cs.paddingBottom) || 0;
-          const inner = Math.max(160, (overlay.clientHeight || 0) - pt - pb);
+          const inner = Math.max(140, (overlay.clientHeight || 0) - pt - pb);
           box.style.maxHeight = inner + 'px';
           box.style.height = '';
         };
@@ -5672,9 +5915,41 @@ ${ALDAGI_DETAILS}`;
         requestAnimationFrame(apply);
       }
     }
+    function syncTplEditorToKeyboard() {
+      const ed = $('tpl-editor');
+      if (!ed || ed.classList.contains('hide')) return;
+      const vv = window.visualViewport;
+      if (!vv) {
+        ed.style.top = '';
+        ed.style.left = '';
+        ed.style.right = '';
+        ed.style.bottom = '';
+        ed.style.height = '';
+        ed.style.width = '';
+        return;
+      }
+      const top = Math.max(0, vv.offsetTop || 0);
+      const height = Math.max(180, Math.round(vv.height || window.innerHeight || 0));
+      ed.style.top = top + 'px';
+      ed.style.left = (vv.offsetLeft || 0) + 'px';
+      ed.style.width = Math.round(vv.width || window.innerWidth) + 'px';
+      ed.style.height = height + 'px';
+      ed.style.bottom = 'auto';
+      ed.style.right = 'auto';
+    }
+    function clearTplEditorKeyboardLayout() {
+      const ed = $('tpl-editor');
+      if (!ed) return;
+      ed.style.top = '';
+      ed.style.left = '';
+      ed.style.right = '';
+      ed.style.bottom = '';
+      ed.style.height = '';
+      ed.style.width = '';
+    }
     function syncTplPlaceToKeyboard() {
-      syncTplModalToKeyboard('tpl-field-place');
-      syncTplModalToKeyboard('tpl-field-swap');
+      TPL_VIEWPORT_MODALS.forEach(m => syncTplModalToKeyboard(m.id, m.box));
+      syncTplEditorToKeyboard();
     }
     function bindTplPlaceKeyboard() {
       if (window.__ccTplPlaceKbBound) return;
@@ -5686,6 +5961,19 @@ ${ALDAGI_DETAILS}`;
       }
       window.addEventListener('resize', sync);
       window.addEventListener('orientationchange', () => setTimeout(sync, 200));
+      // Keep focused fields above keyboard inside editor / fill / modals
+      document.addEventListener('focusin', e => {
+        const t = e.target;
+        if (!t || !t.closest) return;
+        if (!t.matches || !t.matches('input, textarea, select, [contenteditable="true"]')) return;
+        const inScope = t.closest('#tpl-editor, #tpl-fill-modal, #field-modal, #tpl-field-name, #tpl-field-swap, #tpl-field-place, .sms-card');
+        if (!inScope) return;
+        setTimeout(() => {
+          try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {}
+          sync();
+        }, 80);
+        setTimeout(sync, 320);
+      });
     }
     function clearTplModalKeyboardLayout(overlayId) {
       const overlay = $(overlayId);
@@ -5696,15 +5984,14 @@ ${ALDAGI_DETAILS}`;
       overlay.style.bottom = '';
       overlay.style.height = '';
       overlay.style.width = '';
-      const box = overlay.querySelector('.tpl-field-place-box');
+      const box = overlay.querySelector('.tpl-field-place-box, .tpl-field-name-box, .send-modal-inner, .box');
       if (box) {
         box.style.maxHeight = '';
         box.style.height = '';
       }
     }
     function clearTplPlaceKeyboardLayout() {
-      clearTplModalKeyboardLayout('tpl-field-place');
-      clearTplModalKeyboardLayout('tpl-field-swap');
+      TPL_VIEWPORT_MODALS.forEach(m => clearTplModalKeyboardLayout(m.id));
     }
     function openTplFieldPlace() {
       const box = $('tpl-field-place');
@@ -6437,8 +6724,15 @@ ${ALDAGI_DETAILS}`;
         ed.setAttribute('aria-hidden', 'false');
       }
       document.body.style.overflow = 'hidden';
+      bindTplPlaceKeyboard();
       setTplEditorStep(1);
-      setTimeout(() => $('tpl-ed-title')?.focus(), 40);
+      syncTplEditorToKeyboard();
+      setTimeout(() => {
+        syncTplEditorToKeyboard();
+        $('tpl-ed-title')?.focus();
+        syncTplEditorToKeyboard();
+      }, 40);
+      setTimeout(syncTplEditorToKeyboard, 320);
     }
     function closeTplEditor({ discard } = {}) {
       const id = tplEditorState.id;
@@ -6459,6 +6753,7 @@ ${ALDAGI_DETAILS}`;
         ed.classList.add('hide');
         ed.setAttribute('aria-hidden', 'true');
       }
+      clearTplEditorKeyboardLayout();
       if (!$('field-modal') || $('field-modal').classList.contains('hide')) {
         document.body.style.overflow = '';
       }
@@ -6569,12 +6864,20 @@ ${ALDAGI_DETAILS}`;
       if ($('field-options')) $('field-options').value = '';
       if ($('field-layout')) $('field-layout').value = 'row';
       syncFieldModalType();
+      bindTplPlaceKeyboard();
       $('field-modal')?.classList.remove('hide');
       document.body.style.overflow = 'hidden';
-      $('field-label')?.focus();
+      syncTplPlaceToKeyboard();
+      setTimeout(() => {
+        syncTplPlaceToKeyboard();
+        $('field-label')?.focus();
+        syncTplPlaceToKeyboard();
+      }, 40);
+      setTimeout(syncTplPlaceToKeyboard, 320);
     }
     function closeFieldModal() {
       $('field-modal')?.classList.add('hide');
+      clearTplModalKeyboardLayout('field-modal');
       if (!tplEditorState.open) document.body.style.overflow = '';
       pendingFieldTpl.id = '';
     }
@@ -8745,14 +9048,18 @@ The main requirement is that the car is in a washed condition. It must be photog
       $('tpl-picker-num').textContent = formatPhoneDisplay(num);
       $('tpl-picker-channel').textContent = channelTitle(pendingTpl.type);
       rebuildTplPickerButtons();
+      bindTplPlaceKeyboard();
       $('tpl-picker-modal').classList.remove('hide');
       document.body.style.overflow = 'hidden';
+      syncTplPlaceToKeyboard();
+      setTimeout(syncTplPlaceToKeyboard, 40);
     }
 
     function hideTemplatePicker() {
       tplPickerState.editing = false;
       tplPickerState.showAdd = false;
       $('tpl-picker-modal').classList.add('hide');
+      clearTplModalKeyboardLayout('tpl-picker-modal');
       document.body.style.overflow = '';
     }
 
@@ -8960,6 +9267,7 @@ The main requirement is that the car is in a washed condition. It must be photog
 
     function hideTplFill() {
       $('tpl-fill-modal')?.classList.add('hide');
+      clearTplModalKeyboardLayout('tpl-fill-modal');
       showTplFillErr('');
       document.body.style.overflow = '';
     }
@@ -8976,8 +9284,12 @@ The main requirement is that the car is in a washed condition. It must be photog
       showTplFillErr('');
       bindTplFillEvents();
       hideTemplatePicker();
+      bindTplPlaceKeyboard();
       $('tpl-fill-modal')?.classList.remove('hide');
       document.body.style.overflow = 'hidden';
+      syncTplPlaceToKeyboard();
+      setTimeout(syncTplPlaceToKeyboard, 40);
+      setTimeout(syncTplPlaceToKeyboard, 320);
     }
 
     function syncFillToCards(id, draft) {
@@ -9174,12 +9486,16 @@ The main requirement is that the car is in a washed condition. It must be photog
         btn.innerHTML = channelLabel('sms', 'SMS');
         btn.className = '';
       }
+      bindTplPlaceKeyboard();
       $('send-modal').classList.remove('hide');
       document.body.style.overflow = 'hidden';
+      syncTplPlaceToKeyboard();
+      setTimeout(syncTplPlaceToKeyboard, 40);
     }
 
     function closeSendModal() {
       $('send-modal').classList.add('hide');
+      clearTplModalKeyboardLayout('send-modal');
       document.body.style.overflow = '';
     }
 
