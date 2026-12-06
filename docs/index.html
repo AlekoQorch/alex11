@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v428</title>
+  <title>Cold Caller v429</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v428.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v428.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v429.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v429.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v428.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v429.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '428';
+    window.__CC_VER = '429';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -413,12 +413,24 @@
       padding: 12px 14px;
       color: var(--text);
       font-size: 16px;
-      line-height: 1.25;
+      line-height: normal;
       font-family: inherit;
       transition: border-color .12s ease, box-shadow .12s ease;
       -webkit-appearance: none;
       appearance: none;
       vertical-align: middle;
+      box-sizing: border-box;
+    }
+    /* Single-line inputs: fixed height keeps iOS caret centered on the glyphs */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not(.num-inp) {
+      height: 48px;
+      min-height: 48px;
+      padding-top: 0;
+      padding-bottom: 0;
+      padding-left: 14px;
+      padding-right: 14px;
+      line-height: 48px;
+      caret-color: var(--blue);
     }
     textarea:focus, input:focus {
       outline: none;
@@ -430,12 +442,18 @@
       border: none !important;
     }
     textarea {
+      height: auto;
       min-height: 160px;
-      line-height: 1.5;
+      line-height: 1.45;
+      padding: 12px 14px;
       resize: vertical;
+      caret-color: var(--text);
     }
     textarea:disabled { opacity: 0.55; }
-    textarea::placeholder, input::placeholder { color: var(--placeholder); }
+    textarea::placeholder, input::placeholder {
+      color: var(--placeholder);
+      line-height: normal;
+    }
     input:not(.num-inp) { margin-bottom: 10px; }
 
     .num-list {
@@ -1344,20 +1362,33 @@
     .tpl-ed-inp {
       width: 100%;
       box-sizing: border-box;
-      padding: 12px 14px;
+      height: 48px;
+      min-height: 48px;
+      padding: 0 14px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--input-bg);
       color: var(--text);
       font-size: 16px;
-      line-height: 1.25;
+      line-height: 48px;
       font-family: inherit;
       -webkit-appearance: none;
       appearance: none;
+      caret-color: var(--blue);
     }
     .tpl-ed-inp:focus {
       outline: none;
       border-color: var(--focus-bd);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    /* contenteditable text area keeps multi-line metrics */
+    .tpl-ed-textarea.tpl-ed-inp,
+    div.tpl-ed-inp {
+      height: auto;
+      min-height: 180px;
+      line-height: 1.45;
+      padding: 12px 14px;
+      caret-color: var(--text);
     }
     .tpl-ed-hint {
       margin: 10px 0 0;
@@ -2608,11 +2639,16 @@
     .offer-fields select.field-inp {
       width: 100%;
       margin-bottom: 0;
-      padding: 10px 12px;
+      height: 48px;
+      min-height: 48px;
+      padding: 0 12px;
       font-size: 16px;
-      line-height: 1.25;
+      line-height: 48px;
+      box-sizing: border-box;
+      caret-color: var(--blue);
     }
     .offer-fields select.field-inp {
+      line-height: normal;
       appearance: none;
       -webkit-appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239aa3b5' d='M1.1 1.2 6 6.1l4.9-4.9 1.1 1.1L6 8.3.0 2.3z'/%3E%3C/svg%3E");
@@ -3810,7 +3846,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v428</div>
+      <div class="ver" id="app-ver" title="განახლება">v429</div>
     </header>
 
     <div class="tabs">
@@ -3929,7 +3965,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v428</span>
+            <span id="settings-ver">v429</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
