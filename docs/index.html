@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v427</title>
+  <title>Cold Caller v428</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v427.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v427.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v428.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v428.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v427.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v428.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '427';
+    window.__CC_VER = '428';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1606,7 +1606,7 @@
       inset: 0;
       z-index: 10040;
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
       padding: 10px 12px;
       background: rgba(0, 0, 0, 0.72);
@@ -3810,7 +3810,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v427</div>
+      <div class="ver" id="app-ver" title="განახლება">v428</div>
     </header>
 
     <div class="tabs">
@@ -3929,7 +3929,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v427</span>
+            <span id="settings-ver">v428</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6079,6 +6079,16 @@ ${ALDAGI_DETAILS}`;
       draft.fields.splice(toIndex, 0, item);
       renderTplEditorFields();
       return true;
+    }
+    function syncTplFieldsOrderFromDom(boxEl) {
+      const root = boxEl || $('tpl-ed-limits');
+      if (!root) return;
+      const draft = getTplDraft();
+      const byId = Object.fromEntries((draft.fields || []).map(f => [f.id, f]));
+      const next = [...root.querySelectorAll('.tpl-ed-field-card')]
+        .map(c => byId[c.dataset.fieldCard])
+        .filter(Boolean);
+      if (next.length) draft.fields = next;
     }
     function insertTokenIntoTplText(fieldId) {
       const field = getTplDraft().fields.find(f => f.id === fieldId) || { id: fieldId, label: fieldId };
@@ -10663,7 +10673,17 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
           if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) ae.blur();
         } catch {}
       }
-      function endDrag(commit) {
+      function liveMoveCard(card, toIndex) {
+        const cards = [...box.querySelectorAll('.tpl-ed-field-card')];
+        const from = cards.indexOf(card);
+        if (from < 0 || toIndex < 0 || toIndex >= cards.length || from === toIndex) return false;
+        const target = cards[toIndex];
+        if (from < toIndex) target.after(card);
+        else target.before(card);
+        syncTplFieldsOrderFromDom(box);
+        return true;
+      }
+      function endDrag() {
         if (!drag) return;
         clearTimeout(drag.timer);
         const card = cardById(drag.id);
@@ -10673,26 +10693,12 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
           try { if (drag.pointerId != null) card.releasePointerCapture(drag.pointerId); } catch {}
         }
         clearDragOver();
-        const toIndex = drag.toIndex;
-        const id = drag.id;
         const moved = !!drag.active;
-        if (moved) suppressClickUntil = Date.now() + 450;
-        drag = null;
-        if (commit && moved && toIndex != null) reorderTplFieldTo(id, toIndex);
-      }
-      function targetIndexForY(y, dragId) {
-        const fields = getTplDraft().fields || [];
-        const from = fields.findIndex(f => f.id === dragId);
-        if (from < 0) return 0;
-        const others = [...box.querySelectorAll('.tpl-ed-field-card')].filter(c => c.dataset.fieldCard !== dragId);
-        if (!others.length) return from;
-        for (let i = 0; i < others.length; i++) {
-          const r = others[i].getBoundingClientRect();
-          if (y < r.top + r.height / 2) {
-            return fields.findIndex(f => f.id === others[i].dataset.fieldCard);
-          }
+        if (moved) {
+          syncTplFieldsOrderFromDom(box);
+          suppressClickUntil = Date.now() + 450;
         }
-        return fields.length - 1;
+        drag = null;
       }
       function startDragFromEvent(e) {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -10709,7 +10715,6 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
           startX: e.clientX,
           pointerId: e.pointerId,
           active: false,
-          toIndex: null,
           timer: null
         };
         drag.timer = setTimeout(() => {
@@ -10738,21 +10743,39 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         e.preventDefault();
         clearTextSelection();
         const card = cardById(drag.id);
-        if (card) card.style.transform = `translateY(${dy}px)`;
-        const toIndex = targetIndexForY(e.clientY, drag.id);
-        drag.toIndex = toIndex;
+        if (!card) return;
+        // Follow finger a bit, then auto-swap with neighbor when midpoint crossed
+        card.style.transform = `translateY(${e.clientY - drag.startY}px)`;
+        const cards = [...box.querySelectorAll('.tpl-ed-field-card')];
+        const from = cards.indexOf(card);
+        if (from < 0) return;
+        let toIndex = from;
+        const prev = cards[from - 1];
+        const next = cards[from + 1];
+        if (next) {
+          const nr = next.getBoundingClientRect();
+          if (e.clientY > nr.top + nr.height * 0.45) toIndex = from + 1;
+        }
+        if (prev) {
+          const pr = prev.getBoundingClientRect();
+          if (e.clientY < pr.top + pr.height * 0.55) toIndex = from - 1;
+        }
+        if (toIndex !== from) {
+          card.style.transform = '';
+          liveMoveCard(card, toIndex);
+          drag.startY = e.clientY;
+          card.classList.add('dragging');
+          try { card.setPointerCapture(drag.pointerId); } catch {}
+        }
         clearDragOver();
-        const overId = (getTplDraft().fields || [])[toIndex]?.id;
-        const over = overId && overId !== drag.id ? cardById(overId) : null;
-        if (over) over.classList.add('drag-over');
       }, { passive: false });
 
       box.addEventListener('touchmove', e => {
         if (drag && drag.active) e.preventDefault();
       }, { passive: false });
 
-      box.addEventListener('pointerup', () => endDrag(true));
-      box.addEventListener('pointercancel', () => endDrag(false));
+      box.addEventListener('pointerup', () => endDrag());
+      box.addEventListener('pointercancel', () => endDrag());
       box.addEventListener('click', e => {
         if (Date.now() < suppressClickUntil) {
           e.preventDefault();
