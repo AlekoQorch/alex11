@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v433</title>
+  <title>Cold Caller v434</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v433.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v433.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v434.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v434.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v433.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v434.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '433';
+    window.__CC_VER = '434';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -959,10 +959,13 @@
       gap: 3px;
       margin: 0;
       padding: 3px;
-      border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+      border: 1.5px solid color-mix(in srgb, var(--blue) 42%, var(--border));
       border-radius: 12px;
       background: color-mix(in srgb, var(--soft-fill, var(--bg)) 88%, var(--surface));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 0 0 1px color-mix(in srgb, var(--blue) 10%, transparent);
+      outline: none;
     }
     .sms-lang-toggle button {
       position: relative;
@@ -3654,8 +3657,10 @@
     }
     html[data-theme="light"] .sms-lang-toggle {
       background: #eef1f6;
-      border-color: transparent;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      border: 1.5px solid color-mix(in srgb, var(--blue) 38%, #c5cedd);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 0 0 1px rgba(59, 138, 239, 0.08);
     }
     html[data-theme="light"] .sms-lang-toggle button {
       border: none !important;
@@ -4115,7 +4120,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v433</div>
+      <div class="ver" id="app-ver" title="განახლება">v434</div>
     </header>
 
     <div class="tabs">
@@ -4241,7 +4246,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v433</span>
+            <span id="settings-ver">v434</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
