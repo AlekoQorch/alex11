@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v436</title>
+  <title>Cold Caller v437</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v436.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v436.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v437.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v437.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v436.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v437.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '436';
+    window.__CC_VER = '437';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1368,7 +1368,16 @@
 
     #tpl-editor {
       position: fixed;
-      inset: 0;
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      height: 100dvh !important;
+      min-height: 100% !important;
+      min-height: 100dvh !important;
+      max-height: none !important;
       z-index: 10010;
       display: flex;
       flex-direction: column;
@@ -1376,9 +1385,29 @@
       color: var(--text);
       box-sizing: border-box;
       overflow: hidden;
-      min-height: 0;
+      /* cover any iOS keyboard gap below the flex layout */
+      box-shadow: 0 100vh 0 100vh var(--bg);
     }
     #tpl-editor.hide { display: none !important; }
+    /* When editor is open, never let Dial/Templates/Bulk peek through */
+    html.tpl-editor-open,
+    body.tpl-editor-open {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+      touch-action: none;
+      height: 100% !important;
+      width: 100% !important;
+    }
+    body.tpl-editor-open {
+      position: fixed !important;
+      left: 0;
+      right: 0;
+    }
+    body.tpl-editor-open .app,
+    body.tpl-editor-open #action-bar {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
     .tpl-ed-head {
       flex: 0 0 auto;
       display: flex;
@@ -2438,6 +2467,8 @@
       padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--line);
       background: var(--surface);
+      position: relative;
+      z-index: 2;
     }
     .tpl-ed-foot button {
       flex: 1;
@@ -3867,10 +3898,14 @@
     }
     html[data-theme="light"] .tpl-ed-head,
     html[data-theme="light"] .tpl-ed-foot {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: saturate(180%) blur(14px);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      background: #ffffff;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
       border-color: var(--hairline);
+    }
+    html[data-theme="light"] #tpl-editor {
+      background: var(--bg);
+      box-shadow: 0 100vh 0 100vh var(--bg);
     }
     html[data-theme="light"] .tpl-ed-steps {
       gap: 6px;
@@ -4116,7 +4151,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v436</div>
+      <div class="ver" id="app-ver" title="განახლება">v437</div>
     </header>
 
     <div class="tabs">
@@ -4242,7 +4277,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v436</span>
+            <span id="settings-ver">v437</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5976,8 +6011,7 @@ ${ALDAGI_DETAILS}`;
       }
     }
     function clearTplEditorKeyboardLayout() {
-      // Fullscreen editor must stay inset:0 — never shrink to visualViewport
-      // (that left a hole where Templates showed through under the keyboard).
+      // Fullscreen editor must stay full-viewport — never shrink to visualViewport
       const ed = $('tpl-editor');
       if (!ed) return;
       ed.style.top = '';
@@ -5986,6 +6020,30 @@ ${ALDAGI_DETAILS}`;
       ed.style.bottom = '';
       ed.style.height = '';
       ed.style.width = '';
+      ed.style.maxHeight = '';
+      ed.style.minHeight = '';
+      ed.style.transform = '';
+    }
+    function setTplEditorAppCover(on) {
+      const root = document.documentElement;
+      const body = document.body;
+      if (on) {
+        if (!body.classList.contains('tpl-editor-open')) {
+          window.__ccTplEdScrollY = window.scrollY || window.pageYOffset || 0;
+        }
+        root.classList.add('tpl-editor-open');
+        body.classList.add('tpl-editor-open');
+        body.style.overflow = 'hidden';
+        clearTplEditorKeyboardLayout();
+      } else {
+        root.classList.remove('tpl-editor-open');
+        body.classList.remove('tpl-editor-open');
+        body.style.overflow = '';
+        body.style.top = '';
+        clearTplEditorKeyboardLayout();
+        const y = window.__ccTplEdScrollY || 0;
+        requestAnimationFrame(() => { try { window.scrollTo(0, y); } catch (_) {} });
+      }
     }
     function syncTplPlaceToKeyboard() {
       // Never resize #tpl-editor here
@@ -6772,8 +6830,7 @@ ${ALDAGI_DETAILS}`;
         ed.classList.remove('hide');
         ed.setAttribute('aria-hidden', 'false');
       }
-      document.body.style.overflow = 'hidden';
-      clearTplEditorKeyboardLayout();
+      setTplEditorAppCover(true);
       setTplEditorStep(1);
       setTimeout(() => {
         clearTplEditorKeyboardLayout();
@@ -6799,9 +6856,9 @@ ${ALDAGI_DETAILS}`;
         ed.classList.add('hide');
         ed.setAttribute('aria-hidden', 'true');
       }
-      clearTplEditorKeyboardLayout();
-      if (!$('field-modal') || $('field-modal').classList.contains('hide')) {
-        document.body.style.overflow = '';
+      setTplEditorAppCover(false);
+      if ($('field-modal') && !$('field-modal').classList.contains('hide')) {
+        document.body.style.overflow = 'hidden';
       }
       renderSmsList();
       if (id && !discard && !wasNew) {
