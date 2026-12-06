@@ -1,5 +1,5 @@
 /* Cold Caller — network-first; wipe caches on activate */
-const CACHE = 'cold-caller-v429';
+const CACHE = 'cold-caller-v430';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

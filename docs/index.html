@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v429</title>
+  <title>Cold Caller v430</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v429.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v429.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v430.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v430.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v429.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v430.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '429';
+    window.__CC_VER = '430';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1534,17 +1534,18 @@
     }
     .tpl-field-swap-box {
       width: min(100%, 420px);
-      max-height: min(92dvh, 92vh);
-      max-height: min(92svh, 92vh);
+      max-height: 100%;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-height: 0;
     }
     .tpl-field-swap-box .tpl-swap-picker {
       flex: 1 1 auto;
-      min-height: 120px;
+      min-height: 0;
       max-height: none;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .tpl-field-swap-box .tpl-ed-hint {
       margin: 0 0 10px;
@@ -1637,22 +1638,29 @@
       inset: 0;
       z-index: 10040;
       display: flex;
+      align-items: safe center;
+      justify-content: safe center;
       align-items: center;
       justify-content: center;
-      padding: 10px 12px;
+      padding: max(10px, env(safe-area-inset-top, 0px))
+               max(12px, env(safe-area-inset-right, 0px))
+               max(10px, env(safe-area-inset-bottom, 0px))
+               max(12px, env(safe-area-inset-left, 0px));
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
       box-sizing: border-box;
+      overflow: hidden;
     }
     .tpl-field-place.hide { display: none; }
     .tpl-field-place-box {
       width: min(100%, 420px);
-      max-height: min(92dvh, 92vh);
-      max-height: min(92svh, 92vh);
+      max-width: 100%;
+      max-height: 100%;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      min-height: 0;
       padding: 14px 14px 12px;
       border-radius: 14px;
       border: 1px solid var(--border);
@@ -1684,22 +1692,33 @@
       flex: 1 1 auto;
       min-height: 0;
       margin-top: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      display: block;
     }
     .tpl-field-place-box .tpl-ed-textarea,
     #tpl-place-text {
-      flex: 1 1 auto;
-      min-height: 72px;
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 120px;
       max-height: none;
-      height: 100%;
-      margin-top: 0;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      height: auto !important;
+      margin: 0 !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      overflow: visible !important;
       font-size: 15px;
       line-height: 1.45;
       resize: none;
+      -webkit-user-select: text;
+      user-select: text;
     }
     .tpl-field-place-actions {
       display: flex;
@@ -3846,7 +3865,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v429</div>
+      <div class="ver" id="app-ver" title="განახლება">v430</div>
     </header>
 
     <div class="tabs">
@@ -3965,7 +3984,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v429</span>
+            <span id="settings-ver">v430</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5616,8 +5635,8 @@ ${ALDAGI_DETAILS}`;
       renderTplTokenBar();
       showAppToast(uiTf('fieldAddedNamed', { name: field.label || field.id }), 1600);
     }
-    function syncTplPlaceToKeyboard() {
-      const overlay = $('tpl-field-place');
+    function syncTplModalToKeyboard(overlayId) {
+      const overlay = $(overlayId);
       if (!overlay || overlay.classList.contains('hide')) return;
       const vv = window.visualViewport;
       const box = overlay.querySelector('.tpl-field-place-box');
@@ -5628,22 +5647,34 @@ ${ALDAGI_DETAILS}`;
         overlay.style.bottom = '0';
         overlay.style.height = '';
         overlay.style.width = '';
-        if (box) box.style.maxHeight = '';
-        return;
+      } else {
+        // Fit overlay to visible viewport so dialog + Insert/Confirm stay on screen
+        const top = Math.max(0, vv.offsetTop || 0);
+        const height = Math.max(180, Math.round(vv.height || window.innerHeight || 0));
+        overlay.style.top = top + 'px';
+        overlay.style.left = (vv.offsetLeft || 0) + 'px';
+        overlay.style.width = Math.round(vv.width || window.innerWidth) + 'px';
+        overlay.style.height = height + 'px';
+        overlay.style.bottom = 'auto';
+        overlay.style.right = 'auto';
       }
-      // Fit overlay to the visible viewport so Insert stays above the keyboard
-      const top = Math.max(0, vv.offsetTop || 0);
-      const height = Math.max(180, vv.height || window.innerHeight || 0);
-      overlay.style.top = top + 'px';
-      overlay.style.left = (vv.offsetLeft || 0) + 'px';
-      overlay.style.width = (vv.width || window.innerWidth) + 'px';
-      overlay.style.height = height + 'px';
-      overlay.style.bottom = 'auto';
-      overlay.style.right = 'auto';
+      // max-height = overlay content box (CSS already applies safe-area padding)
       if (box) {
-        const pad = 20;
-        box.style.maxHeight = Math.max(160, height - pad) + 'px';
+        const apply = () => {
+          const cs = getComputedStyle(overlay);
+          const pt = parseFloat(cs.paddingTop) || 0;
+          const pb = parseFloat(cs.paddingBottom) || 0;
+          const inner = Math.max(160, (overlay.clientHeight || 0) - pt - pb);
+          box.style.maxHeight = inner + 'px';
+          box.style.height = '';
+        };
+        apply();
+        requestAnimationFrame(apply);
       }
+    }
+    function syncTplPlaceToKeyboard() {
+      syncTplModalToKeyboard('tpl-field-place');
+      syncTplModalToKeyboard('tpl-field-swap');
     }
     function bindTplPlaceKeyboard() {
       if (window.__ccTplPlaceKbBound) return;
@@ -5654,9 +5685,10 @@ ${ALDAGI_DETAILS}`;
         window.visualViewport.addEventListener('scroll', sync);
       }
       window.addEventListener('resize', sync);
+      window.addEventListener('orientationchange', () => setTimeout(sync, 200));
     }
-    function clearTplPlaceKeyboardLayout() {
-      const overlay = $('tpl-field-place');
+    function clearTplModalKeyboardLayout(overlayId) {
+      const overlay = $(overlayId);
       if (!overlay) return;
       overlay.style.top = '';
       overlay.style.left = '';
@@ -5665,7 +5697,14 @@ ${ALDAGI_DETAILS}`;
       overlay.style.height = '';
       overlay.style.width = '';
       const box = overlay.querySelector('.tpl-field-place-box');
-      if (box) box.style.maxHeight = '';
+      if (box) {
+        box.style.maxHeight = '';
+        box.style.height = '';
+      }
+    }
+    function clearTplPlaceKeyboardLayout() {
+      clearTplModalKeyboardLayout('tpl-field-place');
+      clearTplModalKeyboardLayout('tpl-field-swap');
     }
     function openTplFieldPlace() {
       const box = $('tpl-field-place');
@@ -5960,9 +5999,12 @@ ${ALDAGI_DETAILS}`;
       bindTplSwapPicker();
       offInp.value = field && field.offText != null ? String(field.offText) : '';
       onInp.value = field && field.onText != null ? String(field.onText) : '';
+      bindTplPlaceKeyboard();
       box.classList.remove('hide');
       box.setAttribute('aria-hidden', 'false');
+      syncTplPlaceToKeyboard();
       setTimeout(() => {
+        syncTplPlaceToKeyboard();
         const needle = (offInp.value || '').trim();
         if (needle && tplSwapPicker.chars.length) {
           const flat = tplSwapPicker.chars.map(c => c.ch).join('');
@@ -5973,13 +6015,16 @@ ${ALDAGI_DETAILS}`;
           onInp.focus();
           try { onInp.select(); } catch (_) {}
         }
+        syncTplPlaceToKeyboard();
       }, 40);
+      setTimeout(syncTplPlaceToKeyboard, 320);
     }
     function hideTplFieldSwapUi() {
       const box = $('tpl-field-swap');
       if (!box) return;
       box.classList.add('hide');
       box.setAttribute('aria-hidden', 'true');
+      clearTplModalKeyboardLayout('tpl-field-swap');
       tplSwapPicker.drag = null;
       tplSwapPicker._anchor = null;
     }
