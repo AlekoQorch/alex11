@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v438</title>
+  <title>Cold Caller v439</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v438.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v438.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v439.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v439.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v438.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v439.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '438';
+    window.__CC_VER = '439';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1385,8 +1385,8 @@
       color: var(--text);
       box-sizing: border-box;
       overflow: hidden;
-      /* cover any iOS keyboard gap below the flex layout */
-      box-shadow: 0 100vh 0 100vh var(--bg);
+      /* cover gaps with footer color so no gray strip under გაუქმება/უკან/შემდეგი */
+      box-shadow: 0 100vh 0 100vh var(--surface);
     }
     #tpl-editor.hide { display: none !important; }
     /* When editor is open, never let Dial/Templates/Bulk peek through */
@@ -2209,7 +2209,7 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 14px 14px 24px;
-      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      /* safe-area is on the foot only — avoids a gray band under the footer */
       background: var(--bg);
     }
     .tpl-ed-sms-card { margin: 0; }
@@ -2472,11 +2472,24 @@
       flex: 0 0 auto;
       display: flex;
       gap: 8px;
-      padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      padding: 12px 14px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--line);
       background: var(--surface);
       position: relative;
       z-index: 2;
+      /* keep home-indicator area the same color as the footer (not page gray) */
+      box-shadow: 0 48px 0 0 var(--surface);
+    }
+    .tpl-ed-foot::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 64px;
+      background: var(--surface);
+      pointer-events: none;
     }
     .tpl-ed-foot button {
       flex: 1;
@@ -3905,6 +3918,7 @@
     /* Template wizard */
     html[data-theme="light"] #tpl-editor {
       background: var(--bg);
+      box-shadow: 0 100vh 0 100vh #ffffff;
     }
     html[data-theme="light"] .tpl-ed-head,
     html[data-theme="light"] .tpl-ed-foot {
@@ -3913,9 +3927,11 @@
       -webkit-backdrop-filter: none;
       border-color: var(--hairline);
     }
-    html[data-theme="light"] #tpl-editor {
-      background: var(--bg);
-      box-shadow: 0 100vh 0 100vh var(--bg);
+    html[data-theme="light"] .tpl-ed-foot {
+      box-shadow: 0 48px 0 0 #ffffff;
+    }
+    html[data-theme="light"] .tpl-ed-foot::after {
+      background: #ffffff;
     }
     html[data-theme="light"] .tpl-ed-steps {
       gap: 6px;
@@ -4161,7 +4177,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v438</div>
+      <div class="ver" id="app-ver" title="განახლება">v439</div>
     </header>
 
     <div class="tabs">
@@ -4287,7 +4303,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v438</span>
+            <span id="settings-ver">v439</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
