@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v426</title>
+  <title>Cold Caller v427</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v426.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v426.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v427.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v427.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v426.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v427.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '426';
+    window.__CC_VER = '427';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -410,11 +410,15 @@
       background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 12px 14px;
       color: var(--text);
       font-size: 16px;
+      line-height: 1.25;
       font-family: inherit;
       transition: border-color .12s ease, box-shadow .12s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      vertical-align: middle;
     }
     textarea:focus, input:focus {
       outline: none;
@@ -1346,7 +1350,10 @@
       background: var(--input-bg);
       color: var(--text);
       font-size: 16px;
+      line-height: 1.25;
       font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
     }
     .tpl-ed-inp:focus {
       outline: none;
@@ -1714,19 +1721,31 @@
       border-radius: var(--radius-md);
       background: var(--soft-fill);
       position: relative;
-      transition: box-shadow 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+      transition: box-shadow 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, outline-color 0.15s ease;
       touch-action: pan-y;
     }
     .tpl-ed-field-card.dragging {
-      opacity: 0.92;
+      opacity: 1;
       z-index: 20;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-      border-color: var(--focus-bd);
+      border-color: var(--blue);
+      outline: 2.5px solid var(--blue);
+      outline-offset: 0;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 28%, transparent), 0 12px 28px rgba(0, 0, 0, 0.32);
       touch-action: none;
+      cursor: grabbing;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+    .tpl-ed-field-card.dragging,
+    .tpl-ed-field-card.dragging * {
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
     }
     .tpl-ed-field-card.drag-over {
       border-color: var(--blue);
-      box-shadow: inset 0 0 0 1px var(--blue);
+      box-shadow: inset 0 0 0 2px var(--blue);
     }
     .tpl-ed-field-card-top {
       display: flex;
@@ -2591,6 +2610,7 @@
       margin-bottom: 0;
       padding: 10px 12px;
       font-size: 16px;
+      line-height: 1.25;
     }
     .offer-fields select.field-inp {
       appearance: none;
@@ -3790,7 +3810,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v426</div>
+      <div class="ver" id="app-ver" title="განახლება">v427</div>
     </header>
 
     <div class="tabs">
@@ -3909,7 +3929,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v426</span>
+            <span id="settings-ver">v427</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -10626,7 +10646,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       const box = $('tpl-ed-limits');
       if (!box || box.dataset.dragBound === '1') return;
       box.dataset.dragBound = '1';
-      const LONG_MS = 380;
+      const LONG_MS = 350;
       let drag = null;
       let suppressClickUntil = 0;
 
@@ -10635,6 +10655,13 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       }
       function clearDragOver() {
         box.querySelectorAll('.tpl-ed-field-card.drag-over').forEach(el => el.classList.remove('drag-over'));
+      }
+      function clearTextSelection() {
+        try { window.getSelection()?.removeAllRanges(); } catch {}
+        try {
+          const ae = document.activeElement;
+          if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) ae.blur();
+        } catch {}
       }
       function endDrag(commit) {
         if (!drag) return;
@@ -10649,7 +10676,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         const toIndex = drag.toIndex;
         const id = drag.id;
         const moved = !!drag.active;
-        if (moved) suppressClickUntil = Date.now() + 400;
+        if (moved) suppressClickUntil = Date.now() + 450;
         drag = null;
         if (commit && moved && toIndex != null) reorderTplFieldTo(id, toIndex);
       }
@@ -10667,10 +10694,11 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         }
         return fields.length - 1;
       }
-
-      box.addEventListener('pointerdown', e => {
+      function startDragFromEvent(e) {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
-        if (e.target.closest('input, textarea, select, button, a, label')) return;
+        const onHandle = !!e.target.closest('.tpl-ed-drag-handle, .tpl-ed-field-card-top, .tpl-ed-field-type');
+        // Allow long-press on card chrome/handle; ignore pure typing targets unless handle/top
+        if (!onHandle && e.target.closest('input, textarea, select, button, a, label')) return;
         const card = e.target.closest('.tpl-ed-field-card');
         if (!card || !box.contains(card)) return;
         const id = card.dataset.fieldCard;
@@ -10687,11 +10715,14 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         drag.timer = setTimeout(() => {
           if (!drag || drag.id !== id) return;
           drag.active = true;
+          clearTextSelection();
           card.classList.add('dragging');
           try { card.setPointerCapture(e.pointerId); } catch {}
           try { navigator.vibrate?.(10); } catch {}
         }, LONG_MS);
-      });
+      }
+
+      box.addEventListener('pointerdown', startDragFromEvent);
 
       box.addEventListener('pointermove', e => {
         if (!drag) return;
@@ -10705,6 +10736,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
           return;
         }
         e.preventDefault();
+        clearTextSelection();
         const card = cardById(drag.id);
         if (card) card.style.transform = `translateY(${dy}px)`;
         const toIndex = targetIndexForY(e.clientY, drag.id);
@@ -10715,10 +10747,31 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
         if (over) over.classList.add('drag-over');
       }, { passive: false });
 
+      box.addEventListener('touchmove', e => {
+        if (drag && drag.active) e.preventDefault();
+      }, { passive: false });
+
       box.addEventListener('pointerup', () => endDrag(true));
       box.addEventListener('pointercancel', () => endDrag(false));
       box.addEventListener('click', e => {
         if (Date.now() < suppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+      box.addEventListener('contextmenu', e => {
+        if (drag && (drag.active || drag.timer)) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+      box.addEventListener('selectstart', e => {
+        if (drag && (drag.active || drag.timer)) {
+          e.preventDefault();
+        }
+      }, true);
+      box.addEventListener('copy', e => {
+        if (drag && drag.active) {
           e.preventDefault();
           e.stopPropagation();
         }
