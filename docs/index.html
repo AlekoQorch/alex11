@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v437</title>
+  <title>Cold Caller v438</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v437.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v437.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v438.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v438.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v437.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v438.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '437';
+    window.__CC_VER = '438';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1408,6 +1408,12 @@
       visibility: hidden !important;
       pointer-events: none !important;
     }
+    /* Any blocking modal: stop background scroll (does not hide UI — overlay covers it) */
+    html.cc-modal-lock,
+    body.cc-modal-lock {
+      overflow: hidden !important;
+      overscroll-behavior: none;
+    }
     .tpl-ed-head {
       flex: 0 0 auto;
       display: flex;
@@ -1614,6 +1620,7 @@
       backdrop-filter: blur(8px);
       box-sizing: border-box;
       overflow: hidden;
+      box-shadow: 0 100vh 0 100vh var(--overlay);
     }
     .tpl-field-name.hide { display: none; }
     .tpl-field-name-box {
@@ -1817,6 +1824,7 @@
       backdrop-filter: blur(8px);
       box-sizing: border-box;
       overflow: hidden;
+      box-shadow: 0 100vh 0 100vh rgba(0, 0, 0, 0.72);
     }
     .tpl-field-place.hide { display: none; }
     .tpl-field-place-box {
@@ -3162,6 +3170,8 @@
       z-index: 10000;
       box-sizing: border-box;
       overflow: hidden;
+      /* if iOS leaves a band under the keyboard, keep dim cover there too */
+      box-shadow: 0 100vh 0 100vh var(--overlay);
     }
     .box {
       background: var(--surface);
@@ -4151,7 +4161,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v437</div>
+      <div class="ver" id="app-ver" title="განახლება">v438</div>
     </header>
 
     <div class="tabs">
@@ -4277,7 +4287,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v437</span>
+            <span id="settings-ver">v438</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5979,31 +5989,36 @@ ${ALDAGI_DETAILS}`;
       if (!overlay || overlay.classList.contains('hide')) return;
       const vv = window.visualViewport;
       const box = overlay.querySelector(boxSel || '.tpl-field-place-box, .tpl-field-name-box, .send-modal-inner, .box');
-      if (!vv) {
-        overlay.style.top = '0';
-        overlay.style.left = '0';
-        overlay.style.right = '0';
-        overlay.style.bottom = '0';
-        overlay.style.height = '';
-        overlay.style.width = '';
+      // NEVER shrink the overlay to visualViewport — that leaves a hole where
+      // Dial/Templates peek through under the keyboard. Keep full-screen cover;
+      // only constrain the dialog box and pad the bottom for the keyboard.
+      overlay.style.top = '';
+      overlay.style.left = '';
+      overlay.style.right = '';
+      overlay.style.bottom = '';
+      overlay.style.height = '';
+      overlay.style.width = '';
+      overlay.style.transform = '';
+
+      const layoutH = window.innerHeight || document.documentElement.clientHeight || 0;
+      const vvTop = vv ? Math.max(0, vv.offsetTop || 0) : 0;
+      const vvH = vv ? Math.max(180, Math.round(vv.height || layoutH)) : layoutH;
+      const kb = Math.max(0, layoutH - vvTop - vvH);
+      const keyboardOpen = kb > 72;
+      if (keyboardOpen) {
+        overlay.style.paddingBottom = (kb + 10) + 'px';
       } else {
-        // Fit overlay to visible viewport so dialog + primary actions stay on screen
-        const top = Math.max(0, vv.offsetTop || 0);
-        const height = Math.max(180, Math.round(vv.height || window.innerHeight || 0));
-        overlay.style.top = top + 'px';
-        overlay.style.left = (vv.offsetLeft || 0) + 'px';
-        overlay.style.width = Math.round(vv.width || window.innerWidth) + 'px';
-        overlay.style.height = height + 'px';
-        overlay.style.bottom = 'auto';
-        overlay.style.right = 'auto';
+        overlay.style.paddingBottom = '';
       }
+
       if (box) {
         const apply = () => {
           const cs = getComputedStyle(overlay);
           const pt = parseFloat(cs.paddingTop) || 0;
           const pb = parseFloat(cs.paddingBottom) || 0;
-          const inner = Math.max(140, (overlay.clientHeight || 0) - pt - pb);
-          box.style.maxHeight = inner + 'px';
+          const byOverlay = Math.max(140, (overlay.clientHeight || 0) - pt - pb);
+          const byVisible = Math.max(140, vvH - 20);
+          box.style.maxHeight = Math.min(byOverlay, byVisible) + 'px';
           box.style.height = '';
         };
         apply();
@@ -6045,10 +6060,38 @@ ${ALDAGI_DETAILS}`;
         requestAnimationFrame(() => { try { window.scrollTo(0, y); } catch (_) {} });
       }
     }
+    function syncModalScrollLockFromDom() {
+      const root = document.documentElement;
+      const body = document.body;
+      if (body.classList.contains('tpl-editor-open')) {
+        root.classList.remove('cc-modal-lock');
+        body.classList.remove('cc-modal-lock');
+        return;
+      }
+      const anyOpen = TPL_VIEWPORT_MODALS.some(m => {
+        const el = $(m.id);
+        return el && !el.classList.contains('hide');
+      });
+      if (anyOpen) {
+        if (!body.classList.contains('cc-modal-lock')) {
+          window.__ccModalScrollY = window.scrollY || window.pageYOffset || 0;
+        }
+        root.classList.add('cc-modal-lock');
+        body.classList.add('cc-modal-lock');
+        body.style.overflow = 'hidden';
+      } else if (body.classList.contains('cc-modal-lock')) {
+        root.classList.remove('cc-modal-lock');
+        body.classList.remove('cc-modal-lock');
+        body.style.overflow = '';
+        const y = window.__ccModalScrollY || 0;
+        requestAnimationFrame(() => { try { window.scrollTo(0, y); } catch (_) {} });
+      }
+    }
     function syncTplPlaceToKeyboard() {
       // Never resize #tpl-editor here
       clearTplEditorKeyboardLayout();
       TPL_VIEWPORT_MODALS.forEach(m => syncTplModalToKeyboard(m.id, m.box));
+      syncModalScrollLockFromDom();
     }
     function bindTplPlaceKeyboard() {
       if (window.__ccTplPlaceKbBound) return;
@@ -6091,14 +6134,34 @@ ${ALDAGI_DETAILS}`;
       overlay.style.bottom = '';
       overlay.style.height = '';
       overlay.style.width = '';
+      overlay.style.transform = '';
+      overlay.style.paddingBottom = '';
       const box = overlay.querySelector('.tpl-field-place-box, .tpl-field-name-box, .send-modal-inner, .box');
       if (box) {
         box.style.maxHeight = '';
         box.style.height = '';
       }
+      syncModalScrollLockFromDom();
     }
     function clearTplPlaceKeyboardLayout() {
-      TPL_VIEWPORT_MODALS.forEach(m => clearTplModalKeyboardLayout(m.id));
+      TPL_VIEWPORT_MODALS.forEach(m => {
+        const overlay = $(m.id);
+        if (!overlay) return;
+        overlay.style.top = '';
+        overlay.style.left = '';
+        overlay.style.right = '';
+        overlay.style.bottom = '';
+        overlay.style.height = '';
+        overlay.style.width = '';
+        overlay.style.transform = '';
+        overlay.style.paddingBottom = '';
+        const box = overlay.querySelector(m.box);
+        if (box) {
+          box.style.maxHeight = '';
+          box.style.height = '';
+        }
+      });
+      syncModalScrollLockFromDom();
     }
     function openTplFieldPlace() {
       const box = $('tpl-field-place');
@@ -6981,7 +7044,6 @@ ${ALDAGI_DETAILS}`;
     function closeFieldModal() {
       $('field-modal')?.classList.add('hide');
       clearTplModalKeyboardLayout('field-modal');
-      if (!tplEditorState.open) document.body.style.overflow = '';
       pendingFieldTpl.id = '';
     }
     function saveFieldFromModal() {
@@ -9159,7 +9221,6 @@ The main requirement is that the car is in a washed condition. It must be photog
       tplPickerState.showAdd = false;
       $('tpl-picker-modal').classList.add('hide');
       clearTplModalKeyboardLayout('tpl-picker-modal');
-      document.body.style.overflow = '';
     }
 
     const pendingFill = { tpl: '', title: '', num: '', type: '', draft: {} };
@@ -9368,7 +9429,6 @@ The main requirement is that the car is in a washed condition. It must be photog
       $('tpl-fill-modal')?.classList.add('hide');
       clearTplModalKeyboardLayout('tpl-fill-modal');
       showTplFillErr('');
-      document.body.style.overflow = '';
     }
 
     function showTplFill(id, title) {
@@ -9595,7 +9655,6 @@ The main requirement is that the car is in a washed condition. It must be photog
     function closeSendModal() {
       $('send-modal').classList.add('hide');
       clearTplModalKeyboardLayout('send-modal');
-      document.body.style.overflow = '';
     }
 
     function confirmSend() {
