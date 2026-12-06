@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v431</title>
+  <title>Cold Caller v432</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v431.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v431.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v432.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v432.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v431.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v432.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '431';
+    window.__CC_VER = '432';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -4063,7 +4063,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v431</div>
+      <div class="ver" id="app-ver" title="განახლება">v432</div>
     </header>
 
     <div class="tabs">
@@ -4141,7 +4141,7 @@
               <button type="button" data-ui-lang="en">EN</button>
             </div>
           </div>
-          <p class="settings-hint" data-i18n="langHint">მთელი აპი — ტაბები, შაბლონები, ტექსტები და ღილაკები — ერთ ენაზე გადაერთვება.</p>
+          <p class="settings-hint" data-i18n="langHint">ტაბები, ღილაკები და ინტერფეისი. გასაგზავნი ტექსტის ენა ცალკე ირჩევა შაბლონებში (ქარ / EN).</p>
         </section>
 
         <section class="settings-card">
@@ -4182,7 +4182,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v431</span>
+            <span id="settings-ver">v432</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6989,17 +6989,17 @@ The main requirement is that the car is in a washed condition. It must be photog
     try {
       const savedUi = localStorage.getItem(UI_LANG_KEY);
       if (savedUi === 'en' || savedUi === 'ka') uiLangState = savedUi;
-      // whole-app language: message language always follows UI language
-      msgLangState = uiLangState;
-      localStorage.setItem(MSG_LANG_KEY, msgLangState);
+      const savedMsg = localStorage.getItem(MSG_LANG_KEY);
+      if (savedMsg === 'en' || savedMsg === 'ka') msgLangState = savedMsg;
+      else msgLangState = uiLangState; // first run: default msg lang to current UI lang
     } catch {}
     const UI_I18N = {
       ka: {
         settingsTitle: 'პარამეტრები',
         secLanguage: 'ენა',
         appLanguage: 'აპლიკაციის ენა',
-        msgLanguage: 'შაბლონების ენა',
-        langHint: 'მთელი აპი — ტაბები, შაბლონები, ტექსტები და ღილაკები — ერთ ენაზე გადაერთვება.',
+        msgLanguage: 'გასაგზავნი ტექსტის ენა',
+        langHint: 'ტაბები, ღილაკები და ინტერფეისი. გასაგზავნი ტექსტის ენა ცალკე ირჩევა შაბლონებში (ქარ / EN).',
         secAppearance: 'გარეგნობა',
         theme: 'თემა',
         themeDark: 'მუქი',
@@ -7297,8 +7297,8 @@ The main requirement is that the car is in a washed condition. It must be photog
         settingsTitle: 'Settings',
         secLanguage: 'Language',
         appLanguage: 'App language',
-        msgLanguage: 'Template language',
-        langHint: 'The whole app — tabs, templates, texts and buttons — switches to one language.',
+        msgLanguage: 'Outgoing text language',
+        langHint: 'Tabs, buttons and interface. Outgoing SMS/message language is chosen separately on Templates (KA / EN).',
         secAppearance: 'Appearance',
         theme: 'Theme',
         themeDark: 'Dark',
@@ -7859,31 +7859,23 @@ The main requirement is that the car is in a washed condition. It must be photog
       try { ensureCustomTextsEn(true); } catch {}
     }
     function setMsgLang(lang, opts) {
-      // Message language follows app language unless quiet internal sync
-      if (opts && opts.msgOnly) {
-        lockAllSmsEditing();
-        msgLangState = lang === 'en' ? 'en' : 'ka';
-        try { localStorage.setItem(MSG_LANG_KEY, msgLangState); } catch {}
-        refreshAllMsgLang();
-        syncMsgLangToggle();
-        if (!opts.quiet) {
-          showAppToast(msgLangState === 'en' ? uiT('toastMsgEn') : uiT('toastMsgKa'), 1600);
-        }
-        return;
+      // Templates KA/EN toggle — message/SMS text only (never changes app UI language)
+      lockAllSmsEditing();
+      msgLangState = lang === 'en' ? 'en' : 'ka';
+      try { localStorage.setItem(MSG_LANG_KEY, msgLangState); } catch {}
+      refreshAllMsgLang();
+      syncMsgLangToggle();
+      try { renderSmsList(); } catch {}
+      if (!(opts && opts.quiet)) {
+        showAppToast(msgLangState === 'en' ? uiT('toastMsgEn') : uiT('toastMsgKa'), 1600);
       }
-      setUiLang(lang, opts);
     }
     function setUiLang(lang, opts) {
+      // Settings — app UI language only (does not force message language)
       const next = lang === 'en' ? 'en' : 'ka';
       uiLangState = next;
-      msgLangState = next;
-      try {
-        localStorage.setItem(UI_LANG_KEY, uiLangState);
-        localStorage.setItem(MSG_LANG_KEY, msgLangState);
-      } catch {}
-      lockAllSmsEditing();
+      try { localStorage.setItem(UI_LANG_KEY, uiLangState); } catch {}
       applyUiLang();
-      refreshAllMsgLang();
       if (!(opts && opts.quiet)) {
         showAppToast(uiLangState === 'en' ? uiT('toastAppEn') : uiT('toastAppKa'), 1600);
       }
@@ -10787,7 +10779,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       const btn = e.target.closest('[data-msg-lang]');
       if (!btn) return;
       e.preventDefault();
-      setMsgLang(btn.dataset.msgLang);
+      setMsgLang(btn.dataset.msgLang, { msgOnly: true });
     });
     syncMsgLangToggle();
     renderSmsList();
