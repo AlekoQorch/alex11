@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v481</title>
+  <title>Cold Caller v482</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v481.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v481.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v482.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v482.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v481.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v482.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '481';
+    window.__CC_VER = '482';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1401,6 +1401,10 @@
       overscroll-behavior: none;
       touch-action: none;
       height: 100% !important;
+      height: 100dvh !important;
+      min-height: 100% !important;
+      min-height: 100dvh !important;
+      min-height: -webkit-fill-available !important;
       width: 100% !important;
       background: var(--bg) !important;
     }
@@ -2028,9 +2032,9 @@
     .tpl-ed-foot #tpl-ed-next {
       flex: 1 1 0;
     }
-    /* Field pick: compact bottom sheet over a full-screen dim overlay.
-       Lives under <body> (not #tpl-editor) so overflow:hidden cannot clip it.
-       Overlay covers any iOS shortfall; the sheet itself is the smaller window. */
+    /* Field pick: centered sheet over a full-screen dim overlay.
+       Overlay geometry is owned by layoutFieldPickCover() (visualViewport +
+       -webkit-fill-available probe). Do not rely on color-matching underlays. */
     .tpl-field-pick {
       position: fixed;
       top: 0;
@@ -4188,7 +4192,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v481</div>
+      <div class="ver" id="app-ver" title="განახლება">v482</div>
     </header>
 
     <div class="tabs">
@@ -4314,7 +4318,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v481</span>
+            <span id="settings-ver">v482</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5918,16 +5922,75 @@ ${ALDAGI_DETAILS}`;
         placeCaretBeforeChip(chip, ed);
       });
     }
+    function measureCssFillHeight() {
+      // iOS: innerHeight / visualViewport can be ~50–60px short of the paintable
+      // area when body is position:fixed. 100dvh / -webkit-fill-available tracks it.
+      const el = document.createElement('div');
+      el.setAttribute('data-cc-fill-probe', '1');
+      el.style.cssText = [
+        'position:fixed',
+        'top:0',
+        'left:0',
+        'width:0',
+        'margin:0',
+        'padding:0',
+        'border:0',
+        'visibility:hidden',
+        'pointer-events:none',
+        'height:100vh',
+        'height:100dvh',
+        'height:-webkit-fill-available'
+      ].join(';');
+      document.documentElement.appendChild(el);
+      const h = el.getBoundingClientRect().height || 0;
+      el.remove();
+      return h;
+    }
+    function measureSafeAreaInsets() {
+      const el = document.createElement('div');
+      el.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+      document.documentElement.appendChild(el);
+      const cs = getComputedStyle(el);
+      const insets = {
+        top: parseFloat(cs.paddingTop) || 0,
+        right: parseFloat(cs.paddingRight) || 0,
+        bottom: parseFloat(cs.paddingBottom) || 0,
+        left: parseFloat(cs.paddingLeft) || 0
+      };
+      el.remove();
+      return insets;
+    }
+    function clearFieldPickShellOverrides() {
+      try {
+        document.documentElement.style.height = '';
+        document.documentElement.style.minHeight = '';
+        document.body.style.height = '';
+        document.body.style.minHeight = '';
+        document.body.style.top = '';
+        document.body.style.bottom = '';
+        const ed = $('tpl-editor');
+        if (ed) {
+          ed.style.height = '';
+          ed.style.minHeight = '';
+          ed.style.top = '';
+          ed.style.bottom = '';
+        }
+      } catch (_) {}
+    }
     function clearFieldPickCover() {
       const pick = $('tpl-field-pick');
-      if (!pick) return;
-      pick.style.top = '';
-      pick.style.left = '';
-      pick.style.right = '';
-      pick.style.bottom = '';
-      pick.style.width = '';
-      pick.style.height = '';
-      pick.style.minHeight = '';
+      if (pick) {
+        pick.style.top = '';
+        pick.style.left = '';
+        pick.style.right = '';
+        pick.style.bottom = '';
+        pick.style.width = '';
+        pick.style.height = '';
+        pick.style.minHeight = '';
+        pick.style.transform = '';
+      }
+      clearFieldPickShellOverrides();
+      window.__ccPickMetrics = null;
     }
     function layoutFieldPickCover() {
       const pick = $('tpl-field-pick');
@@ -5935,22 +5998,106 @@ ${ALDAGI_DETAILS}`;
         clearFieldPickCover();
         return;
       }
-      // Pin the dim overlay to the visible viewport; sheet height comes from CSS max-height.
+      // Keep overlay under <html> so a short position:fixed <body> cannot trap it.
+      if (pick.parentElement !== document.documentElement) {
+        document.documentElement.appendChild(pick);
+      }
+
       const vv = window.visualViewport;
-      const layoutH = Math.max(
-        window.innerHeight || 0,
-        document.documentElement ? document.documentElement.clientHeight || 0 : 0
+      const safe = measureSafeAreaInsets();
+      const fillH = measureCssFillHeight();
+      const innerH = window.innerHeight || 0;
+      const clientH = document.documentElement ? document.documentElement.clientHeight || 0 : 0;
+      const vvTop = vv ? (vv.offsetTop || 0) : 0;
+      const vvLeft = vv ? (vv.offsetLeft || 0) : 0;
+      const vvH = vv ? (vv.height || 0) : 0;
+      const vvW = vv ? (vv.width || 0) : (window.innerWidth || 0);
+      const vvBottom = vvTop + vvH;
+      let screenCss = 0;
+      try {
+        if (window.screen && screen.height) {
+          const dpr = window.devicePixelRatio || 1;
+          // screen.height is device px on real iOS, already CSS px in some WebViews.
+          screenCss = screen.height > (innerH || 1) * 1.35
+            ? Math.round(screen.height / dpr)
+            : Math.round(screen.height);
+        }
+      } catch (_) {}
+
+      // Cover must reach every measured bottom — never trust a single metric on iOS.
+      const coverBottom = Math.ceil(Math.max(
+        innerH,
+        clientH,
+        vvBottom,
+        fillH,
+        screenCss,
+        innerH + safe.bottom,
+        fillH + (fillH < innerH + safe.bottom ? safe.bottom : 0)
+      ));
+
+      // Expand the fixed editor shell so it is not shorter than the overlay.
+      document.documentElement.style.height = coverBottom + 'px';
+      document.documentElement.style.minHeight = coverBottom + 'px';
+      if (document.body.classList.contains('tpl-editor-open')) {
+        document.body.style.top = '0px';
+        document.body.style.bottom = 'auto';
+        document.body.style.height = coverBottom + 'px';
+        document.body.style.minHeight = coverBottom + 'px';
+      }
+      const ed = $('tpl-editor');
+      if (ed && !ed.classList.contains('hide')) {
+        ed.style.top = '0px';
+        ed.style.bottom = 'auto';
+        ed.style.height = coverBottom + 'px';
+        ed.style.minHeight = coverBottom + 'px';
+      }
+
+      // Geometry: pin to visualViewport origin, stretch to coverBottom.
+      // Prefer explicit height over bottom:0 so a short containing block cannot clip us.
+      const top = Math.max(0, Math.floor(vvTop));
+      const left = Math.floor(vvLeft);
+      const width = Math.max(
+        vvW || window.innerWidth || 0,
+        document.documentElement ? document.documentElement.clientWidth || 0 : 0
       );
-      const vvBottom = vv ? Math.ceil((vv.offsetTop || 0) + (vv.height || 0)) : layoutH;
-      const h = Math.max(layoutH, vvBottom);
+      const height = Math.max(1, coverBottom - top);
+
       pick.style.position = 'fixed';
-      pick.style.top = '0px';
-      pick.style.left = '0px';
-      pick.style.right = '0px';
+      pick.style.top = top + 'px';
+      pick.style.left = left + 'px';
+      pick.style.right = 'auto';
       pick.style.bottom = 'auto';
-      pick.style.width = '100%';
-      pick.style.height = h + 'px';
-      pick.style.minHeight = '';
+      pick.style.width = width + 'px';
+      pick.style.height = height + 'px';
+      pick.style.minHeight = height + 'px';
+      pick.style.transform = 'none';
+
+      // Measure and correct any remaining shortfall against the visible viewport.
+      const rect = pick.getBoundingClientRect();
+      const needBottom = Math.max(
+        window.innerHeight || 0,
+        vv ? (vv.offsetTop + vv.height) : 0,
+        coverBottom
+      );
+      const shortfall = needBottom - rect.bottom;
+      if (shortfall > 0.5) {
+        const next = Math.ceil(height + shortfall);
+        pick.style.height = next + 'px';
+        pick.style.minHeight = next + 'px';
+      }
+
+      const finalRect = pick.getBoundingClientRect();
+      window.__ccPickMetrics = {
+        innerH, clientH, vvTop, vvLeft, vvH, vvW, vvBottom,
+        fillH, screenCss, safe, coverBottom,
+        pick: {
+          top: finalRect.top,
+          bottom: finalRect.bottom,
+          height: finalRect.height,
+          width: finalRect.width
+        },
+        shortfallAfter: Math.max(0, needBottom - finalRect.bottom)
+      };
     }
     function bindFieldPickCover() {
       if (window.__ccFieldPickCoverBound) return;
@@ -5979,7 +6126,10 @@ ${ALDAGI_DETAILS}`;
       pick.setAttribute('aria-hidden', 'false');
       bindFieldPickCover();
       layoutFieldPickCover();
-      requestAnimationFrame(() => layoutFieldPickCover());
+      requestAnimationFrame(() => {
+        layoutFieldPickCover();
+        requestAnimationFrame(() => layoutFieldPickCover());
+      });
     }
     function closeFieldPick() {
       const pick = $('tpl-field-pick');
