@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v471</title>
+  <title>Cold Caller v472</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v471.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v471.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v472.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v472.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v471.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v472.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '471';
+    window.__CC_VER = '472';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1602,12 +1602,12 @@
     }
     .tpl-ed-caret-hint {
       margin: 8px 0 0;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--accent-soft-2);
-      color: var(--blue);
-      font-size: 12px;
-      line-height: 1.35;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--dim);
+      font-size: 13px;
+      line-height: 1.4;
       word-break: break-word;
     }
     .tpl-field-name {
@@ -2479,7 +2479,7 @@
       font-family: inherit;
       cursor: pointer;
     }
-    /* Template nav — solid surface into the home-indicator zone (no dead --bg strip) */
+    /* Template nav — same --bg as editor so safe-area is not a different color bar */
     .tpl-ed-foot {
       flex: 0 0 auto;
       display: flex;
@@ -2487,15 +2487,17 @@
       gap: 6px;
       box-sizing: border-box;
       margin: 0;
-      padding: 8px 12px;
-      padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
-      background: var(--surface);
+      padding: 8px 12px 0;
+      /* keep buttons low; paint home-indicator with the SAME bg via shadow */
+      padding-bottom: 0;
+      background: var(--bg);
       border-top: 1px solid var(--bar-border);
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 6; /* above field-pick overlay so chrome is continuous */
+      z-index: 6;
+      box-shadow: 0 max(34px, env(safe-area-inset-bottom, 0px)) 0 max(34px, env(safe-area-inset-bottom, 0px)) var(--bg);
     }
     .tpl-ed-foot button {
       flex: 1 1 0;
@@ -3944,8 +3946,9 @@
       border-color: var(--hairline);
     }
     html[data-theme="light"] .tpl-ed-foot {
-      background: var(--surface);
+      background: var(--bg);
       border-color: var(--hairline);
+      box-shadow: 0 max(34px, env(safe-area-inset-bottom, 0px)) 0 max(34px, env(safe-area-inset-bottom, 0px)) var(--bg);
     }
     html[data-theme="light"] .tpl-ed-steps {
       gap: 6px;
@@ -4081,8 +4084,8 @@
       color: #c9342a;
     }
     html[data-theme="light"] .tpl-ed-caret-hint {
-      color: var(--blue);
-      background: var(--accent-soft);
+      color: var(--dim);
+      background: transparent;
     }
     html[data-theme="light"] .tpl-ed-token {
       color: var(--blue);
@@ -4191,7 +4194,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v471</div>
+      <div class="ver" id="app-ver" title="განახლება">v472</div>
     </header>
 
     <div class="tabs">
@@ -4317,7 +4320,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v471</span>
+            <span id="settings-ver">v472</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6089,8 +6092,8 @@ ${ALDAGI_DETAILS}`;
         try {
           const meta = document.querySelector('meta[name="theme-color"]');
           const cs = getComputedStyle(document.documentElement);
-          const surface = (cs.getPropertyValue('--surface') || '').trim();
-          if (meta && surface) meta.setAttribute('content', surface);
+          const bg = (cs.getPropertyValue('--bg') || '').trim();
+          if (meta && bg) meta.setAttribute('content', bg);
         } catch (_) {}
         clearTplEditorKeyboardLayout();
       } else {
