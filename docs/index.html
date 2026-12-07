@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v457</title>
+  <title>Cold Caller v458</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v457.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v457.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v458.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v458.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v457.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v458.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '457';
+    window.__CC_VER = '458';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1390,7 +1390,9 @@
     /* When editor is open, never let Dial/Templates/Bulk peek through */
     html.tpl-editor-open,
     body.tpl-editor-open {
-      overflow: hidden !important;
+      /* IMPORTANT: do NOT set overflow:hidden on html/body — on iOS it clips
+         position:fixed/absolute footers that sit on the bottom edge. */
+      overflow: visible !important;
       overscroll-behavior: none;
       touch-action: none;
       height: 100% !important;
@@ -1400,6 +1402,8 @@
     body.tpl-editor-open {
       position: fixed !important;
       inset: 0 !important;
+      /* scroll lock without clipping the footer */
+      overflow: visible !important;
     }
     body.tpl-editor-open .app,
     body.tpl-editor-open #action-bar {
@@ -2207,7 +2211,7 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 14px 14px 24px;
-      padding-bottom: calc(24px + 88px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(24px + 72px);
       background: var(--bg);
     }
     .tpl-ed-sms-card { margin: 0; }
@@ -2467,22 +2471,21 @@
       cursor: pointer;
     }
     .tpl-ed-foot {
-      /* Stick to the very bottom edge of the screen */
-      display: none;
-      position: fixed;
+      /* Inside #tpl-editor, pinned to its bottom edge.
+         No negative bottom (gets clipped). No safe-area padding under buttons
+         (that empty band made them look raised). */
+      display: flex;
+      position: absolute;
       left: 0;
       right: 0;
-      bottom: -14px;
+      bottom: 0;
       gap: 8px;
       padding: 8px 16px 0;
+      margin: 0;
       border-top: 1px solid var(--bar-border);
       background: var(--bg);
-      z-index: 10020;
+      z-index: 5;
       box-sizing: border-box;
-      box-shadow: 0 64px 0 0 var(--bg);
-    }
-    body.tpl-editor-open .tpl-ed-foot {
-      display: flex !important;
     }
     .tpl-ed-foot button {
       flex: 1;
@@ -4170,7 +4173,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v457</div>
+      <div class="ver" id="app-ver" title="განახლება">v458</div>
     </header>
 
     <div class="tabs">
@@ -4296,7 +4299,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v457</span>
+            <span id="settings-ver">v458</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4320,12 +4323,6 @@
     <button class="go" id="start" type="button" data-i18n="start">დაწყება</button>
     <button class="stop hide" id="stop" type="button" data-i18n="stop">გაჩერება</button>
   </div>
-    <div class="tpl-ed-foot">
-      <button type="button" id="tpl-ed-cancel" data-i18n="cancel">გაუქმება</button>
-      <button type="button" id="tpl-ed-back" class="hide" data-i18n="back">უკან</button>
-      <button type="button" id="tpl-ed-next" data-i18n="next">შემდეგი</button>
-      <button type="button" class="tpl-ed-save hide" id="tpl-ed-save" data-i18n="save">შენახვა</button>
-    </div>
 
 
   <div class="overlay hide" id="after-call-modal">
@@ -4424,6 +4421,12 @@
           </div>
         </div>
       </section>
+    </div>
+    <div class="tpl-ed-foot">
+      <button type="button" id="tpl-ed-cancel" data-i18n="cancel">გაუქმება</button>
+      <button type="button" id="tpl-ed-back" class="hide" data-i18n="back">უკან</button>
+      <button type="button" id="tpl-ed-next" data-i18n="next">შემდეგი</button>
+      <button type="button" class="tpl-ed-save hide" id="tpl-ed-save" data-i18n="save">შენახვა</button>
     </div>
     <div id="tpl-field-pick" class="tpl-field-pick hide" aria-hidden="true">
       <div class="tpl-field-pick-box">
