@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v485</title>
+  <title>Cold Caller v486</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v485.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v485.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v486.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v486.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v485.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v486.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '485';
+    window.__CC_VER = '486';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2049,9 +2049,9 @@
       align-items: center;
       justify-content: center;
       margin: 0;
-      padding: max(12px, env(safe-area-inset-top, 0px))
+      padding: calc(env(safe-area-inset-top, 0px) + 24px)
                14px
-               max(12px, env(safe-area-inset-bottom, 0px));
+               calc(env(safe-area-inset-bottom, 0px) + 24px);
       background: rgba(0, 0, 0, 0.55);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
@@ -2063,7 +2063,7 @@
     .tpl-field-pick-box {
       flex: 0 1 auto;
       width: min(420px, 100%);
-      max-height: calc(100dvh - 24px);
+      max-height: 100%;
       min-height: 0;
       margin: 0;
       padding: 14px;
@@ -4192,7 +4192,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v485</div>
+      <div class="ver" id="app-ver" title="განახლება">v486</div>
     </header>
 
     <div class="tabs">
@@ -4318,7 +4318,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v485</span>
+            <span id="settings-ver">v486</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5958,7 +5958,6 @@ ${ALDAGI_DETAILS}`;
       if (pick.parentElement !== document.body) {
         document.body.appendChild(pick);
       }
-      clearFieldPickCover();
     }
     function openFieldPick(opts = {}) {
       const pick = $('tpl-field-pick');
@@ -7472,10 +7471,10 @@ The main requirement is that the car is in a washed condition. It must be photog
         typeMoney: 'თანხა',
         typeMoneyDesc: 'დოლარი / ლარი (ძირითადი $)',
         demoMoney: 'თანხა',
-        typeDropdown: uiT('typeDropdown'),
+        typeDropdown: 'ჩამოსაშლელი',
         typeDropdownDesc: 'სია არჩევანით',
         demoChoice: 'არჩევანი',
-        demoOpt2: uiTf('optionN',{n:2}),
+        demoOpt2: 'ოფცია 2',
         typeButtons: 'ღილაკები',
         typeButtonsDesc: 'თანხა ან პროცენტი',
         typeToggle: 'მონიშვნა',
@@ -7507,7 +7506,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         layout: 'განლაგება',
         layoutRow: 'სიგანეზე (ღილაკები რიგში)',
         layoutCol: 'სიგრძეზე (ღილაკები ქვემოთ)',
-        layoutDropdown: uiT('typeDropdown'),
+        layoutDropdown: 'ჩამოსაშლელი',
         fromWhichMoney: 'რომელი თანხიდან?',
         add: 'დამატება',
         sendTitle: 'გაგზავნა',
@@ -7524,8 +7523,8 @@ The main requirement is that the car is in a washed condition. It must be photog
         phPlaceEmpty: 'ტექსტი ჯერ ცარიელია',
         nextDot: 'შემდეგი: {n}',
         sentNext: 'გაგზავნილია · შემდეგი ({a}/{b})',
-        sentFinish: uiT('sentFinish'),
-        skipFinish: uiT('skipFinish'),
+        sentFinish: 'გაგზავნილია · დასრულება',
+        skipFinish: 'გამოტოვება · დასრულება',
         tplAddPlus: '+ დამატება',
         
         nameEllipsis: 'სახელი…',
@@ -7543,14 +7542,14 @@ The main requirement is that the car is in a washed condition. It must be photog
         fieldWord: 'ველი',
         phExample1k: 'მაგ: 1000',
 
-        channelPick: uiT('channelPick'),
-        quickSend: uiT('quickSend'),
+        channelPick: 'არხის არჩევა',
+        quickSend: 'სწრაფი გაგზავნა',
         pinOn: 'სწრაფ გაგზავნაში ჩართვა',
-        pinOff: uiT('pinOff'),
+        pinOff: 'სწრაფი გაგზავნიდან ამოღება',
         newField: 'ახალი ველი',
         delOption: 'ვარიანტის წაშლა',
-        layoutWide: uiT('layoutWide'),
-        layoutTall: uiT('layoutTall'),
+        layoutWide: 'სიგანეზე',
+        layoutTall: 'სიგრძეზე',
         limitWord: 'ლიმიტი',
         dayStats: 'დღეს: {n} ზარი',
         refreshing: 'განახლება…'
