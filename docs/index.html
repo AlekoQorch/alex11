@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v482</title>
+  <title>Cold Caller v483</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v482.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v482.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v483.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v483.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v482.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v483.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '482';
+    window.__CC_VER = '483';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -4193,7 +4193,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v482</div>
+      <div class="ver" id="app-ver" title="განახლება">v483</div>
     </header>
 
     <div class="tabs">
@@ -4319,7 +4319,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v482</span>
+            <span id="settings-ver">v483</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5994,6 +5994,7 @@ ${ALDAGI_DETAILS}`;
       window.__ccPickMetrics = null;
     }
     function layoutFieldPickCover() {
+      // v483: pages redeploy after v482 merge (native pages build stuck queued)
       const pick = $('tpl-field-pick');
       if (!pick || pick.classList.contains('hide')) {
         clearFieldPickCover();
