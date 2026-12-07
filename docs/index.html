@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v463</title>
+  <title>Cold Caller v464</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v463.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v463.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v464.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v464.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v463.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v464.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '463';
+    window.__CC_VER = '464';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1405,8 +1405,7 @@
       /* scroll lock without clipping the footer */
       overflow: visible !important;
     }
-    body.tpl-editor-open .app,
-    body.tpl-editor-open #action-bar {
+    body.tpl-editor-open .app {
       visibility: hidden !important;
       pointer-events: none !important;
     }
@@ -2020,8 +2019,8 @@
       font-family: inherit;
       cursor: pointer;
     }
-    .tpl-ed-foot #tpl-ed-back,
-    .tpl-ed-foot #tpl-ed-next {
+    .tpl-bar-row #tpl-ed-back,
+    .tpl-bar-row #tpl-ed-next {
       flex: 1 1 0;
       padding: 14px;
       border: 1px solid var(--border);
@@ -2033,7 +2032,7 @@
       font-family: inherit;
       cursor: pointer;
     }
-    .tpl-ed-foot #tpl-ed-next {
+    .tpl-bar-row #tpl-ed-next {
       border-color: var(--chip-on-bd);
       background: var(--chip-on-bg);
       color: var(--chip-on-fg);
@@ -2470,39 +2469,43 @@
       font-family: inherit;
       cursor: pointer;
     }
-    .tpl-ed-foot {
-      /* Identical docking to .bar (დაწყება) */
+    /* Template nav reuses #action-bar (.bar) — same height as დაწყება */
+    .tpl-bar-row {
       display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 10020;
+      width: 100%;
       gap: 8px;
-      padding: 12px 16px;
-      padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
-      background: var(--bg);
-      border-top: 1px solid var(--bar-border);
       box-sizing: border-box;
     }
-    body.tpl-editor-open .tpl-ed-foot {
-      display: flex !important;
-    }
-    .tpl-ed-foot button {
+    .tpl-bar-row button {
       flex: 1;
-      padding: 14px 12px;
-      border-radius: 12px;
-      font-size: 15px;
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      font-size: 17px;
       font-weight: 700;
       font-family: inherit;
+      letter-spacing: -0.01em;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
     }
-    .tpl-ed-foot .tpl-ed-save {
+    .tpl-bar-row .tpl-ed-save,
+    .tpl-bar-row #tpl-ed-next {
       border-color: transparent;
       background: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
+    }
+    body.tpl-editor-open #action-bar {
+      display: block !important; /* override .hide when opened from Templates tab */
+      visibility: visible !important;
+      pointer-events: auto !important;
+      z-index: 10020;
+    }
+    body.tpl-editor-open #action-bar > .go,
+    body.tpl-editor-open #action-bar > .stop {
+      display: none !important;
+    }
+    body.tpl-editor-open #tpl-bar-row {
+      display: flex !important;
     }
     .sms-card .tpl-edit-open {
       width: 100%;
@@ -3738,15 +3741,15 @@
     /* Primary / secondary / destructive buttons */
     html[data-theme="light"] .bar .go,
     html[data-theme="light"] .box .go,
-    html[data-theme="light"] .tpl-ed-foot #tpl-ed-next,
-    html[data-theme="light"] .tpl-ed-foot .tpl-ed-save {
+    html[data-theme="light"] .tpl-bar-row #tpl-ed-next,
+    html[data-theme="light"] .tpl-bar-row .tpl-ed-save {
       background: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
       border-color: transparent;
       box-shadow: 0 1px 2px rgba(77, 159, 255, 0.22);
     }
     html[data-theme="light"] .box .skip,
-    html[data-theme="light"] .tpl-ed-foot #tpl-ed-back,
+    html[data-theme="light"] .tpl-bar-row #tpl-ed-back,
     html[data-theme="light"] .tpl-ed-x,
     html[data-theme="light"] .settings-actions button:not(.danger),
     html[data-theme="light"] .tools .tool-btns button:not(.red) {
@@ -3756,7 +3759,7 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
     html[data-theme="light"] .box .skip:active,
-    html[data-theme="light"] .tpl-ed-foot #tpl-ed-back:active,
+    html[data-theme="light"] .tpl-bar-row #tpl-ed-back:active,
     html[data-theme="light"] .settings-actions button:not(.danger):active,
     html[data-theme="light"] .tools .tool-btns button:not(.red):active {
       background: var(--soft-fill);
@@ -3926,7 +3929,7 @@
       -webkit-backdrop-filter: none;
       border-color: var(--hairline);
     }
-    html[data-theme="light"] .tpl-ed-foot {
+    html[data-theme="light"] #tpl-bar-row {
       background: var(--bg);
       border-color: var(--bar-border);
     }
@@ -4174,7 +4177,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v463</div>
+      <div class="ver" id="app-ver" title="განახლება">v464</div>
     </header>
 
     <div class="tabs">
@@ -4300,7 +4303,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v463</span>
+            <span id="settings-ver">v464</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4323,13 +4326,13 @@
   <div class="bar" id="action-bar">
     <button class="go" id="start" type="button" data-i18n="start">დაწყება</button>
     <button class="stop hide" id="stop" type="button" data-i18n="stop">გაჩერება</button>
-  </div>
-    <div class="tpl-ed-foot">
+    <div class="tpl-bar-row hide" id="tpl-bar-row" aria-hidden="true">
       <button type="button" id="tpl-ed-cancel" data-i18n="cancel">გაუქმება</button>
       <button type="button" id="tpl-ed-back" class="hide" data-i18n="back">უკან</button>
       <button type="button" id="tpl-ed-next" data-i18n="next">შემდეგი</button>
       <button type="button" class="tpl-ed-save hide" id="tpl-ed-save" data-i18n="save">შენახვა</button>
     </div>
+  </div>
 
 
 
@@ -6059,6 +6062,8 @@ ${ALDAGI_DETAILS}`;
     function setTplEditorAppCover(on) {
       const root = document.documentElement;
       const body = document.body;
+      const bar = $('action-bar');
+      const row = $('tpl-bar-row');
       if (on) {
         if (!body.classList.contains('tpl-editor-open')) {
           window.__ccTplEdScrollY = window.scrollY || window.pageYOffset || 0;
@@ -6066,15 +6071,31 @@ ${ALDAGI_DETAILS}`;
         root.classList.add('tpl-editor-open');
         body.classList.add('tpl-editor-open');
         body.style.overflow = 'hidden';
+        if (bar) bar.classList.remove('hide');
+        if (row) {
+          row.classList.remove('hide');
+          row.setAttribute('aria-hidden', 'false');
+        }
         clearTplEditorKeyboardLayout();
       } else {
         root.classList.remove('tpl-editor-open');
         body.classList.remove('tpl-editor-open');
         body.style.overflow = '';
         body.style.top = '';
+        if (row) {
+          row.classList.add('hide');
+          row.setAttribute('aria-hidden', 'true');
+        }
         clearTplEditorKeyboardLayout();
         const y = window.__ccTplEdScrollY || 0;
         requestAnimationFrame(() => { try { window.scrollTo(0, y); } catch (_) {} });
+        // restore dial/bulk bar visibility for current tab (same rule as goTab)
+        try {
+          if (bar) {
+            const v = document.querySelector('.tabs button.on')?.dataset?.v || 'dial';
+            bar.classList.toggle('hide', v !== 'dial' && v !== 'bulk');
+          }
+        } catch (_) {}
       }
     }
     function syncModalScrollLockFromDom() {
