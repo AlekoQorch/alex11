@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v484</title>
+  <title>Cold Caller v485</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v484.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v484.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v485.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v485.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v484.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v485.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '484';
+    window.__CC_VER = '485';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2038,56 +2038,35 @@
     .tpl-ed-foot #tpl-ed-next {
       flex: 1 1 0;
     }
-    /* Field pick: centered sheet over a full-screen opaque overlay.
-       Overlay must be solid --bg (not translucent) so any iOS shortfall cannot
-       reveal a lighter underlay. Geometry: inset 0 + 100dvh; JS reinforces. */
+    /* Field pick: centered card over blurred dim overlay (same strip-hide trick as .overlay). */
     .tpl-field-pick {
       position: fixed;
       inset: 0;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
       width: 100%;
       height: 100%;
-      height: 100vh;
-      height: 100dvh;
-      min-height: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      min-height: -webkit-fill-available;
       z-index: 10050;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       margin: 0;
       padding: max(12px, env(safe-area-inset-top, 0px))
                14px
-               max(12px, env(safe-area-inset-bottom, 0px))
-               14px;
-      background: var(--bg);
-      background-color: var(--bg);
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
+               max(12px, env(safe-area-inset-bottom, 0px));
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       box-sizing: border-box;
       overflow: hidden;
+      box-shadow: 0 100vh 0 100vh rgba(0, 0, 0, 0.55);
     }
     .tpl-field-pick.hide { display: none !important; }
-    /* Lock page scroll while the field-pick overlay is open */
-    html:has(#tpl-field-pick:not(.hide)),
-    body:has(#tpl-field-pick:not(.hide)) {
-      overflow: hidden !important;
-    }
     .tpl-field-pick-box {
       flex: 0 1 auto;
       width: min(420px, 100%);
-      max-height: calc(100vh - 24px);
       max-height: calc(100dvh - 24px);
       min-height: 0;
       margin: 0;
       padding: 14px;
-      padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--elevated);
@@ -2496,7 +2475,7 @@
       font-family: inherit;
       cursor: pointer;
     }
-    /* Template nav — flush to physical bottom; no safe-area pad under buttons */
+    /* Template nav — absolute to editor bottom edge */
     .tpl-ed-foot {
       flex: 0 0 auto;
       display: flex;
@@ -2504,19 +2483,16 @@
       gap: 6px;
       box-sizing: border-box;
       margin: 0;
-      padding: 8px 12px 0;
-      padding-bottom: 0 !important;
+      padding: 8px 12px env(safe-area-inset-bottom, 0px);
       background: var(--bg);
       border-top: 1px solid var(--bar-border);
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0 !important;
+      bottom: 0;
       z-index: 3;
     }
-    /* While field picker is open, hide foot so bottom is one dim color */
-    html:has(#tpl-field-pick:not(.hide)) .tpl-ed-foot,
-    body:has(#tpl-field-pick:not(.hide)) .tpl-ed-foot,
+    body.field-pick-open .tpl-ed-foot,
     #tpl-editor:has(#tpl-field-place:not(.hide)) .tpl-ed-foot,
     #tpl-editor:has(#tpl-field-name:not(.hide)) .tpl-ed-foot,
     #tpl-editor:has(#tpl-field-swap:not(.hide)) .tpl-ed-foot {
@@ -4216,7 +4192,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v484</div>
+      <div class="ver" id="app-ver" title="განახლება">v485</div>
     </header>
 
     <div class="tabs">
@@ -4342,7 +4318,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v484</span>
+            <span id="settings-ver">v485</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5946,59 +5922,19 @@ ${ALDAGI_DETAILS}`;
         placeCaretBeforeChip(chip, ed);
       });
     }
-    function measureCssFillHeight() {
-      // iOS: innerHeight / visualViewport can be ~50–60px short of the paintable
-      // area when body is position:fixed. 100dvh / -webkit-fill-available tracks it.
-      const el = document.createElement('div');
-      el.setAttribute('data-cc-fill-probe', '1');
-      el.style.cssText = [
-        'position:fixed',
-        'top:0',
-        'left:0',
-        'width:0',
-        'margin:0',
-        'padding:0',
-        'border:0',
-        'visibility:hidden',
-        'pointer-events:none',
-        'height:100vh',
-        'height:100dvh',
-        'height:-webkit-fill-available'
-      ].join(';');
-      document.documentElement.appendChild(el);
-      const h = el.getBoundingClientRect().height || 0;
-      el.remove();
-      return h;
-    }
-    function measureSafeAreaInsets() {
-      const el = document.createElement('div');
-      el.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
-      document.documentElement.appendChild(el);
-      const cs = getComputedStyle(el);
-      const insets = {
-        top: parseFloat(cs.paddingTop) || 0,
-        right: parseFloat(cs.paddingRight) || 0,
-        bottom: parseFloat(cs.paddingBottom) || 0,
-        left: parseFloat(cs.paddingLeft) || 0
-      };
-      el.remove();
-      return insets;
-    }
     function clearFieldPickShellOverrides() {
       try {
-        document.documentElement.style.height = '';
-        document.documentElement.style.minHeight = '';
-        document.body.style.height = '';
-        document.body.style.minHeight = '';
-        document.body.style.top = '';
-        document.body.style.bottom = '';
+        const root = document.documentElement;
+        const body = document.body;
         const ed = $('tpl-editor');
-        if (ed) {
-          ed.style.height = '';
-          ed.style.minHeight = '';
-          ed.style.top = '';
-          ed.style.bottom = '';
-        }
+        [root, body, ed].forEach((el) => {
+          if (!el) return;
+          el.style.height = '';
+          el.style.minHeight = '';
+          el.style.top = '';
+          el.style.bottom = '';
+          el.style.transform = '';
+        });
       } catch (_) {}
     }
     function clearFieldPickCover() {
@@ -6014,129 +5950,15 @@ ${ALDAGI_DETAILS}`;
         pick.style.transform = '';
       }
       clearFieldPickShellOverrides();
-      window.__ccPickMetrics = null;
     }
     function layoutFieldPickCover() {
-      // v484: pages redeploy after v482 merge (native pages build stuck queued)
       const pick = $('tpl-field-pick');
-      if (!pick || pick.classList.contains('hide')) {
-        clearFieldPickCover();
-        return;
-      }
-      // Keep under <body> so body:has(#tpl-field-pick) foot-hide rules keep working.
-      // Geometry escape hatch is expanding the fixed body/html/#tpl-editor shell below.
+      if (!pick || pick.classList.contains('hide')) return;
+      // Only ensure the overlay is a direct child of <body>. No inline geometry.
       if (pick.parentElement !== document.body) {
         document.body.appendChild(pick);
       }
-
-      const vv = window.visualViewport;
-      const safe = measureSafeAreaInsets();
-      const fillH = measureCssFillHeight();
-      const innerH = window.innerHeight || 0;
-      const clientH = document.documentElement ? document.documentElement.clientHeight || 0 : 0;
-      const vvTop = vv ? (vv.offsetTop || 0) : 0;
-      const vvLeft = vv ? (vv.offsetLeft || 0) : 0;
-      const vvH = vv ? (vv.height || 0) : 0;
-      const vvW = vv ? (vv.width || 0) : (window.innerWidth || 0);
-      const vvBottom = vvTop + vvH;
-      let screenCss = 0;
-      try {
-        if (window.screen && screen.height) {
-          const dpr = window.devicePixelRatio || 1;
-          // screen.height is device px on real iOS, already CSS px in some WebViews.
-          screenCss = screen.height > (innerH || 1) * 1.35
-            ? Math.round(screen.height / dpr)
-            : Math.round(screen.height);
-        }
-      } catch (_) {}
-
-      // Cover must reach every measured bottom — never trust a single metric on iOS.
-      const coverBottom = Math.ceil(Math.max(
-        innerH,
-        clientH,
-        vvBottom,
-        fillH,
-        screenCss,
-        innerH + safe.bottom,
-        fillH + (fillH < innerH + safe.bottom ? safe.bottom : 0)
-      ));
-
-      // Expand the fixed editor shell so it is not shorter than the overlay.
-      document.documentElement.style.height = coverBottom + 'px';
-      document.documentElement.style.minHeight = coverBottom + 'px';
-      if (document.body.classList.contains('tpl-editor-open')) {
-        document.body.style.top = '0px';
-        document.body.style.bottom = 'auto';
-        document.body.style.height = coverBottom + 'px';
-        document.body.style.minHeight = coverBottom + 'px';
-      }
-      const ed = $('tpl-editor');
-      if (ed && !ed.classList.contains('hide')) {
-        ed.style.top = '0px';
-        ed.style.bottom = 'auto';
-        ed.style.height = coverBottom + 'px';
-        ed.style.minHeight = coverBottom + 'px';
-      }
-
-      // Geometry: pin to visualViewport origin, stretch to coverBottom.
-      // Prefer explicit height over bottom:0 so a short containing block cannot clip us.
-      const top = Math.max(0, Math.floor(vvTop));
-      const left = Math.floor(vvLeft);
-      const width = Math.max(
-        vvW || window.innerWidth || 0,
-        document.documentElement ? document.documentElement.clientWidth || 0 : 0
-      );
-      const height = Math.max(1, coverBottom - top);
-
-      pick.style.position = 'fixed';
-      pick.style.top = '0px';
-      pick.style.left = '0px';
-      pick.style.right = '0px';
-      pick.style.bottom = '0px';
-      pick.style.width = '100%';
-      pick.style.height = height + 'px';
-      pick.style.minHeight = height + 'px';
-      pick.style.background = '';
-      pick.style.backgroundColor = '';
-      pick.style.transform = 'none';
-
-      // Measure and correct any remaining shortfall against the visible viewport.
-      const rect = pick.getBoundingClientRect();
-      const needBottom = Math.max(
-        window.innerHeight || 0,
-        vv ? (vv.offsetTop + vv.height) : 0,
-        coverBottom
-      );
-      const shortfall = needBottom - rect.bottom;
-      if (shortfall > 0.5) {
-        const next = Math.ceil(height + shortfall);
-        pick.style.height = next + 'px';
-        pick.style.minHeight = next + 'px';
-      }
-
-      const finalRect = pick.getBoundingClientRect();
-      window.__ccPickMetrics = {
-        innerH, clientH, vvTop, vvLeft, vvH, vvW, vvBottom,
-        fillH, screenCss, safe, coverBottom,
-        pick: {
-          top: finalRect.top,
-          bottom: finalRect.bottom,
-          height: finalRect.height,
-          width: finalRect.width
-        },
-        shortfallAfter: Math.max(0, needBottom - finalRect.bottom)
-      };
-    }
-    function bindFieldPickCover() {
-      if (window.__ccFieldPickCoverBound) return;
-      window.__ccFieldPickCoverBound = true;
-      const sync = () => layoutFieldPickCover();
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', sync);
-        window.visualViewport.addEventListener('scroll', sync);
-      }
-      window.addEventListener('resize', sync);
-      window.addEventListener('orientationchange', () => setTimeout(sync, 200));
+      clearFieldPickCover();
     }
     function openFieldPick(opts = {}) {
       const pick = $('tpl-field-pick');
@@ -6150,19 +5972,10 @@ ${ALDAGI_DETAILS}`;
       if (title) {
         title.textContent = tplEditorState.insertAtCursor ? uiT('pickFieldHere') : uiT('pickFieldAdd');
       }
+      document.body.classList.add('field-pick-open');
       pick.classList.remove('hide');
       pick.setAttribute('aria-hidden', 'false');
-      bindFieldPickCover();
       layoutFieldPickCover();
-      requestAnimationFrame(() => {
-        layoutFieldPickCover();
-        requestAnimationFrame(() => layoutFieldPickCover());
-      });
-      try {
-        const meta = document.querySelector('meta[name="theme-color"]');
-        const bg = (getComputedStyle(document.documentElement).getPropertyValue('--bg') || '').trim();
-        if (meta && bg) meta.setAttribute('content', bg);
-      } catch (_) {}
     }
     function closeFieldPick() {
       const pick = $('tpl-field-pick');
@@ -6170,12 +5983,8 @@ ${ALDAGI_DETAILS}`;
       pick.classList.add('hide');
       pick.setAttribute('aria-hidden', 'true');
       tplEditorState.insertAtCursor = false;
+      document.body.classList.remove('field-pick-open');
       clearFieldPickCover();
-      try {
-        const meta = document.querySelector('meta[name="theme-color"]');
-        const bg = (getComputedStyle(document.documentElement).getPropertyValue('--bg') || '').trim();
-        if (meta && bg) meta.setAttribute('content', bg);
-      } catch (_) {}
     }
     function openTplFieldNamePrompt(fieldId) {
       tplEditorState.namingFieldId = fieldId || '';
