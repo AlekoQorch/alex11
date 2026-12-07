@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v470</title>
+  <title>Cold Caller v471</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v470.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v470.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v471.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v471.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v470.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v471.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '470';
+    window.__CC_VER = '471';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2035,7 +2035,7 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: max(28px, env(safe-area-inset-top, 0px) + 12px) 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      padding: max(28px, env(safe-area-inset-top, 0px) + 12px) 16px calc(12px + 58px + env(safe-area-inset-bottom, 0px));
       /* solid dim — no backdrop blur band over the sheet top */
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: none;
@@ -2206,7 +2206,7 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 14px 14px 10px;
-      padding-bottom: 56px;
+      padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
       background: var(--bg);
     }
     .tpl-ed-sms-card { margin: 0; }
@@ -2409,7 +2409,7 @@
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
-      padding: max(28px, env(safe-area-inset-top, 0px) + 12px) 14px calc(14px + env(safe-area-inset-bottom, 0px));
+      padding: max(28px, env(safe-area-inset-top, 0px) + 12px) 14px calc(12px + 58px + env(safe-area-inset-bottom, 0px));
       box-sizing: border-box;
       overflow: hidden;
     }
@@ -2479,7 +2479,7 @@
       font-family: inherit;
       cursor: pointer;
     }
-    /* Template nav at physical bottom of 100dvh editor — normal button size */
+    /* Template nav — solid surface into the home-indicator zone (no dead --bg strip) */
     .tpl-ed-foot {
       flex: 0 0 auto;
       display: flex;
@@ -2487,15 +2487,15 @@
       gap: 6px;
       box-sizing: border-box;
       margin: 0;
-      padding: 6px 12px 0;
-      padding-bottom: 0;
-      background: var(--bg);
+      padding: 8px 12px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+      background: var(--surface);
       border-top: 1px solid var(--bar-border);
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 3;
+      z-index: 6; /* above field-pick overlay so chrome is continuous */
     }
     .tpl-ed-foot button {
       flex: 1 1 0;
@@ -2507,7 +2507,7 @@
       font-family: inherit;
       letter-spacing: -0.01em;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--chip-off-bg);
       color: var(--text);
     }
     .tpl-ed-foot .tpl-ed-save,
@@ -3944,8 +3944,8 @@
       border-color: var(--hairline);
     }
     html[data-theme="light"] .tpl-ed-foot {
-      background: var(--bg);
-      border-color: var(--bar-border);
+      background: var(--surface);
+      border-color: var(--hairline);
     }
     html[data-theme="light"] .tpl-ed-steps {
       gap: 6px;
@@ -4191,7 +4191,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v470</div>
+      <div class="ver" id="app-ver" title="განახლება">v471</div>
     </header>
 
     <div class="tabs">
@@ -4317,7 +4317,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v470</span>
+            <span id="settings-ver">v471</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6086,12 +6086,19 @@ ${ALDAGI_DETAILS}`;
         body.style.overflow = 'hidden';
         // Keep Start bar out of the way — footer is inside #tpl-editor flex column
         if (bar) bar.classList.add('hide');
+        try {
+          const meta = document.querySelector('meta[name="theme-color"]');
+          const cs = getComputedStyle(document.documentElement);
+          const surface = (cs.getPropertyValue('--surface') || '').trim();
+          if (meta && surface) meta.setAttribute('content', surface);
+        } catch (_) {}
         clearTplEditorKeyboardLayout();
       } else {
         root.classList.remove('tpl-editor-open');
         body.classList.remove('tpl-editor-open');
         body.style.overflow = '';
         body.style.top = '';
+        try { if (typeof applyTheme === 'function') applyTheme(currentTheme(), false); } catch (_) {}
         clearTplEditorKeyboardLayout();
         const y = window.__ccTplEdScrollY || 0;
         requestAnimationFrame(() => { try { window.scrollTo(0, y); } catch (_) {} });
