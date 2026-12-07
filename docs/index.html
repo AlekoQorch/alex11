@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v488</title>
+  <title>Cold Caller v489</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v488.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v488.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v489.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v489.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v488.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v489.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '488';
+    window.__CC_VER = '489';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2223,7 +2223,7 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       padding: 14px 14px 10px;
-      padding-bottom: 56px;
+      padding-bottom: 90px;
       background: var(--bg);
     }
     .tpl-ed-sms-card { margin: 0; }
@@ -2480,7 +2480,7 @@
       gap: 6px;
       box-sizing: border-box;
       margin: 0;
-      padding: 8px 12px env(safe-area-inset-bottom, 0px);
+      padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 14px) !important;
       background: var(--bg);
       border-top: 1px solid var(--bar-border);
       position: absolute;
@@ -2489,12 +2489,8 @@
       bottom: 0;
       z-index: 3;
     }
-    body.popup-open .tpl-ed-foot,
-    body.kb-open .tpl-ed-foot {
+    body.popup-open .tpl-ed-foot {
       display: none !important;
-    }
-    body.kb-open .tpl-ed-body {
-      padding-bottom: 24px;
     }
     .tpl-ed-foot button {
       flex: 1 1 0;
@@ -4190,7 +4186,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v488</div>
+      <div class="ver" id="app-ver" title="განახლება">v489</div>
     </header>
 
     <div class="tabs">
@@ -4316,7 +4312,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v488</span>
+            <span id="settings-ver">v489</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5820,7 +5816,7 @@ ${ALDAGI_DETAILS}`;
       sel.removeAllRanges();
       sel.addRange(range);
       tplEditorState.savedRange = range.cloneRange();
-      ed.focus();
+      focusTplEditorField(ed);
     }
     function placeCaretBeforeChip(chip, rootEl) {
       const ed = rootEl || $('tpl-ed-text');
@@ -5832,7 +5828,7 @@ ${ALDAGI_DETAILS}`;
       sel.removeAllRanges();
       sel.addRange(range);
       tplEditorState.savedRange = range.cloneRange();
-      ed.focus();
+      focusTplEditorField(ed);
       if (ed.id === 'tpl-ed-text') updateTplCaretHint();
     }
     function ensureSpaceBeforeNode(node) {
@@ -5871,7 +5867,7 @@ ${ALDAGI_DETAILS}`;
       if (!ed) return null;
       const unnamed = !(field.label || '').trim() || field.label === uiT('newField');
       const chip = makeTplChipEl(field.id, field.label || 'სახელი…', unnamed);
-      ed.focus();
+      focusTplEditorField(ed);
       const sel = window.getSelection();
       let range = null;
       if (tplEditorState.savedRange && ed.contains(tplEditorState.savedRange.commonAncestorContainer)) {
@@ -6039,7 +6035,7 @@ ${ALDAGI_DETAILS}`;
       hideTplFieldSwapUi();
       closeTplFieldNamePrompt();
       closeTplFieldPlace();
-      $('tpl-ed-text')?.focus();
+      focusTplEditorField($('tpl-ed-text'));
     }
     function commitPendingTplField(field, { insertInto } = {}) {
       const draft = getTplDraft();
@@ -6112,19 +6108,57 @@ ${ALDAGI_DETAILS}`;
         requestAnimationFrame(apply);
       }
     }
-    function clearTplEditorKeyboardLayout() {
-      // Fullscreen editor must stay full-viewport — never shrink to visualViewport
+    let tplEditorFrozenH = 0;
+    function freezeTplEditorHeight(force) {
+      const ed = $('tpl-editor');
+      if (!ed || ed.classList.contains('hide')) return;
+      // Normal resize / visualViewport resize: keep the open-time height.
+      // Keyboard shrinks innerHeight — ignore those (and any shrink > 100px).
+      if (!force && tplEditorFrozenH) {
+        const hNow = window.innerHeight || 0;
+        if (hNow && hNow < tplEditorFrozenH - 100) {
+          ed.style.height = tplEditorFrozenH + 'px';
+          ed.style.top = '0px';
+          return;
+        }
+        ed.style.height = tplEditorFrozenH + 'px';
+        ed.style.top = '0px';
+        return;
+      }
+      const h = window.innerHeight || 0;
+      if (!h) return;
+      tplEditorFrozenH = h;
+      ed.style.height = h + 'px';
+      ed.style.top = '0px';
+    }
+    function clearTplEditorFrozenHeight() {
+      tplEditorFrozenH = 0;
       const ed = $('tpl-editor');
       if (ed) {
+        ed.style.height = '';
         ed.style.top = '';
+      }
+    }
+    function clearTplEditorKeyboardLayout() {
+      // Fullscreen editor must stay full-viewport — never shrink to visualViewport.
+      // While open, preserve the frozen inline height/top so the keyboard cannot shrink it.
+      const ed = $('tpl-editor');
+      const editorOpen = !!(ed && !ed.classList.contains('hide') && document.body.classList.contains('tpl-editor-open'));
+      if (ed) {
         ed.style.left = '';
         ed.style.right = '';
         ed.style.bottom = '';
-        ed.style.height = '';
         ed.style.width = '';
         ed.style.maxHeight = '';
         ed.style.minHeight = '';
         ed.style.transform = '';
+        if (editorOpen && tplEditorFrozenH) {
+          ed.style.height = tplEditorFrozenH + 'px';
+          ed.style.top = '0px';
+        } else {
+          ed.style.height = '';
+          ed.style.top = '';
+        }
       }
       const body = document.body;
       if (body) {
@@ -6135,30 +6169,10 @@ ${ALDAGI_DETAILS}`;
         body.style.transform = '';
       }
     }
-    function isTplEditorEditable(el) {
-      if (!el || !el.closest || !el.matches) return false;
-      if (!el.closest('#tpl-editor')) return false;
-      return el.matches('input, textarea, select, [contenteditable="true"]');
-    }
-    function pinTplEditorScroll() {
-      try { window.scrollTo(0, 0); } catch (_) {}
-    }
-    function bindTplEditorKbOpen() {
-      if (window.__ccTplEdKbOpenBound) return;
-      window.__ccTplEdKbOpenBound = true;
-      document.addEventListener('focusin', (e) => {
-        if (!isTplEditorEditable(e.target)) return;
-        document.body.classList.add('kb-open');
-        clearTplEditorKeyboardLayout();
-        setTimeout(pinTplEditorScroll, 50);
-        setTimeout(pinTplEditorScroll, 300);
-      });
-      document.addEventListener('focusout', () => {
-        setTimeout(() => {
-          if (isTplEditorEditable(document.activeElement)) return;
-          document.body.classList.remove('kb-open');
-        }, 100);
-      });
+    function focusTplEditorField(el) {
+      if (!el) return;
+      try { el.focus({ preventScroll: true }); }
+      catch (_) { try { el.focus(); } catch (__) {} }
     }
 
 
@@ -6236,25 +6250,39 @@ ${ALDAGI_DETAILS}`;
     function bindTplPlaceKeyboard() {
       if (window.__ccTplPlaceKbBound) return;
       window.__ccTplPlaceKbBound = true;
-      bindTplEditorKbOpen();
-      const sync = () => {
-        // While the fullscreen editor is open, pin the page — never let iOS
-        // shift the layout viewport / resize the editor with the keyboard.
+      const syncPopups = () => {
+        TPL_VIEWPORT_MODALS.forEach(m => syncTplModalToKeyboard(m.id, m.box));
+      };
+      const onVvScroll = () => {
         if (document.body.classList.contains('tpl-editor-open')) {
-          pinTplEditorScroll();
-          clearTplEditorKeyboardLayout();
-          // Popups under body can still pad for the keyboard; editor stays inset:0.
-          TPL_VIEWPORT_MODALS.forEach(m => syncTplModalToKeyboard(m.id, m.box));
+          try { window.scrollTo(0, 0); } catch (_) {}
+          return;
+        }
+        syncTplPlaceToKeyboard();
+      };
+      const onResize = () => {
+        if (document.body.classList.contains('tpl-editor-open')) {
+          // Do not adopt keyboard-shrunk heights; reassert the frozen open height.
+          freezeTplEditorHeight(false);
+          syncPopups();
           return;
         }
         syncTplPlaceToKeyboard();
       };
       if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', sync);
-        window.visualViewport.addEventListener('scroll', sync);
+        window.visualViewport.addEventListener('resize', onResize);
+        window.visualViewport.addEventListener('scroll', onVvScroll);
       }
-      window.addEventListener('resize', sync);
-      window.addEventListener('orientationchange', () => setTimeout(sync, 200));
+      window.addEventListener('resize', onResize);
+      window.addEventListener('orientationchange', () => setTimeout(() => {
+        if (document.body.classList.contains('tpl-editor-open')) {
+          freezeTplEditorHeight(true);
+          try { window.scrollTo(0, 0); } catch (_) {}
+          syncPopups();
+          return;
+        }
+        syncTplPlaceToKeyboard();
+      }, 200));
       // Scroll focused fields into view; do not resize the fullscreen template editor
       document.addEventListener('focusin', e => {
         const t = e.target;
@@ -6263,17 +6291,15 @@ ${ALDAGI_DETAILS}`;
         const inEditor = t.closest('#tpl-editor');
         if (inEditor) {
           clearTplEditorKeyboardLayout();
-          setTimeout(pinTplEditorScroll, 50);
-          setTimeout(pinTplEditorScroll, 300);
           return;
         }
         const inScope = t.closest('#tpl-fill-modal, #field-modal, #tpl-field-name, #tpl-field-swap, #tpl-field-place');
         if (!inScope) return;
         setTimeout(() => {
           try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {}
-          sync();
+          onResize();
         }, 80);
-        setTimeout(sync, 320);
+        setTimeout(onResize, 320);
       });
     }
     function clearTplModalKeyboardLayout(overlayId) {
@@ -6412,7 +6438,7 @@ ${ALDAGI_DETAILS}`;
       }
       if (shouldInsert) {
         commitPendingTplField(field, { insertInto: $('tpl-ed-text') });
-        $('tpl-ed-text')?.focus();
+        focusTplEditorField($('tpl-ed-text'));
         return;
       }
       // ნაბიჯი 3 — ჯერ ტექსტიდან აირჩიოს სად ჩაჯდეს
@@ -6647,7 +6673,7 @@ ${ALDAGI_DETAILS}`;
       clearTplPendingField();
       closeTplFieldPlace();
       showAppToast(uiT('fieldNotAdded'), 1200);
-      $('tpl-ed-text')?.focus();
+      focusTplEditorField($('tpl-ed-text'));
     }
     function confirmTplFieldSwap() {
       const pending = tplEditorState.pendingField;
@@ -6690,7 +6716,7 @@ ${ALDAGI_DETAILS}`;
           if (range) tplEditorState.savedRange = range.cloneRange();
         }
         commitPendingTplField(field, { insertInto: main });
-        main?.focus();
+        focusTplEditorField(main);
         return;
       }
       openTplFieldPlace();
@@ -6870,7 +6896,7 @@ ${ALDAGI_DETAILS}`;
         setTimeout(() => {
           const ed = $('tpl-ed-text');
           if (!ed) return;
-          ed.focus();
+          focusTplEditorField(ed);
           rememberTplCaret();
           updateTplCaretHint();
         }, 40);
@@ -7052,11 +7078,9 @@ ${ALDAGI_DETAILS}`;
       }
       setTplEditorAppCover(true);
       bindTplPlaceKeyboard();
+      freezeTplEditorHeight(true);
       setTplEditorStep(1);
-      setTimeout(() => {
-        clearTplEditorKeyboardLayout();
-        $('tpl-ed-title')?.focus();
-      }, 40);
+      // Do not auto-focus title — keep footer visible on first open (no keyboard yet).
     }
     function closeTplEditor({ discard } = {}) {
       const id = tplEditorState.id;
@@ -7072,12 +7096,12 @@ ${ALDAGI_DETAILS}`;
       tplEditorState.fromBuiltin = false;
       tplEditorState.draft = null;
       tplEditorState.step = 1;
-      document.body.classList.remove('kb-open');
       const ed = $('tpl-editor');
       if (ed) {
         ed.classList.add('hide');
         ed.setAttribute('aria-hidden', 'true');
       }
+      clearTplEditorFrozenHeight();
       setTplEditorAppCover(false);
       if ($('field-modal') && !$('field-modal').classList.contains('hide')) {
         document.body.style.overflow = 'hidden';
@@ -11145,7 +11169,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       syncDraftFromEditorInputs();
       if (tplEditorState.step === 1 && !(getTplDraft().title || '').trim()) {
         showAppToast(uiT('nameTplFirst'), 1600);
-        $('tpl-ed-title')?.focus();
+        focusTplEditorField($('tpl-ed-title'));
         return;
       }
       setTplEditorStep(tplEditorState.step + 1);
