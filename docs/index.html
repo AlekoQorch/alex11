@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v449</title>
+  <title>Cold Caller v450</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v449.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v449.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v450.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v450.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v449.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v450.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '449';
+    window.__CC_VER = '450';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1373,11 +1373,9 @@
       bottom: 0 !important;
       left: 0 !important;
       width: 100% !important;
-      height: 100% !important;
-      height: 100dvh !important;
+      /* inset:0 defines size — stay on-screen; foot pins to this bottom */
+      height: auto !important;
       min-height: 100% !important;
-      min-height: 100dvh !important;
-      min-height: -webkit-fill-available !important;
       max-height: none !important;
       z-index: 10010;
       display: flex;
@@ -2208,6 +2206,8 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 14px 14px 24px;
+      /* space for absolute footer so content isn't covered */
+      padding-bottom: calc(24px + 76px + env(safe-area-inset-bottom, 0px));
       background: var(--bg);
     }
     .tpl-ed-sms-card { margin: 0; }
@@ -2467,15 +2467,17 @@
       cursor: pointer;
     }
     .tpl-ed-foot {
-      flex: 0 0 auto;
-      margin-top: auto;
+      /* pin to editor bottom (always visible — never translate off-screen) */
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
       display: flex;
       gap: 8px;
       padding: 12px 16px;
       padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--bar-border);
       background: var(--bg);
-      position: relative;
       z-index: 2;
       box-sizing: border-box;
     }
@@ -4165,7 +4167,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v449</div>
+      <div class="ver" id="app-ver" title="განახლება">v450</div>
     </header>
 
     <div class="tabs">
@@ -4291,7 +4293,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v449</span>
+            <span id="settings-ver">v450</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
