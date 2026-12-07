@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v465</title>
+  <title>Cold Caller v466</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v465.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v465.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v466.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v466.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v465.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v466.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '465';
+    window.__CC_VER = '466';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1387,8 +1387,9 @@
       box-sizing: border-box;
       overflow: hidden;
       background: var(--bg);
-      /* paint into iOS home-indicator zone */
       padding-bottom: 0 !important;
+      /* reach past short iOS layout box toward physical bottom */
+      margin-bottom: 0 !important;
     }
     #tpl-editor.hide { display: none !important; }
     /* When editor is open, never let Dial/Templates/Bulk peek through */
@@ -2200,7 +2201,8 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 14px 14px 24px;
+      padding: 14px 14px 10px;
+      padding-bottom: 84px;
       background: var(--bg);
     }
     .tpl-ed-sms-card { margin: 0; }
@@ -2459,33 +2461,37 @@
       font-family: inherit;
       cursor: pointer;
     }
-    /* Template nav lives INSIDE #tpl-editor flex column (100dvh).
-       Do NOT put it in #action-bar: when editor opens, body is position:fixed and
-       iOS anchors fixed bottom:0 to a short layout box — ~96px dead gray under buttons. */
+    /* Template nav: flex foot at physical bottom of 100dvh editor.
+       Big tap targets, minimal chrome — no safe-area pad under buttons. */
     .tpl-ed-foot {
       flex: 0 0 auto;
       display: flex;
       width: 100%;
-      gap: 8px;
+      gap: 6px;
       box-sizing: border-box;
       margin: 0;
-      padding: 10px 16px 0;
-      /* maximum low — no safe-area band under buttons */
+      /* tight chrome; flush to physical bottom */
+      padding: 4px 6px 0;
       padding-bottom: 0;
       background: var(--bg);
       border-top: 1px solid var(--bar-border);
-      position: relative;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
       z-index: 3;
     }
     .tpl-ed-foot button {
       flex: 1 1 0;
       margin: 0;
-      padding: 16px 12px;
-      border-radius: var(--radius-md);
-      font-size: 17px;
-      font-weight: 700;
+      min-height: 64px;
+      padding: 22px 10px;
+      border-radius: 14px;
+      font-size: 20px;
+      font-weight: 800;
       font-family: inherit;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
@@ -4171,7 +4177,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v465</div>
+      <div class="ver" id="app-ver" title="განახლება">v466</div>
     </header>
 
     <div class="tabs">
@@ -4297,7 +4303,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v465</span>
+            <span id="settings-ver">v466</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
