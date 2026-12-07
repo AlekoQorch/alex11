@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v486</title>
+  <title>Cold Caller v487</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v486.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v486.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v487.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v487.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v486.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v487.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '486';
+    window.__CC_VER = '487';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1621,22 +1621,23 @@
       word-break: break-word;
     }
     .tpl-field-name {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      z-index: 6;
+      width: 100%;
+      height: 100%;
+      z-index: 10040;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: max(12px, env(safe-area-inset-top, 0px))
-               max(14px, env(safe-area-inset-right, 0px))
-               max(12px, env(safe-area-inset-bottom, 0px))
-               max(14px, env(safe-area-inset-left, 0px));
-      background: var(--overlay);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      padding: calc(env(safe-area-inset-top, 0px) + 24px)
+               14px
+               calc(env(safe-area-inset-bottom, 0px) + 24px);
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       box-sizing: border-box;
       overflow: hidden;
-      box-shadow: 0 100vh 0 100vh var(--overlay);
+      box-shadow: 0 100vh 0 100vh rgba(0, 0, 0, 0.55);
     }
     .tpl-field-name.hide { display: none; }
     .tpl-field-name-box {
@@ -1825,22 +1826,21 @@
     .tpl-field-place {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 10040;
       display: flex;
-      align-items: safe center;
-      justify-content: safe center;
       align-items: center;
       justify-content: center;
-      padding: max(10px, env(safe-area-inset-top, 0px))
-               max(12px, env(safe-area-inset-right, 0px))
-               max(10px, env(safe-area-inset-bottom, 0px))
-               max(12px, env(safe-area-inset-left, 0px));
-      background: rgba(0, 0, 0, 0.72);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      padding: calc(env(safe-area-inset-top, 0px) + 24px)
+               14px
+               calc(env(safe-area-inset-bottom, 0px) + 24px);
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       box-sizing: border-box;
       overflow: hidden;
-      box-shadow: 0 100vh 0 100vh rgba(0, 0, 0, 0.72);
+      box-shadow: 0 100vh 0 100vh rgba(0, 0, 0, 0.55);
     }
     .tpl-field-place.hide { display: none; }
     .tpl-field-place-box {
@@ -2044,20 +2044,18 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 10050;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0;
-      padding: calc(env(safe-area-inset-top, 0px) + 24px)
-               14px
-               calc(env(safe-area-inset-bottom, 0px) + 24px);
+      padding: calc(env(safe-area-inset-top, 0px) + 24px) 14px calc(env(safe-area-inset-bottom, 0px) + 24px);
       background: rgba(0, 0, 0, 0.55);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
-      box-sizing: border-box;
-      overflow: hidden;
       box-shadow: 0 100vh 0 100vh rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      z-index: 10050;
+      margin: 0;
+      box-sizing: border-box;
     }
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
@@ -2492,10 +2490,7 @@
       bottom: 0;
       z-index: 3;
     }
-    body.field-pick-open .tpl-ed-foot,
-    #tpl-editor:has(#tpl-field-place:not(.hide)) .tpl-ed-foot,
-    #tpl-editor:has(#tpl-field-name:not(.hide)) .tpl-ed-foot,
-    #tpl-editor:has(#tpl-field-swap:not(.hide)) .tpl-ed-foot {
+    body.popup-open .tpl-ed-foot {
       display: none !important;
     }
     .tpl-ed-foot button {
@@ -4192,7 +4187,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v486</div>
+      <div class="ver" id="app-ver" title="განახლება">v487</div>
     </header>
 
     <div class="tabs">
@@ -4318,7 +4313,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v486</span>
+            <span id="settings-ver">v487</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4448,57 +4443,6 @@
       <button type="button" id="tpl-ed-next" data-i18n="next">შემდეგი</button>
       <button type="button" class="tpl-ed-save hide" id="tpl-ed-save" data-i18n="save">შენახვა</button>
     </div>
-    <div id="tpl-field-name" class="tpl-field-name hide" aria-hidden="true">
-      <div class="tpl-field-name-box">
-        <div class="tpl-field-name-head">
-          <div class="tpl-field-name-title" data-i18n="nameTheField">ველს სახელი დაარქვი</div>
-          <button type="button" class="tpl-field-name-x" id="tpl-field-name-x" aria-label="დახურვა">×</button>
-        </div>
-        <input id="tpl-field-name-inp" class="tpl-ed-inp" type="text" placeholder="მაგ: თანხა, სახელი, ქალაქი…" maxlength="80" autocomplete="off">
-        <div class="tpl-field-name-actions">
-          <button type="button" id="tpl-field-name-ok" class="ok" data-i18n="confirm">დადასტურება</button>
-        </div>
-      </div>
-    </div>
-    <div id="tpl-field-swap" class="tpl-field-place hide" aria-hidden="true">
-      <div class="tpl-field-place-box tpl-field-swap-box">
-        <div class="tpl-field-place-head">
-          <div class="tpl-field-place-title" data-i18n="markSwapTitle">მონიშნე მონაკვეთი ტექსტიდან</div>
-          <button type="button" class="tpl-field-name-x" id="tpl-field-swap-x" aria-label="დახურვა">×</button>
-        </div>
-        <div class="tpl-swap-scroll">
-          <p class="tpl-ed-hint" data-i18n="swapHint">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით. დანარჩენი ტექსტი უცვლელი რჩება.</p>
-          <label class="field-label" for="tpl-swap-text" data-i18n="existingText">არსებული ტექსტი — გადაადგილე ყვითელი წერტილები ან დააჭირე ასოს</label>
-          <div id="tpl-swap-text" class="tpl-swap-picker" role="listbox" aria-label="ტექსტი მონიშვნისთვის" data-placeholder="ტექსტი ჯერ ცარიელია">
-            <div id="tpl-swap-chars" class="tpl-swap-chars" data-placeholder="ტექსტი ჯერ ცარიელია"></div>
-            <div class="tpl-swap-handle start" id="tpl-swap-h-start" aria-hidden="true"></div>
-            <div class="tpl-swap-handle end" id="tpl-swap-h-end" aria-hidden="true"></div>
-          </div>
-          <label class="field-label" for="tpl-field-swap-off" data-i18n="markedSegment">მონიშნული მონაკვეთი (სტანდარტული)</label>
-          <input id="tpl-field-swap-off" class="tpl-ed-inp" type="text" placeholder="ტექსტში მონიშნე მონაკვეთი…" maxlength="240" autocomplete="off" readonly>
-          <label class="field-label" for="tpl-field-swap-on" data-i18n="onReplace">ჩართულზე შეიცვლება</label>
-          <input id="tpl-field-swap-on" class="tpl-ed-inp" type="text" placeholder="მაგ: EV Power 20% დატენვაზე" maxlength="240" autocomplete="off">
-        </div>
-        <div class="tpl-field-place-actions">
-          <button type="button" id="tpl-field-swap-ok" class="ok" data-i18n="confirm">დადასტურება</button>
-        </div>
-      </div>
-    </div>
-    <div id="tpl-field-place" class="tpl-field-place hide" aria-hidden="true">
-      <div class="tpl-field-place-box">
-        <div class="tpl-field-place-head">
-          <div class="tpl-field-place-title" data-i18n="whereInsert">სად ჩავამატოთ ტექსტში?</div>
-          <button type="button" class="tpl-field-name-x" id="tpl-field-place-x" aria-label="დახურვა">×</button>
-        </div>
-        <p class="tpl-ed-hint" style="margin:0" data-i18n="whereInsertHint">კურსორი დააყენე იმ ადგილას, სადაც ველი გინდა — შემდეგ დააჭირე ჩასმას.</p>
-        <div class="tpl-field-place-scroll">
-          <div id="tpl-place-text" class="tpl-ed-textarea" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="ტექსტი ჯერ ცარიელია" aria-label="ტექსტი ჩასმისთვის"></div>
-        </div>
-        <div class="tpl-field-place-actions">
-          <button type="button" id="tpl-field-place-ok" class="ok" data-i18n="insertHere">ჩასმა ამ ადგილას</button>
-        </div>
-      </div>
-    </div>
   </div>
 
     <!-- field pick: outside #tpl-editor so iOS cannot clip it via overflow:hidden -->
@@ -4578,6 +4522,60 @@
         <button type="button" class="tpl-field-pick-cancel" id="tpl-field-pick-cancel" data-i18n="cancel">გაუქმება</button>
       </div>
     </div>
+
+  <!-- tpl field popups: outside #tpl-editor so overflow:hidden cannot clip -->
+    <div id="tpl-field-name" class="tpl-field-name hide" aria-hidden="true">
+      <div class="tpl-field-name-box">
+        <div class="tpl-field-name-head">
+          <div class="tpl-field-name-title" data-i18n="nameTheField">ველს სახელი დაარქვი</div>
+          <button type="button" class="tpl-field-name-x" id="tpl-field-name-x" aria-label="დახურვა">×</button>
+        </div>
+        <input id="tpl-field-name-inp" class="tpl-ed-inp" type="text" placeholder="მაგ: თანხა, სახელი, ქალაქი…" maxlength="80" autocomplete="off">
+        <div class="tpl-field-name-actions">
+          <button type="button" id="tpl-field-name-ok" class="ok" data-i18n="confirm">დადასტურება</button>
+        </div>
+      </div>
+    </div>
+    <div id="tpl-field-swap" class="tpl-field-place hide" aria-hidden="true">
+      <div class="tpl-field-place-box tpl-field-swap-box">
+        <div class="tpl-field-place-head">
+          <div class="tpl-field-place-title" data-i18n="markSwapTitle">მონიშნე მონაკვეთი ტექსტიდან</div>
+          <button type="button" class="tpl-field-name-x" id="tpl-field-swap-x" aria-label="დახურვა">×</button>
+        </div>
+        <div class="tpl-swap-scroll">
+          <p class="tpl-ed-hint" data-i18n="swapHint">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით. დანარჩენი ტექსტი უცვლელი რჩება.</p>
+          <label class="field-label" for="tpl-swap-text" data-i18n="existingText">არსებული ტექსტი — გადაადგილე ყვითელი წერტილები ან დააჭირე ასოს</label>
+          <div id="tpl-swap-text" class="tpl-swap-picker" role="listbox" aria-label="ტექსტი მონიშვნისთვის" data-placeholder="ტექსტი ჯერ ცარიელია">
+            <div id="tpl-swap-chars" class="tpl-swap-chars" data-placeholder="ტექსტი ჯერ ცარიელია"></div>
+            <div class="tpl-swap-handle start" id="tpl-swap-h-start" aria-hidden="true"></div>
+            <div class="tpl-swap-handle end" id="tpl-swap-h-end" aria-hidden="true"></div>
+          </div>
+          <label class="field-label" for="tpl-field-swap-off" data-i18n="markedSegment">მონიშნული მონაკვეთი (სტანდარტული)</label>
+          <input id="tpl-field-swap-off" class="tpl-ed-inp" type="text" placeholder="ტექსტში მონიშნე მონაკვეთი…" maxlength="240" autocomplete="off" readonly>
+          <label class="field-label" for="tpl-field-swap-on" data-i18n="onReplace">ჩართულზე შეიცვლება</label>
+          <input id="tpl-field-swap-on" class="tpl-ed-inp" type="text" placeholder="მაგ: EV Power 20% დატენვაზე" maxlength="240" autocomplete="off">
+        </div>
+        <div class="tpl-field-place-actions">
+          <button type="button" id="tpl-field-swap-ok" class="ok" data-i18n="confirm">დადასტურება</button>
+        </div>
+      </div>
+    </div>
+    <div id="tpl-field-place" class="tpl-field-place hide" aria-hidden="true">
+      <div class="tpl-field-place-box">
+        <div class="tpl-field-place-head">
+          <div class="tpl-field-place-title" data-i18n="whereInsert">სად ჩავამატოთ ტექსტში?</div>
+          <button type="button" class="tpl-field-name-x" id="tpl-field-place-x" aria-label="დახურვა">×</button>
+        </div>
+        <p class="tpl-ed-hint" style="margin:0" data-i18n="whereInsertHint">კურსორი დააყენე იმ ადგილას, სადაც ველი გინდა — შემდეგ დააჭირე ჩასმას.</p>
+        <div class="tpl-field-place-scroll">
+          <div id="tpl-place-text" class="tpl-ed-textarea" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="ტექსტი ჯერ ცარიელია" aria-label="ტექსტი ჩასმისთვის"></div>
+        </div>
+        <div class="tpl-field-place-actions">
+          <button type="button" id="tpl-field-place-ok" class="ok" data-i18n="insertHere">ჩასმა ამ ადგილას</button>
+        </div>
+      </div>
+    </div>
+
 
 <div class="overlay hide" id="field-modal">
     <div class="box">
@@ -5951,6 +5949,13 @@ ${ALDAGI_DETAILS}`;
       }
       clearFieldPickShellOverrides();
     }
+    function syncTplPopupOpenClass() {
+      const open = ['tpl-field-pick', 'tpl-field-name', 'tpl-field-swap', 'tpl-field-place'].some((id) => {
+        const el = $(id);
+        return el && !el.classList.contains('hide');
+      });
+      document.body.classList.toggle('popup-open', open);
+    }
     function layoutFieldPickCover() {
       const pick = $('tpl-field-pick');
       if (!pick || pick.classList.contains('hide')) return;
@@ -5971,10 +5976,10 @@ ${ALDAGI_DETAILS}`;
       if (title) {
         title.textContent = tplEditorState.insertAtCursor ? uiT('pickFieldHere') : uiT('pickFieldAdd');
       }
-      document.body.classList.add('field-pick-open');
       pick.classList.remove('hide');
       pick.setAttribute('aria-hidden', 'false');
       layoutFieldPickCover();
+      syncTplPopupOpenClass();
     }
     function closeFieldPick() {
       const pick = $('tpl-field-pick');
@@ -5982,8 +5987,8 @@ ${ALDAGI_DETAILS}`;
       pick.classList.add('hide');
       pick.setAttribute('aria-hidden', 'true');
       tplEditorState.insertAtCursor = false;
-      document.body.classList.remove('field-pick-open');
       clearFieldPickCover();
+      syncTplPopupOpenClass();
     }
     function openTplFieldNamePrompt(fieldId) {
       tplEditorState.namingFieldId = fieldId || '';
@@ -5996,8 +6001,10 @@ ${ALDAGI_DETAILS}`;
         : getTplDraft().fields.find(f => f.id === fieldId);
       inp.value = (field && field.label && field.label !== uiT('newField')) ? field.label : '';
       bindTplPlaceKeyboard();
+      if (box.parentElement !== document.body) document.body.appendChild(box);
       box.classList.remove('hide');
       box.setAttribute('aria-hidden', 'false');
+      syncTplPopupOpenClass();
       syncTplPlaceToKeyboard();
       setTimeout(() => {
         syncTplPlaceToKeyboard();
@@ -6014,6 +6021,7 @@ ${ALDAGI_DETAILS}`;
       box.setAttribute('aria-hidden', 'true');
       clearTplModalKeyboardLayout('tpl-field-name');
       tplEditorState.namingFieldId = '';
+      syncTplPopupOpenClass();
     }
     function clearTplPendingField() {
       tplEditorState.pendingField = null;
@@ -6273,8 +6281,10 @@ ${ALDAGI_DETAILS}`;
         hint.textContent = pending && pending.type === 'checkbox' ? uiT('markToggleText') : uiT('whereInsertHint');
       }
       bindTplPlaceKeyboard();
+      if (box.parentElement !== document.body) document.body.appendChild(box);
       box.classList.remove('hide');
       box.setAttribute('aria-hidden', 'false');
+      syncTplPopupOpenClass();
       syncTplPlaceToKeyboard();
       setTimeout(() => {
         syncTplPlaceToKeyboard();
@@ -6299,6 +6309,7 @@ ${ALDAGI_DETAILS}`;
       box.classList.add('hide');
       box.setAttribute('aria-hidden', 'true');
       clearTplPlaceKeyboardLayout();
+      syncTplPopupOpenClass();
     }
     function cancelTplFieldPlace() {
       closeTplFieldPlace();
@@ -6552,8 +6563,10 @@ ${ALDAGI_DETAILS}`;
       offInp.value = field && field.offText != null ? String(field.offText) : '';
       onInp.value = field && field.onText != null ? String(field.onText) : '';
       bindTplPlaceKeyboard();
+      if (box.parentElement !== document.body) document.body.appendChild(box);
       box.classList.remove('hide');
       box.setAttribute('aria-hidden', 'false');
+      syncTplPopupOpenClass();
       syncTplPlaceToKeyboard();
       setTimeout(() => {
         syncTplPlaceToKeyboard();
@@ -6579,6 +6592,7 @@ ${ALDAGI_DETAILS}`;
       clearTplModalKeyboardLayout('tpl-field-swap');
       tplSwapPicker.drag = null;
       tplSwapPicker._anchor = null;
+      syncTplPopupOpenClass();
     }
     function cancelTplFieldSwap() {
       hideTplFieldSwapUi();
