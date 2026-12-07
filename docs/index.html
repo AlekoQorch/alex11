@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v475</title>
+  <title>Cold Caller v476</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v475.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v475.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v476.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v476.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v475.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v476.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '475';
+    window.__CC_VER = '476';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2033,10 +2033,9 @@
       inset: 0;
       z-index: 8; /* above .tpl-ed-foot — no gray foot strip on the dim */
       display: flex;
-      align-items: flex-end;
+      align-items: stretch;
       justify-content: center;
-      /* no bottom pad — sheet must reach physical bottom (no black band) */
-      padding: max(14px, env(safe-area-inset-top, 0px)) 16px 0;
+      padding: max(14px, env(safe-area-inset-top, 0px)) 16px 0 16px;
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -2046,12 +2045,14 @@
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
       width: min(420px, 100%);
+      height: 100%;
       max-height: 100%;
       min-height: 0;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 14px;
-      padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+      padding: 14px 14px 0;
+      /* no empty grey safe-area band under the list */
+      padding-bottom: 0 !important;
       border: 1px solid var(--border);
       border-bottom: 0;
       border-radius: 16px 16px 0 0;
@@ -2407,7 +2408,7 @@
       inset: 0;
       z-index: 8;
       display: flex;
-      align-items: flex-end;
+      align-items: stretch;
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -2418,10 +2419,11 @@
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
       width: 100%;
+      height: 100%;
       max-height: 100%;
       min-height: 0;
-      padding: 14px;
-      padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+      padding: 14px 14px 0;
+      padding-bottom: 0 !important;
       border: 1px solid var(--border);
       border-bottom: 0;
       border-radius: 16px 16px 0 0;
@@ -2506,8 +2508,7 @@
     #tpl-editor:has(#tpl-field-place:not(.hide)) .tpl-ed-foot,
     #tpl-editor:has(#tpl-field-name:not(.hide)) .tpl-ed-foot,
     #tpl-editor:has(#tpl-field-swap:not(.hide)) .tpl-ed-foot {
-      visibility: hidden;
-      pointer-events: none;
+      display: none !important;
     }
     .tpl-ed-foot button {
       flex: 1 1 0;
@@ -4203,7 +4204,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v475</div>
+      <div class="ver" id="app-ver" title="განახლება">v476</div>
     </header>
 
     <div class="tabs">
@@ -4329,7 +4330,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v475</span>
+            <span id="settings-ver">v476</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
