@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v468</title>
+  <title>Cold Caller v469</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v468.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v468.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v469.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v469.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v468.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v469.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '468';
+    window.__CC_VER = '469';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2145,6 +2145,7 @@
     }
     .tpl-demo-chip.on {
       border-color: var(--chip-on-bd);
+      color: #fff;
       color: var(--chip-on-fg);
       background: var(--chip-on-bg);
     }
@@ -2449,7 +2450,19 @@
       border-color: var(--ver-bd);
     }
     .tpl-field-pick-box > button[data-add-field] strong { font-size: 14px; }
-    .tpl-field-pick-box > button[data-add-field] span { font-size: 12px; color: var(--dim); }
+    .tpl-field-pick-box > button[data-add-field] .tpl-pick-head span,
+    .tpl-field-pick-box > button[data-add-field] .tpl-demo-label {
+      font-size: 12px;
+      color: var(--dim);
+    }
+    /* demo chips are <span>s — do not inherit dim text over blue .on bg */
+    .tpl-field-pick-box > button[data-add-field] .tpl-demo-chip {
+      color: var(--chip-off-fg, var(--dim));
+    }
+    .tpl-field-pick-box > button[data-add-field] .tpl-demo-chip.on {
+      color: #fff;
+      color: var(--chip-on-fg);
+    }
     .tpl-field-pick-cancel {
       padding: 12px;
       border: 0;
@@ -4173,7 +4186,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v468</div>
+      <div class="ver" id="app-ver" title="განახლება">v469</div>
     </header>
 
     <div class="tabs">
@@ -4299,7 +4312,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v468</span>
+            <span id="settings-ver">v469</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
