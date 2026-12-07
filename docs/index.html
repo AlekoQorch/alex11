@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v458</title>
+  <title>Cold Caller v459</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v458.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v458.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v459.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v459.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v458.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v459.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '458';
+    window.__CC_VER = '459';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1370,13 +1370,15 @@
       position: fixed;
       top: 0 !important;
       right: 0 !important;
-      bottom: 0 !important;
       left: 0 !important;
+      /* Extend into the iOS home-indicator band so the footer can sit on the
+         physical bottom edge. height:auto + top/bottom stretch — do not use
+         100dvh alone (it often ends ~safe-area above the screen bottom). */
+      bottom: calc(-1 * env(safe-area-inset-bottom, 0px)) !important;
       width: 100% !important;
-      height: 100% !important;
-      height: 100dvh !important;
+      height: auto !important;
       min-height: 100% !important;
-      min-height: 100dvh !important;
+      min-height: -webkit-fill-available !important;
       max-height: none !important;
       z-index: 10010;
       display: flex;
@@ -2471,9 +2473,7 @@
       cursor: pointer;
     }
     .tpl-ed-foot {
-      /* Inside #tpl-editor, pinned to its bottom edge.
-         No negative bottom (gets clipped). No safe-area padding under buttons
-         (that empty band made them look raised). */
+      /* Pinned to the extended editor bottom = physical screen edge */
       display: flex;
       position: absolute;
       left: 0;
@@ -4173,7 +4173,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v458</div>
+      <div class="ver" id="app-ver" title="განახლება">v459</div>
     </header>
 
     <div class="tabs">
@@ -4299,7 +4299,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v458</span>
+            <span id="settings-ver">v459</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6053,6 +6053,35 @@ ${ALDAGI_DETAILS}`;
       ed.style.transform = '';
     }
 
+
+    function sizeTplEditorToPhysicalBottom() {
+      const ed = $('tpl-editor');
+      if (!ed || ed.classList.contains('hide')) {
+        if (ed) {
+          ed.style.bottom = '';
+          ed.style.height = '';
+          ed.style.top = '';
+        }
+        return;
+      }
+      // Probe real safe-area in px (env() can be 0 in some webviews until laid out)
+      let safe = 0;
+      try {
+        const probe = document.createElement('div');
+        probe.setAttribute('aria-hidden', 'true');
+        probe.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden;';
+        document.body.appendChild(probe);
+        safe = probe.offsetHeight || 0;
+        probe.remove();
+      } catch (_) {}
+      // Cover layout viewport + any under-band so absolute footer reaches the glass edge
+      const layoutH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
+      ed.style.top = '0px';
+      ed.style.left = '0px';
+      ed.style.right = '0px';
+      ed.style.bottom = 'auto';
+      ed.style.height = (layoutH + Math.max(safe, 34)) + 'px';
+    }
     function setTplEditorAppCover(on) {
       const root = document.documentElement;
       const body = document.body;
@@ -6064,12 +6093,14 @@ ${ALDAGI_DETAILS}`;
         body.classList.add('tpl-editor-open');
         body.style.overflow = 'hidden';
         clearTplEditorKeyboardLayout();
+        sizeTplEditorToPhysicalBottom();
       } else {
         root.classList.remove('tpl-editor-open');
         body.classList.remove('tpl-editor-open');
         body.style.overflow = '';
         body.style.top = '';
         clearTplEditorKeyboardLayout();
+        sizeTplEditorToPhysicalBottom();
         const y = window.__ccTplEdScrollY || 0;
         requestAnimationFrame(() => { try { window.scrollTo(0, y); } catch (_) {} });
       }
@@ -6104,6 +6135,7 @@ ${ALDAGI_DETAILS}`;
     function syncTplPlaceToKeyboard() {
       // Never resize #tpl-editor here
       clearTplEditorKeyboardLayout();
+      sizeTplEditorToPhysicalBottom();
       TPL_VIEWPORT_MODALS.forEach(m => syncTplModalToKeyboard(m.id, m.box));
       syncModalScrollLockFromDom();
     }
