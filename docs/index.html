@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v444</title>
+  <title>Cold Caller v445</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v444.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v444.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v445.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v445.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v444.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v445.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '444';
+    window.__CC_VER = '445';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1373,9 +1373,10 @@
       bottom: 0 !important;
       left: 0 !important;
       width: 100% !important;
-      /* inset defines size — avoid 100dvh fighting bottom:0 (leaves a gray gap under footer) */
-      height: auto !important;
+      height: 100% !important;
+      height: 100dvh !important;
       min-height: 100% !important;
+      min-height: 100dvh !important;
       min-height: -webkit-fill-available !important;
       max-height: none !important;
       z-index: 10010;
@@ -1395,8 +1396,7 @@
       touch-action: none;
       height: 100% !important;
       width: 100% !important;
-      /* any gap below the fixed overlay must match the footer, not page gray */
-      background: var(--surface) !important;
+      background: var(--bg) !important;
     }
     body.tpl-editor-open {
       position: fixed !important;
@@ -2208,7 +2208,8 @@
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 14px 14px 24px;
-      /* safe-area is on the foot only — avoids a gray band under the footer */
+      /* leave room for absolutely pinned footer */
+      padding-bottom: calc(24px + 72px + env(safe-area-inset-bottom, 0px));
       background: var(--bg);
     }
     .tpl-ed-sms-card { margin: 0; }
@@ -2468,8 +2469,10 @@
       cursor: pointer;
     }
     .tpl-ed-foot {
-      flex: 0 0 auto;
-      margin-top: auto;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
       display: flex;
       gap: 8px;
       padding: 12px 14px;
@@ -2477,8 +2480,8 @@
       padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--line);
       background: var(--surface);
-      position: relative;
       z-index: 2;
+      box-sizing: border-box;
     }
     .tpl-ed-foot button {
       flex: 1;
@@ -3907,7 +3910,7 @@
     /* Template wizard */
     html[data-theme="light"].tpl-editor-open,
     html[data-theme="light"] body.tpl-editor-open {
-      background: #ffffff !important;
+      background: var(--bg) !important;
     }
     html[data-theme="light"] #tpl-editor {
       background: var(--bg);
@@ -4163,7 +4166,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v444</div>
+      <div class="ver" id="app-ver" title="განახლება">v445</div>
     </header>
 
     <div class="tabs">
@@ -4289,7 +4292,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v444</span>
+            <span id="settings-ver">v445</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
