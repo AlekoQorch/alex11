@@ -2492,6 +2492,7 @@
       z-index: 3;
     }
     /* While field picker is open, hide foot so bottom is one dim color */
+    html:has(#tpl-field-pick:not(.hide)) .tpl-ed-foot,
     body:has(#tpl-field-pick:not(.hide)) .tpl-ed-foot,
     #tpl-editor:has(#tpl-field-place:not(.hide)) .tpl-ed-foot,
     #tpl-editor:has(#tpl-field-name:not(.hide)) .tpl-ed-foot,
@@ -5998,9 +5999,10 @@ ${ALDAGI_DETAILS}`;
         clearFieldPickCover();
         return;
       }
-      // Keep overlay under <html> so a short position:fixed <body> cannot trap it.
-      if (pick.parentElement !== document.documentElement) {
-        document.documentElement.appendChild(pick);
+      // Keep under <body> so body:has(#tpl-field-pick) foot-hide rules keep working.
+      // Geometry escape hatch is expanding the fixed body/html/#tpl-editor shell below.
+      if (pick.parentElement !== document.body) {
+        document.body.appendChild(pick);
       }
 
       const vv = window.visualViewport;
