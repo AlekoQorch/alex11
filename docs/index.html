@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v472</title>
+  <title>Cold Caller v473</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v472.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v472.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v473.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v473.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v472.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v473.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '472';
+    window.__CC_VER = '473';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2031,12 +2031,11 @@
     .tpl-field-pick {
       position: absolute;
       inset: 0;
-      z-index: 5;
+      z-index: 8; /* above .tpl-ed-foot — no gray foot strip on the dim */
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: max(28px, env(safe-area-inset-top, 0px) + 12px) 16px calc(12px + 58px + env(safe-area-inset-bottom, 0px));
-      /* solid dim — no backdrop blur band over the sheet top */
+      padding: max(14px, env(safe-area-inset-top, 0px)) 16px max(14px, env(safe-area-inset-bottom, 0px));
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
@@ -2046,7 +2045,7 @@
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
       width: min(420px, 100%);
-      max-height: min(72dvh, calc(100% - 8px));
+      max-height: 100%;
       min-height: 0;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
@@ -2403,20 +2402,20 @@
     .tpl-field-pick {
       position: absolute;
       inset: 0;
-      z-index: 5;
+      z-index: 8;
       display: flex;
       align-items: flex-end;
       background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
-      padding: max(28px, env(safe-area-inset-top, 0px) + 12px) 14px calc(12px + 58px + env(safe-area-inset-bottom, 0px));
+      padding: max(14px, env(safe-area-inset-top, 0px)) 14px max(14px, env(safe-area-inset-bottom, 0px));
       box-sizing: border-box;
       overflow: hidden;
     }
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
       width: 100%;
-      max-height: min(72dvh, calc(100% - 8px));
+      max-height: 100%;
       min-height: 0;
       padding: 14px;
       border: 1px solid var(--border);
@@ -2479,7 +2478,7 @@
       font-family: inherit;
       cursor: pointer;
     }
-    /* Template nav — same --bg as editor so safe-area is not a different color bar */
+    /* Template nav under field-pick (z-index 8). Same --bg as editor. */
     .tpl-ed-foot {
       flex: 0 0 auto;
       display: flex;
@@ -2487,17 +2486,23 @@
       gap: 6px;
       box-sizing: border-box;
       margin: 0;
-      padding: 8px 12px 0;
-      /* keep buttons low; paint home-indicator with the SAME bg via shadow */
-      padding-bottom: 0;
+      padding: 8px 12px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
       background: var(--bg);
       border-top: 1px solid var(--bar-border);
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 6;
-      box-shadow: 0 max(34px, env(safe-area-inset-bottom, 0px)) 0 max(34px, env(safe-area-inset-bottom, 0px)) var(--bg);
+      z-index: 3;
+    }
+    /* While field picker is open, hide foot so bottom is one dim color */
+    #tpl-editor:has(#tpl-field-pick:not(.hide)) .tpl-ed-foot,
+    #tpl-editor:has(#tpl-field-place:not(.hide)) .tpl-ed-foot,
+    #tpl-editor:has(#tpl-field-name:not(.hide)) .tpl-ed-foot,
+    #tpl-editor:has(#tpl-field-swap:not(.hide)) .tpl-ed-foot {
+      visibility: hidden;
+      pointer-events: none;
     }
     .tpl-ed-foot button {
       flex: 1 1 0;
@@ -3948,7 +3953,6 @@
     html[data-theme="light"] .tpl-ed-foot {
       background: var(--bg);
       border-color: var(--hairline);
-      box-shadow: 0 max(34px, env(safe-area-inset-bottom, 0px)) 0 max(34px, env(safe-area-inset-bottom, 0px)) var(--bg);
     }
     html[data-theme="light"] .tpl-ed-steps {
       gap: 6px;
@@ -4194,7 +4198,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v472</div>
+      <div class="ver" id="app-ver" title="განახლება">v473</div>
     </header>
 
     <div class="tabs">
@@ -4320,7 +4324,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v472</span>
+            <span id="settings-ver">v473</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
