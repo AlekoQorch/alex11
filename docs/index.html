@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v451</title>
+  <title>Cold Caller v452</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v451.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v451.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v452.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v452.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v451.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v452.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '451';
+    window.__CC_VER = '452';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2474,7 +2474,8 @@
       bottom: 0;
       gap: 8px;
       padding: 12px 16px;
-      padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      /* slightly lower than before, while still respecting the home indicator */
+      padding-bottom: max(0px, calc(env(safe-area-inset-bottom, 0px) - 8px));
       border-top: 1px solid var(--bar-border);
       background: var(--bg);
       z-index: 10020;
@@ -4169,7 +4170,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v451</div>
+      <div class="ver" id="app-ver" title="განახლება">v452</div>
     </header>
 
     <div class="tabs">
@@ -4295,7 +4296,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v451</span>
+            <span id="settings-ver">v452</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6049,36 +6050,6 @@ ${ALDAGI_DETAILS}`;
       ed.style.transform = '';
     }
 
-    function syncTplEditorFootPin() {
-      const foot = document.querySelector('.tpl-ed-foot');
-      if (!foot) return;
-      if (!document.body.classList.contains('tpl-editor-open')) {
-        foot.style.top = '';
-        foot.style.bottom = '';
-        foot.style.transform = '';
-        return;
-      }
-      const vv = window.visualViewport;
-      foot.style.position = 'fixed';
-      foot.style.left = '0px';
-      foot.style.right = '0px';
-      foot.style.width = '100%';
-      foot.style.transform = 'none';
-      foot.style.zIndex = '10020';
-      // Measure after paint
-      const place = () => {
-        const footH = Math.max(foot.offsetHeight || 0, 56);
-        const viewBottom = vv
-          ? Math.round((vv.offsetTop || 0) + (vv.height || window.innerHeight))
-          : (window.innerHeight || document.documentElement.clientHeight || 0);
-        // Sit flush on the visible bottom — never use a blind push that can hide buttons
-        const top = Math.max(0, viewBottom - footH);
-        foot.style.bottom = 'auto';
-        foot.style.top = top + 'px';
-      };
-      place();
-      requestAnimationFrame(place);
-    }
     function setTplEditorAppCover(on) {
       const root = document.documentElement;
       const body = document.body;
@@ -6090,13 +6061,11 @@ ${ALDAGI_DETAILS}`;
         body.classList.add('tpl-editor-open');
         body.style.overflow = 'hidden';
         clearTplEditorKeyboardLayout();
-        syncTplEditorFootPin();
       } else {
         root.classList.remove('tpl-editor-open');
         body.classList.remove('tpl-editor-open');
         body.style.overflow = '';
         body.style.top = '';
-        syncTplEditorFootPin();
         clearTplEditorKeyboardLayout();
         const y = window.__ccTplEdScrollY || 0;
         requestAnimationFrame(() => { try { window.scrollTo(0, y); } catch (_) {} });
@@ -6134,7 +6103,6 @@ ${ALDAGI_DETAILS}`;
       clearTplEditorKeyboardLayout();
       TPL_VIEWPORT_MODALS.forEach(m => syncTplModalToKeyboard(m.id, m.box));
       syncModalScrollLockFromDom();
-      syncTplEditorFootPin();
     }
     function bindTplPlaceKeyboard() {
       if (window.__ccTplPlaceKbBound) return;
