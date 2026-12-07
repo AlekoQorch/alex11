@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v479</title>
+  <title>Cold Caller v481</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v479.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v479.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v481.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v481.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v479.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v481.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '479';
+    window.__CC_VER = '481';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2028,62 +2028,47 @@
     .tpl-ed-foot #tpl-ed-next {
       flex: 1 1 0;
     }
-    /* Field pick MUST live under <body>, not #tpl-editor.
-       On iOS, body.tpl-editor-open { position:fixed } can lock a SHORT box (~innerHeight
-       minus ~60px). A fixed sheet with only inset:0 then ends early and .tpl-ed-body
-       (background: var(--bg) #111113) paints the unwanted bottom rectangle.
-       Cover with min-height/-webkit-fill-available + JS layoutFieldPickCover(). */
+    /* Field pick: compact bottom sheet over a full-screen dim overlay.
+       Lives under <body> (not #tpl-editor) so overflow:hidden cannot clip it.
+       Overlay covers any iOS shortfall; the sheet itself is the smaller window. */
     .tpl-field-pick {
       position: fixed;
       top: 0;
       right: 0;
       bottom: 0;
       left: 0;
-      width: 100%;
-      width: 100vw;
-      height: 100%;
-      height: 100svh;
-      height: 100dvh;
-      min-height: 100%;
-      min-height: 100svh;
-      min-height: 100dvh;
-      min-height: -webkit-fill-available;
       z-index: 10050;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
+      align-items: center;
+      justify-content: center;
       margin: 0;
-      padding: max(14px, env(safe-area-inset-top, 0px)) 0 0;
-      background: var(--surface);
+      padding: max(28px, env(safe-area-inset-top, 0px) + 12px)
+               14px
+               max(28px, env(safe-area-inset-bottom, 0px) + 12px)
+               14px;
+      background: rgba(0, 0, 0, 0.72);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
       box-sizing: border-box;
       overflow: hidden;
     }
     .tpl-field-pick.hide { display: none !important; }
-    /* While pick is open, underlay must not paint --bg into any shortfall */
-    html:has(#tpl-field-pick:not(.hide)),
-    body:has(#tpl-field-pick:not(.hide)) {
-      background: var(--surface) !important;
-    }
-    body:has(#tpl-field-pick:not(.hide)) #tpl-editor,
-    body:has(#tpl-field-pick:not(.hide)) #tpl-editor .tpl-ed-body {
-      background: var(--surface) !important;
-    }
     .tpl-field-pick-box {
-      flex: 1 1 auto;
+      flex: 0 1 auto;
+      width: min(420px, 100%);
+      max-height: min(68dvh, calc(100% - 8px));
       min-height: 0;
-      width: 100%;
       margin: 0;
-      padding: 14px 14px 0;
-      border: 0;
-      border-radius: 0;
-      background: var(--surface);
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--elevated);
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       box-sizing: border-box;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
     .tpl-field-pick-title {
       margin: 0 0 10px;
@@ -4203,7 +4188,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v479</div>
+      <div class="ver" id="app-ver" title="განახლება">v481</div>
     </header>
 
     <div class="tabs">
@@ -4329,7 +4314,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v479</span>
+            <span id="settings-ver">v481</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5950,11 +5935,8 @@ ${ALDAGI_DETAILS}`;
         clearFieldPickCover();
         return;
       }
+      // Pin the dim overlay to the visible viewport; sheet height comes from CSS max-height.
       const vv = window.visualViewport;
-      // Cover the on-screen layout box exactly. Never taller than innerHeight —
-      // an oversized sheet makes .tpl-field-pick-box park its end below the fold.
-      // Any residual shortfall under the sheet is neutralized by the
-      // :has(#tpl-field-pick) underlay rules (html/body/#tpl-editor/.tpl-ed-body → surface).
       const layoutH = Math.max(
         window.innerHeight || 0,
         document.documentElement ? document.documentElement.clientHeight || 0 : 0
@@ -5968,7 +5950,7 @@ ${ALDAGI_DETAILS}`;
       pick.style.bottom = 'auto';
       pick.style.width = '100%';
       pick.style.height = h + 'px';
-      pick.style.minHeight = h + 'px';
+      pick.style.minHeight = '';
     }
     function bindFieldPickCover() {
       if (window.__ccFieldPickCoverBound) return;
@@ -5998,11 +5980,6 @@ ${ALDAGI_DETAILS}`;
       bindFieldPickCover();
       layoutFieldPickCover();
       requestAnimationFrame(() => layoutFieldPickCover());
-      try {
-        const meta = document.querySelector('meta[name="theme-color"]');
-        const surface = (getComputedStyle(document.documentElement).getPropertyValue('--surface') || '').trim();
-        if (meta && surface) meta.setAttribute('content', surface);
-      } catch (_) {}
     }
     function closeFieldPick() {
       const pick = $('tpl-field-pick');
@@ -6011,11 +5988,6 @@ ${ALDAGI_DETAILS}`;
       pick.setAttribute('aria-hidden', 'true');
       tplEditorState.insertAtCursor = false;
       clearFieldPickCover();
-      try {
-        const meta = document.querySelector('meta[name="theme-color"]');
-        const bg = (getComputedStyle(document.documentElement).getPropertyValue('--bg') || '').trim();
-        if (meta && bg) meta.setAttribute('content', bg);
-      } catch (_) {}
     }
     function openTplFieldNamePrompt(fieldId) {
       tplEditorState.namingFieldId = fieldId || '';
