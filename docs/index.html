@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v487</title>
+  <title>Cold Caller v488</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v487.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v487.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v488.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v488.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v487.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v488.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '487';
+    window.__CC_VER = '488';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1374,17 +1374,14 @@
 
     #tpl-editor {
       position: fixed;
+      inset: 0;
       top: 0 !important;
       right: 0 !important;
       bottom: 0 !important;
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      height: 100svh !important;
-      height: 100dvh !important;
       min-height: 100% !important;
-      min-height: 100svh !important;
-      min-height: 100dvh !important;
       max-height: none !important;
       z-index: 10010;
       display: flex;
@@ -1392,6 +1389,7 @@
       color: var(--text);
       box-sizing: border-box;
       overflow: hidden;
+      overscroll-behavior: none;
       background: var(--bg);
       padding-bottom: 0 !important;
       /* reach past short iOS layout box toward physical bottom */
@@ -2223,6 +2221,7 @@
       min-height: 0;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       padding: 14px 14px 10px;
       padding-bottom: 56px;
       background: var(--bg);
@@ -2490,8 +2489,12 @@
       bottom: 0;
       z-index: 3;
     }
-    body.popup-open .tpl-ed-foot {
+    body.popup-open .tpl-ed-foot,
+    body.kb-open .tpl-ed-foot {
       display: none !important;
+    }
+    body.kb-open .tpl-ed-body {
+      padding-bottom: 24px;
     }
     .tpl-ed-foot button {
       flex: 1 1 0;
@@ -4187,7 +4190,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v487</div>
+      <div class="ver" id="app-ver" title="განახლება">v488</div>
     </header>
 
     <div class="tabs">
@@ -4313,7 +4316,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v487</span>
+            <span id="settings-ver">v488</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6112,16 +6115,50 @@ ${ALDAGI_DETAILS}`;
     function clearTplEditorKeyboardLayout() {
       // Fullscreen editor must stay full-viewport — never shrink to visualViewport
       const ed = $('tpl-editor');
-      if (!ed) return;
-      ed.style.top = '';
-      ed.style.left = '';
-      ed.style.right = '';
-      ed.style.bottom = '';
-      ed.style.height = '';
-      ed.style.width = '';
-      ed.style.maxHeight = '';
-      ed.style.minHeight = '';
-      ed.style.transform = '';
+      if (ed) {
+        ed.style.top = '';
+        ed.style.left = '';
+        ed.style.right = '';
+        ed.style.bottom = '';
+        ed.style.height = '';
+        ed.style.width = '';
+        ed.style.maxHeight = '';
+        ed.style.minHeight = '';
+        ed.style.transform = '';
+      }
+      const body = document.body;
+      if (body) {
+        body.style.height = '';
+        body.style.minHeight = '';
+        body.style.top = '';
+        body.style.bottom = '';
+        body.style.transform = '';
+      }
+    }
+    function isTplEditorEditable(el) {
+      if (!el || !el.closest || !el.matches) return false;
+      if (!el.closest('#tpl-editor')) return false;
+      return el.matches('input, textarea, select, [contenteditable="true"]');
+    }
+    function pinTplEditorScroll() {
+      try { window.scrollTo(0, 0); } catch (_) {}
+    }
+    function bindTplEditorKbOpen() {
+      if (window.__ccTplEdKbOpenBound) return;
+      window.__ccTplEdKbOpenBound = true;
+      document.addEventListener('focusin', (e) => {
+        if (!isTplEditorEditable(e.target)) return;
+        document.body.classList.add('kb-open');
+        clearTplEditorKeyboardLayout();
+        setTimeout(pinTplEditorScroll, 50);
+        setTimeout(pinTplEditorScroll, 300);
+      });
+      document.addEventListener('focusout', () => {
+        setTimeout(() => {
+          if (isTplEditorEditable(document.activeElement)) return;
+          document.body.classList.remove('kb-open');
+        }, 100);
+      });
     }
 
 
@@ -6199,7 +6236,19 @@ ${ALDAGI_DETAILS}`;
     function bindTplPlaceKeyboard() {
       if (window.__ccTplPlaceKbBound) return;
       window.__ccTplPlaceKbBound = true;
-      const sync = () => syncTplPlaceToKeyboard();
+      bindTplEditorKbOpen();
+      const sync = () => {
+        // While the fullscreen editor is open, pin the page — never let iOS
+        // shift the layout viewport / resize the editor with the keyboard.
+        if (document.body.classList.contains('tpl-editor-open')) {
+          pinTplEditorScroll();
+          clearTplEditorKeyboardLayout();
+          // Popups under body can still pad for the keyboard; editor stays inset:0.
+          TPL_VIEWPORT_MODALS.forEach(m => syncTplModalToKeyboard(m.id, m.box));
+          return;
+        }
+        syncTplPlaceToKeyboard();
+      };
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', sync);
         window.visualViewport.addEventListener('scroll', sync);
@@ -6214,9 +6263,8 @@ ${ALDAGI_DETAILS}`;
         const inEditor = t.closest('#tpl-editor');
         if (inEditor) {
           clearTplEditorKeyboardLayout();
-          setTimeout(() => {
-            try { t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (_) {}
-          }, 80);
+          setTimeout(pinTplEditorScroll, 50);
+          setTimeout(pinTplEditorScroll, 300);
           return;
         }
         const inScope = t.closest('#tpl-fill-modal, #field-modal, #tpl-field-name, #tpl-field-swap, #tpl-field-place');
@@ -7003,6 +7051,7 @@ ${ALDAGI_DETAILS}`;
         ed.setAttribute('aria-hidden', 'false');
       }
       setTplEditorAppCover(true);
+      bindTplPlaceKeyboard();
       setTplEditorStep(1);
       setTimeout(() => {
         clearTplEditorKeyboardLayout();
@@ -7023,6 +7072,7 @@ ${ALDAGI_DETAILS}`;
       tplEditorState.fromBuiltin = false;
       tplEditorState.draft = null;
       tplEditorState.step = 1;
+      document.body.classList.remove('kb-open');
       const ed = $('tpl-editor');
       if (ed) {
         ed.classList.add('hide');
