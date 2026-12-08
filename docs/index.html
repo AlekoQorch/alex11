@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v489</title>
+  <title>Cold Caller v490</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v489.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v489.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v490.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v490.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v489.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v490.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '489';
+    window.__CC_VER = '490';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -4186,7 +4186,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v489</div>
+      <div class="ver" id="app-ver" title="განახლება">v490</div>
     </header>
 
     <div class="tabs">
@@ -4312,7 +4312,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v489</span>
+            <span id="settings-ver">v490</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6109,34 +6109,63 @@ ${ALDAGI_DETAILS}`;
       }
     }
     let tplEditorFrozenH = 0;
+    function isTplEditorEditable(el) {
+      if (!el || !el.closest || !el.matches) return false;
+      if (!el.closest('#tpl-editor')) return false;
+      return el.matches('input, textarea, select, [contenteditable="true"]');
+    }
+    function applyTplEditorFrozenHeight() {
+      const ed = $('tpl-editor');
+      if (!ed || !tplEditorFrozenH) return;
+      // Beat stylesheet inset/height/min-height !important so the shell stays at open height.
+      // top+bottom:0 would ignore height — clear bottom and pin an explicit height.
+      ed.style.setProperty('top', '0px', 'important');
+      ed.style.setProperty('bottom', 'auto', 'important');
+      ed.style.setProperty('height', tplEditorFrozenH + 'px', 'important');
+      ed.style.setProperty('min-height', tplEditorFrozenH + 'px', 'important');
+      ed.style.setProperty('max-height', 'none', 'important');
+      ed.style.transform = '';
+    }
     function freezeTplEditorHeight(force) {
       const ed = $('tpl-editor');
       if (!ed || ed.classList.contains('hide')) return;
-      // Normal resize / visualViewport resize: keep the open-time height.
-      // Keyboard shrinks innerHeight — ignore those (and any shrink > 100px).
-      if (!force && tplEditorFrozenH) {
-        const hNow = window.innerHeight || 0;
-        if (hNow && hNow < tplEditorFrozenH - 100) {
-          ed.style.height = tplEditorFrozenH + 'px';
-          ed.style.top = '0px';
-          return;
-        }
-        ed.style.height = tplEditorFrozenH + 'px';
-        ed.style.top = '0px';
+      const h = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
+      if (!h) return;
+      // Never overwrite from a resize while an editable inside the editor is focused.
+      if (!force && isTplEditorEditable(document.activeElement)) {
+        applyTplEditorFrozenHeight();
         return;
       }
-      const h = window.innerHeight || 0;
-      if (!h) return;
-      tplEditorFrozenH = h;
-      ed.style.height = h + 'px';
-      ed.style.top = '0px';
+      // Update only when forced (open / orientation) or when unfocused and taller.
+      if (force || !tplEditorFrozenH || h > tplEditorFrozenH) {
+        tplEditorFrozenH = h;
+      }
+      applyTplEditorFrozenHeight();
+    }
+    function restoreEditorAfterKeyboard() {
+      const ed = document.getElementById('tpl-editor');
+      if (!ed || document.body.classList.contains('tpl-editor-open') === false) return;
+      try { window.scrollTo(0, 0); } catch (_) {}
+      if (!tplEditorFrozenH) {
+        tplEditorFrozenH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
+      }
+      applyTplEditorFrozenHeight();
+      try { document.documentElement.scrollTop = 0; } catch (_) {}
+      try { document.body.scrollTop = 0; } catch (_) {}
+      try { ed.scrollTop = 0; } catch (_) {}
+    }
+    function scheduleRestoreEditorAfterKeyboard() {
+      [0, 100, 300, 600].forEach((ms) => setTimeout(restoreEditorAfterKeyboard, ms));
     }
     function clearTplEditorFrozenHeight() {
       tplEditorFrozenH = 0;
       const ed = $('tpl-editor');
       if (ed) {
-        ed.style.height = '';
-        ed.style.top = '';
+        ed.style.removeProperty('height');
+        ed.style.removeProperty('min-height');
+        ed.style.removeProperty('top');
+        ed.style.removeProperty('bottom');
+        ed.style.removeProperty('max-height');
       }
     }
     function clearTplEditorKeyboardLayout() {
@@ -6153,11 +6182,13 @@ ${ALDAGI_DETAILS}`;
         ed.style.minHeight = '';
         ed.style.transform = '';
         if (editorOpen && tplEditorFrozenH) {
-          ed.style.height = tplEditorFrozenH + 'px';
-          ed.style.top = '0px';
+          applyTplEditorFrozenHeight();
         } else {
-          ed.style.height = '';
-          ed.style.top = '';
+          ed.style.removeProperty('height');
+          ed.style.removeProperty('min-height');
+          ed.style.removeProperty('top');
+          ed.style.removeProperty('bottom');
+          ed.style.removeProperty('max-height');
         }
       }
       const body = document.body;
@@ -6260,30 +6291,53 @@ ${ALDAGI_DETAILS}`;
         }
         syncTplPlaceToKeyboard();
       };
-      const onResize = () => {
-        if (document.body.classList.contains('tpl-editor-open')) {
-          // Do not adopt keyboard-shrunk heights; reassert the frozen open height.
-          freezeTplEditorHeight(false);
-          syncPopups();
+      const onVvResize = () => {
+        if (!document.body.classList.contains('tpl-editor-open')) {
+          syncTplPlaceToKeyboard();
           return;
         }
-        syncTplPlaceToKeyboard();
+        const vv = window.visualViewport;
+        const vvH = vv ? (vv.height || 0) : 0;
+        const innerH = window.innerHeight || 0;
+        // Keyboard closed: visual viewport is back near full layout height.
+        if (vvH >= innerH - 5) {
+          restoreEditorAfterKeyboard();
+        } else {
+          // Keyboard open: keep frozen height, do not shrink.
+          applyTplEditorFrozenHeight();
+        }
+        syncPopups();
+      };
+      const onWinResize = () => {
+        if (!document.body.classList.contains('tpl-editor-open')) {
+          syncTplPlaceToKeyboard();
+          return;
+        }
+        if (isTplEditorEditable(document.activeElement)) {
+          applyTplEditorFrozenHeight();
+        } else {
+          freezeTplEditorHeight(false);
+          restoreEditorAfterKeyboard();
+        }
+        syncPopups();
       };
       if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', onResize);
+        window.visualViewport.addEventListener('resize', onVvResize);
         window.visualViewport.addEventListener('scroll', onVvScroll);
       }
-      window.addEventListener('resize', onResize);
+      window.addEventListener('resize', onWinResize);
+      window.addEventListener('pageshow', () => {
+        if (document.body.classList.contains('tpl-editor-open')) restoreEditorAfterKeyboard();
+      });
       window.addEventListener('orientationchange', () => setTimeout(() => {
         if (document.body.classList.contains('tpl-editor-open')) {
           freezeTplEditorHeight(true);
-          try { window.scrollTo(0, 0); } catch (_) {}
+          restoreEditorAfterKeyboard();
           syncPopups();
           return;
         }
         syncTplPlaceToKeyboard();
       }, 200));
-      // Scroll focused fields into view; do not resize the fullscreen template editor
       document.addEventListener('focusin', e => {
         const t = e.target;
         if (!t || !t.closest) return;
@@ -6297,9 +6351,29 @@ ${ALDAGI_DETAILS}`;
         if (!inScope) return;
         setTimeout(() => {
           try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {}
-          onResize();
+          onWinResize();
         }, 80);
-        setTimeout(onResize, 320);
+        setTimeout(onWinResize, 320);
+      });
+      document.addEventListener('focusout', e => {
+        const t = e.target;
+        if (!isTplEditorEditable(t)) return;
+        scheduleRestoreEditorAfterKeyboard();
+      });
+      // Tap chrome (Done / outside field): blur first so keyboard closes before the action.
+      const blurEditorEditableOnChromeTouch = (e) => {
+        const active = document.activeElement;
+        if (!isTplEditorEditable(active)) return;
+        const target = e.target;
+        if (target && target.closest && target.closest('input, textarea, select, [contenteditable="true"]')) return;
+        try { active.blur(); } catch (_) {}
+      };
+      ['#tpl-ed-foot', '.tpl-ed-head', '.tpl-ed-steps'].forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el) => {
+          if (el.__ccTplEdBlurBound) return;
+          el.__ccTplEdBlurBound = true;
+          el.addEventListener('touchstart', blurEditorEditableOnChromeTouch, { passive: true });
+        });
       });
     }
     function clearTplModalKeyboardLayout(overlayId) {
@@ -7078,7 +7152,9 @@ ${ALDAGI_DETAILS}`;
       }
       setTplEditorAppCover(true);
       bindTplPlaceKeyboard();
-      freezeTplEditorHeight(true);
+      // Freeze full height BEFORE any focus — keyboard must not redefine this value.
+      tplEditorFrozenH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
+      applyTplEditorFrozenHeight();
       setTplEditorStep(1);
       // Do not auto-focus title — keep footer visible on first open (no keyboard yet).
     }
