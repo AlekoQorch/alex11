@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v490</title>
+  <title>Cold Caller v491</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v490.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v490.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v491.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v491.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v490.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v491.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '490';
+    window.__CC_VER = '491';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2480,7 +2480,7 @@
       gap: 6px;
       box-sizing: border-box;
       margin: 0;
-      padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 14px) !important;
+      padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 34px) !important;
       background: var(--bg);
       border-top: 1px solid var(--bar-border);
       position: absolute;
@@ -4174,6 +4174,11 @@
       box-shadow: 0 2px 8px rgba(59, 138, 239, 0.28);
     }
 
+    /* Keep editor footer buttons unclipped after iOS keyboard (do not hide them). */
+    #tpl-editor { overflow: visible !important; bottom: 0 !important; min-height: 100svh !important; }
+    #tpl-editor .tpl-ed-body { overflow-y: auto; }
+    .tpl-ed-foot { overflow: visible !important; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 34px) !important; }
+
   </style>
 </head>
 <body>
@@ -4186,7 +4191,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v490</div>
+      <div class="ver" id="app-ver" title="განახლება">v491</div>
     </header>
 
     <div class="tabs">
@@ -4312,7 +4317,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v490</span>
+            <span id="settings-ver">v491</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6149,6 +6154,11 @@ ${ALDAGI_DETAILS}`;
       if (!tplEditorFrozenH) {
         tplEditorFrozenH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
       }
+      tplEditorFrozenH = Math.max(
+        tplEditorFrozenH || 0,
+        window.innerHeight || 0,
+        document.documentElement.clientHeight || 0
+      );
       applyTplEditorFrozenHeight();
       try { document.documentElement.scrollTop = 0; } catch (_) {}
       try { document.body.scrollTop = 0; } catch (_) {}
