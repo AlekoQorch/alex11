@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v491</title>
+  <title>Cold Caller v492</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v491.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v491.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v492.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v492.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v491.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v492.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '491';
+    window.__CC_VER = '492';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2042,6 +2042,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -4191,7 +4192,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v491</div>
+      <div class="ver" id="app-ver" title="განახლება">v492</div>
     </header>
 
     <div class="tabs">
@@ -4317,7 +4318,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v491</span>
+            <span id="settings-ver">v492</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5925,33 +5926,10 @@ ${ALDAGI_DETAILS}`;
       });
     }
     function clearFieldPickShellOverrides() {
-      try {
-        const root = document.documentElement;
-        const body = document.body;
-        const ed = $('tpl-editor');
-        [root, body, ed].forEach((el) => {
-          if (!el) return;
-          el.style.height = '';
-          el.style.minHeight = '';
-          el.style.top = '';
-          el.style.bottom = '';
-          el.style.transform = '';
-        });
-      } catch (_) {}
+      // No-op: never mutate html/body/#tpl-editor geometry from the field picker.
     }
     function clearFieldPickCover() {
-      const pick = $('tpl-field-pick');
-      if (pick) {
-        pick.style.top = '';
-        pick.style.left = '';
-        pick.style.right = '';
-        pick.style.bottom = '';
-        pick.style.width = '';
-        pick.style.height = '';
-        pick.style.minHeight = '';
-        pick.style.transform = '';
-      }
-      clearFieldPickShellOverrides();
+      window.__ccPickMetrics = null;
     }
     function syncTplPopupOpenClass() {
       const open = ['tpl-field-pick', 'tpl-field-name', 'tpl-field-swap', 'tpl-field-place'].some((id) => {
@@ -5963,10 +5941,7 @@ ${ALDAGI_DETAILS}`;
     function layoutFieldPickCover() {
       const pick = $('tpl-field-pick');
       if (!pick || pick.classList.contains('hide')) return;
-      // Only ensure the overlay is a direct child of <body>. No inline geometry.
-      if (pick.parentElement !== document.body) {
-        document.body.appendChild(pick);
-      }
+      if (pick.parentElement !== document.body) document.body.appendChild(pick);
     }
     function openFieldPick(opts = {}) {
       const pick = $('tpl-field-pick');
