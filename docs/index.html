@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v493</title>
+  <title>Cold Caller v494</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v493.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v493.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v494.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v494.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v493.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v494.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '493';
+    window.__CC_VER = '494';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1571,10 +1571,17 @@
       font-family: inherit;
       line-height: 1.55;
       min-height: 180px;
-      resize: vertical;
+      height: auto;
+      resize: none;
       white-space: pre-wrap;
       word-break: break-word;
-      overflow-y: auto;
+      /* Only .tpl-ed-body scrolls — nested overflow here shakes on iOS while typing */
+      overflow: visible;
+      overflow-y: visible;
+    }
+    #tpl-ed-text.tpl-ed-textarea {
+      -webkit-overflow-scrolling: auto;
+      overscroll-behavior: none;
     }
     .tpl-ed-textarea:focus {
       outline: none;
@@ -1598,8 +1605,10 @@
       line-height: 1.35;
       white-space: nowrap;
       vertical-align: baseline;
-      cursor: default;
+      cursor: grab;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
     }
     .tpl-chip.unnamed {
       background: rgba(255, 120, 80, 0.2);
@@ -1607,6 +1616,15 @@
       color: #ffc4ae;
       font-style: italic;
       font-weight: 600;
+    }
+    .tpl-chip.dragging {
+      opacity: 0.92;
+      cursor: grabbing;
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 28%, transparent);
+      z-index: 5;
+      position: relative;
     }
     .tpl-ed-caret-hint {
       margin: 8px 0 0;
@@ -1937,20 +1955,49 @@
     .tpl-ed-tokens {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
+      gap: 8px;
+      margin-top: 12px;
     }
     .tpl-ed-tokens:empty { display: none; }
+    /* Framed tags — same chrome language as .tpl-ed-field-card */
     .tpl-ed-token {
-      padding: 7px 10px;
-      border: 1px solid var(--ver-bd);
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--blue);
-      font-size: 12px;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--soft-fill);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
       font-family: inherit;
+      line-height: 1.25;
       cursor: pointer;
+      text-align: left;
+      box-sizing: border-box;
+    }
+    .tpl-ed-token:active {
+      border-color: var(--blue);
+      box-shadow: inset 0 0 0 1px var(--blue);
+    }
+    .tpl-ed-token-type {
+      flex: 0 0 auto;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--ghost-btn);
+      color: var(--dim);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .tpl-ed-token-label {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .tpl-ed-field-card {
       margin: 0 0 12px;
@@ -2398,7 +2445,8 @@
       pointer-events: auto;
       cursor: text;
       caret-color: var(--text);
-      resize: vertical;
+      resize: none;
+      overflow: visible;
     }
     .tpl-ed-sms-card #tpl-ed-text[readonly] {
       /* შაბლონის რედაქტორში ტექსტი ყოველთვის ჩასაწერია */
@@ -4081,9 +4129,13 @@
       background: transparent;
     }
     html[data-theme="light"] .tpl-ed-token {
-      color: var(--blue);
-      background: var(--accent-soft);
-      border-color: var(--ver-bd);
+      color: var(--text);
+      background: var(--soft-fill);
+      border-color: var(--border);
+    }
+    html[data-theme="light"] .tpl-ed-token-type {
+      background: var(--ghost-btn);
+      color: var(--dim);
     }
     html[data-theme="light"] .tpl-pick-demo {
       background: var(--soft-fill);
@@ -4203,7 +4255,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v493</div>
+      <div class="ver" id="app-ver" title="განახლება">v494</div>
     </header>
 
     <div class="tabs">
@@ -4329,7 +4381,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v493</span>
+            <span id="settings-ver">v494</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -5924,17 +5976,149 @@ ${ALDAGI_DETAILS}`;
       if (!ed || ed.dataset.chipCaretBound === '1') return;
       ed.dataset.chipCaretBound = '1';
       ed.addEventListener('mousedown', e => {
+        if (ed.__ccChipDragging) return;
         const chip = e.target.closest('.tpl-chip');
         if (!chip || !ed.contains(chip)) return;
         e.preventDefault();
         placeCaretBeforeChip(chip, ed);
       });
       ed.addEventListener('click', e => {
+        if (ed.__ccChipDragging || Date.now() < (ed.__ccChipDragSuppressClickUntil || 0)) {
+          e.preventDefault();
+          return;
+        }
         const chip = e.target.closest('.tpl-chip');
         if (!chip || !ed.contains(chip)) return;
         e.preventDefault();
         placeCaretBeforeChip(chip, ed);
       });
+    }
+    function caretRangeFromPointIn(ed, x, y) {
+      try {
+        if (document.caretRangeFromPoint) {
+          const r = document.caretRangeFromPoint(x, y);
+          if (r && ed.contains(r.startContainer)) return r;
+        }
+      } catch (_) {}
+      try {
+        if (document.caretPositionFromPoint) {
+          const pos = document.caretPositionFromPoint(x, y);
+          if (pos && ed.contains(pos.offsetNode)) {
+            const r = document.createRange();
+            r.setStart(pos.offsetNode, pos.offset);
+            r.collapse(true);
+            return r;
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+    function bindTplChipDrag(ed) {
+      if (!ed || ed.dataset.chipDragBound === '1') return;
+      ed.dataset.chipDragBound = '1';
+      const LONG_MS = 380;
+      let drag = null;
+
+      const clearSel = () => {
+        try { window.getSelection()?.removeAllRanges(); } catch (_) {}
+      };
+      const endDrag = () => {
+        if (!drag) return;
+        clearTimeout(drag.timer);
+        if (drag.chip) {
+          drag.chip.classList.remove('dragging');
+          drag.chip.style.transform = '';
+          try {
+            if (drag.pointerId != null) drag.chip.releasePointerCapture(drag.pointerId);
+          } catch (_) {}
+        }
+        const moved = !!drag.active;
+        drag = null;
+        ed.__ccChipDragging = false;
+        if (moved) {
+          ed.__ccChipDragSuppressClickUntil = Date.now() + 450;
+          syncDraftTextFromRich();
+          rememberTplCaret(ed);
+          updateTplCaretHint();
+        }
+      };
+      const moveChipToPoint = (chip, x, y) => {
+        const range = caretRangeFromPointIn(ed, x, y);
+        if (!range) return false;
+        // Avoid inserting into the chip itself
+        let node = range.startContainer;
+        if (node.nodeType === 3) node = node.parentElement;
+        if (node && node.closest && node.closest('.tpl-chip') === chip) return false;
+        try {
+          const marker = document.createTextNode('');
+          range.insertNode(marker);
+          if (chip.parentNode) chip.parentNode.removeChild(chip);
+          marker.parentNode.insertBefore(chip, marker);
+          marker.parentNode.removeChild(marker);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      };
+
+      ed.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const chip = e.target.closest('.tpl-chip');
+        if (!chip || !ed.contains(chip)) return;
+        drag = {
+          chip,
+          pointerId: e.pointerId,
+          startX: e.clientX,
+          startY: e.clientY,
+          active: false,
+          timer: null
+        };
+        drag.timer = setTimeout(() => {
+          if (!drag || drag.chip !== chip) return;
+          drag.active = true;
+          ed.__ccChipDragging = true;
+          clearSel();
+          chip.classList.add('dragging');
+          try { chip.setPointerCapture(e.pointerId); } catch (_) {}
+          try { navigator.vibrate?.(10); } catch (_) {}
+        }, LONG_MS);
+      });
+
+      ed.addEventListener('pointermove', e => {
+        if (!drag) return;
+        const dx = e.clientX - drag.startX;
+        const dy = e.clientY - drag.startY;
+        if (!drag.active) {
+          if (Math.hypot(dx, dy) > 12) {
+            clearTimeout(drag.timer);
+            drag = null;
+          }
+          return;
+        }
+        e.preventDefault();
+        clearSel();
+        drag.chip.style.transform = `translate(${dx}px, ${dy}px)`;
+        // Live reposition under finger when far enough from origin
+        if (Math.hypot(dx, dy) > 18) {
+          const chip = drag.chip;
+          chip.style.transform = '';
+          if (moveChipToPoint(chip, e.clientX, e.clientY)) {
+            drag.startX = e.clientX;
+            drag.startY = e.clientY;
+            chip.classList.add('dragging');
+            try { chip.setPointerCapture(drag.pointerId); } catch (_) {}
+          } else {
+            chip.style.transform = `translate(${dx}px, ${dy}px)`;
+          }
+        }
+      }, { passive: false });
+
+      ed.addEventListener('touchmove', e => {
+        if (drag && drag.active) e.preventDefault();
+      }, { passive: false });
+
+      ed.addEventListener('pointerup', endDrag);
+      ed.addEventListener('pointercancel', endDrag);
     }
     function clearFieldPickShellOverrides() {
       // No-op: never mutate html/body/#tpl-editor geometry from the field picker.
@@ -6136,7 +6320,11 @@ ${ALDAGI_DETAILS}`;
     function restoreEditorAfterKeyboard() {
       const ed = document.getElementById('tpl-editor');
       if (!ed || document.body.classList.contains('tpl-editor-open') === false) return;
-      try { window.scrollTo(0, 0); } catch (_) {}
+      // Keep body scroll position while typing — only pin the document shell.
+      const y = window.scrollY || window.pageYOffset || 0;
+      if (y > 0) {
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
       if (!tplEditorFrozenH) {
         tplEditorFrozenH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
       }
@@ -6146,9 +6334,13 @@ ${ALDAGI_DETAILS}`;
         document.documentElement.clientHeight || 0
       );
       applyTplEditorFrozenHeight();
-      try { document.documentElement.scrollTop = 0; } catch (_) {}
-      try { document.body.scrollTop = 0; } catch (_) {}
-      try { ed.scrollTop = 0; } catch (_) {}
+      try {
+        if ((document.documentElement.scrollTop || 0) > 0) document.documentElement.scrollTop = 0;
+      } catch (_) {}
+      try {
+        if ((document.body.scrollTop || 0) > 0) document.body.scrollTop = 0;
+      } catch (_) {}
+      // Do NOT reset .tpl-ed-body scrollTop — that shakes while the user scrolls the form.
     }
     function scheduleRestoreEditorAfterKeyboard() {
       [0, 100, 300, 600].forEach((ms) => setTimeout(restoreEditorAfterKeyboard, ms));
@@ -6282,7 +6474,11 @@ ${ALDAGI_DETAILS}`;
       };
       const onVvScroll = () => {
         if (document.body.classList.contains('tpl-editor-open')) {
-          try { window.scrollTo(0, 0); } catch (_) {}
+          // Only correct document scroll drift — do not fight .tpl-ed-body scroll (causes shake).
+          const y = window.scrollY || window.pageYOffset || 0;
+          if (y > 0) {
+            try { window.scrollTo(0, 0); } catch (_) {}
+          }
           return;
         }
         syncTplPlaceToKeyboard();
@@ -6894,9 +7090,15 @@ ${ALDAGI_DETAILS}`;
         box.innerHTML = `<span class="tpl-ed-hint" style="margin:0">${uiT('tokensHint')}</span>`;
         return;
       }
-      box.innerHTML = fields.map(f =>
-        `<button type="button" class="tpl-ed-token" data-ed-insert="${escapeHtml(f.id)}">${escapeHtml(f.label || f.id)}</button>`
-      ).join('');
+      box.innerHTML = fields.map(f => {
+        const typeKey = f.type === 'choice' ? (f.layout === 'dropdown' ? 'dropdown' : 'preset') : f.type;
+        const typeTitle = escapeHtml(tplFieldTypeTitle(typeKey));
+        const label = escapeHtml(f.label || f.id);
+        return `<button type="button" class="tpl-ed-token" data-ed-insert="${escapeHtml(f.id)}" title="${label}">
+          <span class="tpl-ed-token-type">${typeTitle}</span>
+          <span class="tpl-ed-token-label">${label}</span>
+        </button>`;
+      }).join('');
     }
     function renderTplEditorFields() {
       const box = $('tpl-ed-limits');
@@ -11266,6 +11468,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     });
     bindTplChipCaret($('tpl-ed-text'));
     bindTplChipCaret($('tpl-place-text'));
+    bindTplChipDrag($('tpl-ed-text'));
     $('tpl-ed-text')?.addEventListener('input', () => {
       if (!tplEditorState.open) return;
       syncDraftTextFromRich();
