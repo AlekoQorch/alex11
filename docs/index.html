@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v500</title>
+  <title>Cold Caller v501</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v500.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v500.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v501.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v501.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v500.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v501.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '500';
+    window.__CC_VER = '501';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2052,9 +2052,9 @@
     .tpl-ed-token {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       max-width: 100%;
-      padding: 10px 12px;
+      padding: 6px 6px 6px 10px;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--soft-fill);
@@ -2063,13 +2063,26 @@
       font-weight: 700;
       font-family: inherit;
       line-height: 1.25;
-      cursor: pointer;
-      text-align: left;
       box-sizing: border-box;
     }
-    .tpl-ed-token:active {
-      border-color: var(--blue);
-      box-shadow: inset 0 0 0 1px var(--blue);
+    .tpl-ed-token-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+      margin: 0;
+      padding: 4px 2px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .tpl-ed-token-main:active {
+      color: var(--blue);
     }
     .tpl-ed-token-type {
       flex: 0 0 auto;
@@ -2087,6 +2100,26 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+    .tpl-ed-token-del {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--dim);
+      font-size: 20px;
+      font-weight: 600;
+      font-family: inherit;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .tpl-ed-token-del:active {
+      color: #ff6b6b;
+      background: rgba(255, 80, 80, 0.12);
     }
     .tpl-ed-field-card {
       margin: 0 0 12px;
@@ -4346,7 +4379,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v500</div>
+      <div class="ver" id="app-ver" title="განახლება">v501</div>
     </header>
 
     <div class="tabs">
@@ -4472,7 +4505,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v500</span>
+            <span id="settings-ver">v501</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -7585,10 +7618,14 @@ ${ALDAGI_DETAILS}`;
         const typeKey = f.type === 'choice' ? (f.layout === 'dropdown' ? 'dropdown' : 'preset') : f.type;
         const typeTitle = escapeHtml(tplFieldTypeTitle(typeKey));
         const label = escapeHtml(f.label || f.id);
-        return `<button type="button" class="tpl-ed-token" data-ed-insert="${escapeHtml(f.id)}" title="${label}">
-          <span class="tpl-ed-token-type">${typeTitle}</span>
-          <span class="tpl-ed-token-label">${label}</span>
-        </button>`;
+        const id = escapeHtml(f.id);
+        return `<div class="tpl-ed-token" data-field-token="${id}">
+          <button type="button" class="tpl-ed-token-main" data-ed-insert="${id}" title="${label}">
+            <span class="tpl-ed-token-type">${typeTitle}</span>
+            <span class="tpl-ed-token-label">${label}</span>
+          </button>
+          <button type="button" class="tpl-ed-token-del" data-ed-del="${id}" aria-label="${uiT('delete')}">×</button>
+        </div>`;
       }).join('');
     }
     function renderTplEditorFields() {
@@ -11992,8 +12029,16 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       if (document.activeElement === ed || ed.contains(document.activeElement)) rememberTplCaret();
     });
     $('tpl-ed-tokens')?.addEventListener('click', e => {
+      const del = e.target.closest('[data-ed-del]');
+      if (del && $('tpl-ed-tokens').contains(del)) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!confirm(uiT('confirmDelField'))) return;
+        removeTplField(del.dataset.edDel);
+        return;
+      }
       const ins = e.target.closest('[data-ed-insert]');
-      if (!ins) return;
+      if (!ins || !$('tpl-ed-tokens').contains(ins)) return;
       e.preventDefault();
       rememberTplCaret();
       insertTokenIntoTplText(ins.dataset.edInsert);
