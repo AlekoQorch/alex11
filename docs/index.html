@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v499</title>
+  <title>Cold Caller v500</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v499.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v499.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v500.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v500.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v499.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v500.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '499';
+    window.__CC_VER = '500';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2627,7 +2627,8 @@
       position: relative;
       z-index: 3;
     }
-    body.popup-open .tpl-ed-foot {
+    body.popup-open .tpl-ed-foot,
+    body.tpl-kb-open .tpl-ed-foot {
       display: none !important;
     }
     .tpl-ed-foot button {
@@ -4345,7 +4346,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v499</div>
+      <div class="ver" id="app-ver" title="განახლება">v500</div>
     </header>
 
     <div class="tabs">
@@ -4471,7 +4472,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v499</span>
+            <span id="settings-ver">v500</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6745,6 +6746,92 @@ ${ALDAGI_DETAILS}`;
         ed.style.removeProperty('bottom');
         ed.style.removeProperty('max-height');
       }
+      clearTplEditorKeyboardPad();
+    }
+    function clearTplEditorKeyboardPad() {
+      try { document.body.classList.remove('tpl-kb-open'); } catch (_) {}
+      const body = document.querySelector('#tpl-editor .tpl-ed-body');
+      if (body) body.style.paddingBottom = '';
+    }
+    /** Keep .tpl-ed-body scrollable above the iOS keyboard without shrinking #tpl-editor. */
+    function syncTplEditorKeyboardPad() {
+      const ed = $('tpl-editor');
+      const body = ed && ed.querySelector('.tpl-ed-body');
+      if (!ed || !body || ed.classList.contains('hide') || !document.body.classList.contains('tpl-editor-open')) {
+        clearTplEditorKeyboardPad();
+        return 0;
+      }
+      const vv = window.visualViewport;
+      const layoutH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0);
+      if (!vv || !layoutH) {
+        clearTplEditorKeyboardPad();
+        return 0;
+      }
+      const vvTop = Math.max(0, vv.offsetTop || 0);
+      const vvH = Math.max(0, Math.round(vv.height || 0));
+      const kb = Math.max(0, layoutH - vvTop - vvH);
+      if (kb > 72) {
+        document.body.classList.add('tpl-kb-open');
+        // Extra room so the caret can sit above the keyboard + accessory bar.
+        const pad = Math.round(kb + 28);
+        if (body.style.paddingBottom !== pad + 'px') body.style.paddingBottom = pad + 'px';
+        return kb;
+      }
+      document.body.classList.remove('tpl-kb-open');
+      if (body.style.paddingBottom) body.style.paddingBottom = '';
+      return 0;
+    }
+    let __ccCaretScrollRaf = 0;
+    /** Scroll .tpl-ed-body so the caret stays in the visible band above the keyboard. */
+    function scrollTplCaretIntoBody() {
+      if (__ccCaretScrollRaf) return;
+      __ccCaretScrollRaf = requestAnimationFrame(() => {
+        __ccCaretScrollRaf = 0;
+        const edText = $('tpl-ed-text');
+        const body = document.querySelector('#tpl-editor .tpl-ed-body');
+        if (!edText || !body) return;
+        if (document.activeElement !== edText && !edText.contains(document.activeElement)) return;
+        const sel = window.getSelection();
+        if (!sel || !sel.rangeCount) return;
+        let rect = null;
+        try {
+          const range = sel.getRangeAt(0);
+          if (!edText.contains(range.commonAncestorContainer)) return;
+          rect = range.getBoundingClientRect();
+          if ((!rect || (!rect.height && !rect.width)) && range.collapsed) {
+            const marker = document.createElement('span');
+            marker.textContent = '\u200b';
+            marker.style.cssText = 'display:inline;padding:0;margin:0;border:0;font:inherit;line-height:inherit;';
+            range.insertNode(marker);
+            rect = marker.getBoundingClientRect();
+            const parent = marker.parentNode;
+            parent.removeChild(marker);
+            try { parent.normalize(); } catch (_) {}
+            // Restore caret after measure
+            try {
+              const r2 = document.createRange();
+              r2.setStart(range.startContainer, range.startOffset);
+              r2.collapse(true);
+              sel.removeAllRanges();
+              sel.addRange(r2);
+            } catch (_) {}
+          }
+        } catch (_) { return; }
+        if (!rect) return;
+        const bodyRect = body.getBoundingClientRect();
+        const vv = window.visualViewport;
+        const visibleBottom = vv
+          ? Math.min(bodyRect.bottom, (vv.offsetTop || 0) + (vv.height || 0))
+          : bodyRect.bottom;
+        const margin = 36;
+        const limitBottom = visibleBottom - margin;
+        const limitTop = bodyRect.top + 12;
+        if (rect.bottom > limitBottom) {
+          body.scrollTop += Math.ceil(rect.bottom - limitBottom);
+        } else if (rect.top < limitTop) {
+          body.scrollTop -= Math.ceil(limitTop - rect.top);
+        }
+      });
     }
     function clearTplEditorKeyboardLayout() {
       // Fullscreen editor must stay full-viewport — never shrink to visualViewport.
@@ -6881,9 +6968,12 @@ ${ALDAGI_DETAILS}`;
         // Keyboard closed: visual viewport is back near full layout height.
         if (vvH >= innerH - 5) {
           restoreEditorAfterKeyboard();
+          clearTplEditorKeyboardPad();
         } else {
-          // Keyboard open: keep frozen height, do not shrink.
+          // Keyboard open: keep frozen height, pad body so caret can scroll above KB.
           applyTplEditorFrozenHeight();
+          syncTplEditorKeyboardPad();
+          scrollTplCaretIntoBody();
         }
         syncPopups();
       };
@@ -6894,9 +6984,12 @@ ${ALDAGI_DETAILS}`;
         }
         if (isTplEditorEditable(document.activeElement)) {
           applyTplEditorFrozenHeight();
+          syncTplEditorKeyboardPad();
+          scrollTplCaretIntoBody();
         } else {
           freezeTplEditorHeight(false);
           restoreEditorAfterKeyboard();
+          clearTplEditorKeyboardPad();
         }
         syncPopups();
       };
@@ -6924,6 +7017,14 @@ ${ALDAGI_DETAILS}`;
         const inEditor = t.closest('#tpl-editor');
         if (inEditor) {
           clearTplEditorKeyboardLayout();
+          setTimeout(() => {
+            syncTplEditorKeyboardPad();
+            scrollTplCaretIntoBody();
+          }, 80);
+          setTimeout(() => {
+            syncTplEditorKeyboardPad();
+            scrollTplCaretIntoBody();
+          }, 320);
           return;
         }
         const inScope = t.closest('#tpl-fill-modal, #field-modal, #tpl-field-name, #tpl-field-swap, #tpl-field-place');
@@ -6940,6 +7041,7 @@ ${ALDAGI_DETAILS}`;
         const edText = $('tpl-ed-text');
         if (edText && (edText.__ccChipDragging || edText.__ccChipGrabbing)) return;
         scheduleRestoreEditorAfterKeyboard();
+        setTimeout(clearTplEditorKeyboardPad, 320);
       });
       // Tap chrome (Done / outside field): blur first so keyboard closes before the action.
       const blurEditorEditableOnChromeTouch = (e) => {
@@ -11870,6 +11972,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
       if (!tplEditorState.open) return;
       syncDraftTextFromRich();
       rememberTplCaret();
+      scrollTplCaretIntoBody();
     });
     ['keyup', 'mouseup', 'touchend'].forEach(evName => {
       $('tpl-ed-text')?.addEventListener(evName, () => {
