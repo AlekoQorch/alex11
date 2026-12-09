@@ -6294,12 +6294,14 @@ ${ALDAGI_DETAILS}`;
       if (!ed || !tplEditorFrozenH) return;
       // Beat stylesheet inset/height/min-height !important so the shell stays at open height.
       // top+bottom:0 would ignore height — clear bottom and pin an explicit height.
-      ed.style.setProperty('top', '0px', 'important');
-      ed.style.setProperty('bottom', 'auto', 'important');
-      ed.style.setProperty('height', tplEditorFrozenH + 'px', 'important');
-      ed.style.setProperty('min-height', tplEditorFrozenH + 'px', 'important');
-      ed.style.setProperty('max-height', 'none', 'important');
-      ed.style.transform = '';
+      // Skip no-op writes — repeated setProperty during vv scroll shakes the form.
+      const h = tplEditorFrozenH + 'px';
+      if (ed.style.getPropertyValue('height') !== h) ed.style.setProperty('height', h, 'important');
+      if (ed.style.getPropertyValue('min-height') !== h) ed.style.setProperty('min-height', h, 'important');
+      if (ed.style.getPropertyValue('top') !== '0px') ed.style.setProperty('top', '0px', 'important');
+      if (ed.style.getPropertyValue('bottom') !== 'auto') ed.style.setProperty('bottom', 'auto', 'important');
+      if (ed.style.getPropertyValue('max-height') !== 'none') ed.style.setProperty('max-height', 'none', 'important');
+      if (ed.style.transform) ed.style.transform = '';
     }
     function freezeTplEditorHeight(force) {
       const ed = $('tpl-editor');
