@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v496</title>
+  <title>Cold Caller v497</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v496.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v496.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v497.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v497.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v496.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v497.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '496';
+    window.__CC_VER = '497';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1613,11 +1613,6 @@
       touch-action: none;
       -webkit-user-drag: none;
     }
-    #tpl-ed-text.chip-drag-lock {
-      -webkit-user-select: none !important;
-      user-select: none !important;
-      caret-color: transparent;
-    }
     .tpl-chip.unnamed {
       background: rgba(255, 120, 80, 0.2);
       border-color: rgba(255, 140, 100, 0.6);
@@ -1625,33 +1620,57 @@
       font-style: italic;
       font-weight: 600;
     }
-    .tpl-chip.dragging-source {
-      opacity: 0.28;
-      pointer-events: none !important;
-    }
-    .tpl-chip-ghost {
-      position: fixed;
-      z-index: 10060;
-      pointer-events: none;
-      margin: 0;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    /* Tap-to-move: selected chip waiting for a drop tap */
+    .tpl-chip.tpl-chip-picked {
       outline: 2px solid var(--blue);
-      outline-offset: 1px;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 30%, transparent);
+      background: rgba(77, 159, 255, 0.28);
+      border-color: var(--blue);
+      color: #dff0ff;
     }
-    .tpl-chip-drop-caret {
-      display: inline-block;
-      width: 2px;
-      height: 1.15em;
-      margin: 0 1px;
-      vertical-align: -0.1em;
-      background: var(--blue);
-      border-radius: 1px;
-      pointer-events: none;
-      animation: tpl-chip-caret-blink 0.9s step-end infinite;
+    #tpl-ed-text.chip-move-mode {
+      cursor: crosshair;
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--blue) 45%, transparent);
     }
-    @keyframes tpl-chip-caret-blink {
-      50% { opacity: 0; }
+    .tpl-chip-move-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--soft-fill);
+    }
+    .tpl-chip-move-bar.hide { display: none; }
+    .tpl-chip-move-bar .tpl-chip-move-msg {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .tpl-chip-move-bar button {
+      flex: 0 0 auto;
+      min-width: 40px;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--elevated);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tpl-chip-move-bar button:active {
+      border-color: var(--blue);
+    }
+    .tpl-chip-move-bar button.tpl-chip-move-cancel {
+      color: var(--dim);
     }
     .tpl-ed-caret-hint {
       margin: 8px 0 0;
@@ -4282,7 +4301,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v496</div>
+      <div class="ver" id="app-ver" title="განახლება">v497</div>
     </header>
 
     <div class="tabs">
@@ -4408,7 +4427,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v496</span>
+            <span id="settings-ver">v497</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4505,6 +4524,12 @@
         <p class="tpl-ed-hint" data-i18n="tplTextHint">დაწერე ტექსტი, კურსორი დააყენე სასურველ ადგილას და დააჭირე „ველის დამატებას“ — ველი იქ გამოჩნდება განსხვავებული ტექსტით და მაშინვე დაარქმევ სახელს.</p>
         <div id="tpl-ed-text" class="tpl-ed-textarea" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="მაგ: გამარჯობა, თქვენი თანხაა " data-i18n-data-placeholder="phTplText" aria-label="შაბლონის ტექსტი"></div>
         <p class="tpl-ed-caret-hint" id="tpl-ed-caret-hint" data-i18n="caretHint">კურსორი ტექსტში დააყენე — შემდეგ დაამატე ველი</p>
+        <div class="tpl-chip-move-bar hide" id="tpl-chip-move-bar" role="toolbar" aria-label="ველის გადაადგილება">
+          <button type="button" data-chip-nudge="-1" aria-label="მარცხნივ">←</button>
+          <div class="tpl-chip-move-msg" id="tpl-chip-move-msg" data-i18n="chipMoveHint">აირჩეულია — დააჭირე ტექსტში ახალ ადგილს</div>
+          <button type="button" data-chip-nudge="1" aria-label="მარჯვნივ">→</button>
+          <button type="button" class="tpl-chip-move-cancel" data-chip-move-cancel aria-label="გაუქმება">✕</button>
+        </div>
         <button type="button" class="tpl-ed-add-main" id="tpl-ed-insert-field" style="margin-top:8px" data-i18n="addFieldAtCursor">＋ ველის დამატება</button>
         <div class="tpl-ed-tokens" id="tpl-ed-tokens"></div>
       </section>
@@ -5875,6 +5900,10 @@ ${ALDAGI_DETAILS}`;
       const hint = $('tpl-ed-caret-hint');
       const ed = $('tpl-ed-text');
       if (!hint || !ed) return;
+      if (ed.classList.contains('chip-move-mode') || ed.querySelector('.tpl-chip-picked')) {
+        hint.textContent = uiT('chipMoveHint');
+        return;
+      }
       const display = getTplRichDisplayText();
       if (!display.trim()) {
         hint.textContent = uiT('caretHintWrite');
@@ -6002,22 +6031,15 @@ ${ALDAGI_DETAILS}`;
     function bindTplChipCaret(ed) {
       if (!ed || ed.dataset.chipCaretBound === '1') return;
       ed.dataset.chipCaretBound = '1';
+      // #tpl-ed-text uses tap-to-move (bindTplChipMove). Only place-text keeps caret-on-chip.
+      if (ed.id === 'tpl-ed-text') return;
       ed.addEventListener('mousedown', e => {
-        if (ed.__ccChipDragging || ed.__ccChipDragPending) return;
-        if (Date.now() < (ed.__ccChipDragSuppressClickUntil || 0)) {
-          e.preventDefault();
-          return;
-        }
         const chip = e.target.closest('.tpl-chip');
         if (!chip || !ed.contains(chip)) return;
         e.preventDefault();
         placeCaretBeforeChip(chip, ed);
       });
       ed.addEventListener('click', e => {
-        if (ed.__ccChipDragging || ed.__ccChipDragPending || Date.now() < (ed.__ccChipDragSuppressClickUntil || 0)) {
-          e.preventDefault();
-          return;
-        }
         const chip = e.target.closest('.tpl-chip');
         if (!chip || !ed.contains(chip)) return;
         e.preventDefault();
@@ -6120,244 +6142,191 @@ ${ALDAGI_DETAILS}`;
         return null;
       }
     }
-    function bindTplChipDrag(ed) {
-      if (!ed || ed.dataset.chipDragBound === '1') return;
-      ed.dataset.chipDragBound = '1';
-      const LONG_MS = 280;
-      const CANCEL_PX = 40;
-      let drag = null;
-      let docBound = false;
+    function bindTplChipMove(ed) {
+      if (!ed || ed.dataset.chipMoveBound === '1') return;
+      ed.dataset.chipMoveBound = '1';
+      let picked = null;
 
-      const clearSel = () => {
-        try { window.getSelection()?.removeAllRanges(); } catch (_) {}
+      const bar = () => $('tpl-chip-move-bar');
+      const msg = () => $('tpl-chip-move-msg');
+
+      const setBarVisible = (on) => {
+        const b = bar();
+        if (!b) return;
+        b.classList.toggle('hide', !on);
+        if (on && msg()) msg().textContent = uiT('chipMoveHint');
       };
-      const removeDropCaret = () => {
-        ed.querySelectorAll('.tpl-chip-drop-caret').forEach(el => el.remove());
+
+      const clearPick = () => {
+        ed.querySelectorAll('.tpl-chip-picked').forEach((c) => c.classList.remove('tpl-chip-picked'));
+        picked = null;
+        ed.classList.remove('chip-move-mode');
+        setBarVisible(false);
+        try { updateTplCaretHint(); } catch (_) {}
       };
-      const placeDropCaret = (range) => {
-        removeDropCaret();
-        if (!range) return null;
-        const caret = document.createElement('span');
-        caret.className = 'tpl-chip-drop-caret';
-        caret.setAttribute('aria-hidden', 'true');
+
+      const pickChip = (chip) => {
+        clearPick();
+        picked = chip;
+        chip.classList.add('tpl-chip-picked');
+        ed.classList.add('chip-move-mode');
+        setBarVisible(true);
+        try { navigator.vibrate?.(10); } catch (_) {}
+        const hint = $('tpl-ed-caret-hint');
+        if (hint) hint.textContent = uiT('chipMoveHint');
+      };
+
+      const placeChipAtRange = (chip, range) => {
+        if (!chip || !range) return false;
         try {
-          range.insertNode(caret);
-          return caret;
-        } catch (_) {
-          return null;
-        }
-      };
-      const cleanupGhost = () => {
-        if (drag && drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost);
-        if (drag) drag.ghost = null;
-      };
-      const clientXY = (e) => {
-        if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
-        if (e.changedTouches && e.changedTouches[0]) {
-          return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
-        }
-        return { x: e.clientX, y: e.clientY };
-      };
-      const unlockEditor = () => {
-        ed.classList.remove('chip-drag-lock');
-        ed.__ccChipDragPending = false;
-        ed.__ccChipDragging = false;
-        if (drag && drag.savedEditable != null) {
-          try { ed.contentEditable = drag.savedEditable; } catch (_) {}
-        }
-      };
-      const bindDoc = () => {
-        if (docBound) return;
-        docBound = true;
-        document.addEventListener('touchmove', onDocMove, { passive: false, capture: true });
-        document.addEventListener('touchend', onDocUp, { capture: true });
-        document.addEventListener('touchcancel', onDocCancel, { capture: true });
-        document.addEventListener('pointermove', onDocMove, { passive: false, capture: true });
-        document.addEventListener('pointerup', onDocUp, { capture: true });
-        document.addEventListener('pointercancel', onDocCancel, { capture: true });
-      };
-      const unbindDoc = () => {
-        if (!docBound) return;
-        docBound = false;
-        document.removeEventListener('touchmove', onDocMove, { capture: true });
-        document.removeEventListener('touchend', onDocUp, { capture: true });
-        document.removeEventListener('touchcancel', onDocCancel, { capture: true });
-        document.removeEventListener('pointermove', onDocMove, { capture: true });
-        document.removeEventListener('pointerup', onDocUp, { capture: true });
-        document.removeEventListener('pointercancel', onDocCancel, { capture: true });
-      };
-      const updateDropAt = (x, y) => {
-        if (!drag || !drag.active) return;
-        if (drag.ghost) {
-          drag.ghost.style.left = x + 'px';
-          drag.ghost.style.top = y + 'px';
-        }
-        const range = caretRangeFromPointIn(ed, x, y, drag.chip);
-        drag.dropCaret = placeDropCaret(range);
-      };
-      const activateDrag = (chip, x, y) => {
-        if (!drag || drag.chip !== chip || drag.active) return;
-        drag.active = true;
-        ed.__ccChipDragPending = false;
-        ed.__ccChipDragging = true;
-        ed.classList.add('chip-drag-lock');
-        clearSel();
-        // Freeze contenteditable so iOS stops fighting the gesture
-        drag.savedEditable = ed.getAttribute('contenteditable') || 'true';
-        try { ed.contentEditable = 'false'; } catch (_) {}
-        try { ed.blur(); } catch (_) {}
-        chip.classList.add('dragging-source');
-        const ghost = chip.cloneNode(true);
-        ghost.classList.remove('dragging-source');
-        ghost.classList.add('tpl-chip-ghost');
-        try { ghost.contentEditable = 'false'; } catch (_) {}
-        document.body.appendChild(ghost);
-        drag.ghost = ghost;
-        ghost.style.left = x + 'px';
-        ghost.style.top = y + 'px';
-        try { navigator.vibrate?.(14); } catch (_) {}
-        updateDropAt(x, y);
-      };
-      const commitDrop = () => {
-        if (!drag || !drag.active || !drag.chip) return false;
-        const chip = drag.chip;
-        const caret = ed.querySelector('.tpl-chip-drop-caret');
-        try {
-          if (caret && caret.parentNode) {
-            caret.parentNode.insertBefore(chip, caret);
-            caret.remove();
-          } else if (drag.lastX != null) {
-            const range = caretRangeFromPointIn(ed, drag.lastX, drag.lastY, chip);
-            if (range) {
-              const marker = document.createTextNode('');
-              range.insertNode(marker);
-              if (chip.parentNode) chip.parentNode.removeChild(chip);
-              marker.parentNode.insertBefore(chip, marker);
-              marker.parentNode.removeChild(marker);
-            }
-          }
+          const marker = document.createTextNode('');
+          range.insertNode(marker);
+          if (chip.parentNode) chip.parentNode.removeChild(chip);
+          marker.parentNode.insertBefore(chip, marker);
+          marker.parentNode.removeChild(marker);
           return true;
         } catch (_) {
           return false;
         }
       };
-      const endDrag = (cancelled) => {
-        if (!drag) return;
-        clearTimeout(drag.timer);
-        const wasActive = !!drag.active;
-        const chip = drag.chip;
-        const savedEditable = drag.savedEditable;
-        cleanupGhost();
-        let moved = false;
-        if (wasActive && !cancelled) moved = commitDrop();
-        removeDropCaret();
-        if (chip) {
-          chip.classList.remove('dragging-source');
-          chip.style.opacity = '';
-          chip.style.pointerEvents = '';
+
+      const dropAtPoint = (x, y) => {
+        if (!picked || !ed.contains(picked)) {
+          clearPick();
+          return false;
         }
-        unbindDoc();
-        drag = null;
-        ed.classList.remove('chip-drag-lock');
-        ed.__ccChipDragPending = false;
-        ed.__ccChipDragging = false;
-        try {
-          if (savedEditable != null) ed.contentEditable = savedEditable;
-          else ed.contentEditable = 'true';
-        } catch (_) {}
-        if (wasActive) {
-          ed.__ccChipDragSuppressClickUntil = Date.now() + 600;
+        const chip = picked;
+        const range = caretRangeFromPointIn(ed, x, y, chip);
+        if (!range) return false;
+        const ok = placeChipAtRange(chip, range);
+        clearPick();
+        if (ok) {
           syncDraftTextFromRich();
-          if (moved && chip) {
-            try {
-              focusTplEditorField(ed);
-              placeCaretAfterNode(chip, ed);
-            } catch (_) {}
-            rememberTplCaret(ed);
-            updateTplCaretHint();
-          }
+          try {
+            focusTplEditorField(ed);
+            placeCaretAfterNode(chip, ed);
+          } catch (_) {}
+          rememberTplCaret(ed);
+          updateTplCaretHint();
+          try { showAppToast(uiT('chipMoveDone'), 1200); } catch (_) {}
         }
+        return ok;
       };
-      const onDocMove = (e) => {
-        if (!drag) return;
-        const { x, y } = clientXY(e);
-        const dx = x - drag.startX;
-        const dy = y - drag.startY;
-        drag.lastX = x;
-        drag.lastY = y;
-        if (!drag.active) {
-          // Keep waiting for long-press; only cancel on big finger slip
-          if (Math.hypot(dx, dy) > CANCEL_PX) {
-            clearTimeout(drag.timer);
-            unbindDoc();
-            ed.__ccChipDragPending = false;
-            drag = null;
-          } else {
-            e.preventDefault();
+
+      const nudgeChip = (dir) => {
+        if (!picked || !ed.contains(picked)) return;
+        const chip = picked;
+        const parent = chip.parentNode;
+        if (!parent) return;
+        if (dir < 0) {
+          const prev = chip.previousSibling;
+          if (!prev) return;
+          parent.insertBefore(chip, prev);
+        } else {
+          const next = chip.nextSibling;
+          if (!next) return;
+          if (next.nextSibling) parent.insertBefore(chip, next.nextSibling);
+          else parent.appendChild(chip);
+        }
+        chip.classList.add('tpl-chip-picked');
+        syncDraftTextFromRich();
+        rememberTplCaret(ed);
+        updateTplCaretHint();
+        const hint = $('tpl-ed-caret-hint');
+        if (hint) hint.textContent = uiT('chipMoveHint');
+      };
+
+      // Pointer tap tracking (works on iOS without long-press)
+      let tap = null;
+      const onPointerDown = (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        tap = {
+          x: e.clientX,
+          y: e.clientY,
+          target: e.target,
+          pointerId: e.pointerId
+        };
+      };
+      const onPointerUp = (e) => {
+        if (!tap) return;
+        const dx = e.clientX - tap.x;
+        const dy = e.clientY - tap.y;
+        const startTarget = tap.target;
+        tap = null;
+        if (Math.hypot(dx, dy) > 14) return; // scroll / drag — ignore
+        if (!tplEditorState.open) return;
+
+        const pathChip = (startTarget && startTarget.closest) ? startTarget.closest('.tpl-chip') : null;
+        const endChip = (e.target && e.target.closest) ? e.target.closest('.tpl-chip') : null;
+        const chip = (pathChip && ed.contains(pathChip)) ? pathChip
+          : ((endChip && ed.contains(endChip)) ? endChip : null);
+
+        if (chip) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (picked && picked !== chip) {
+            // Drop relative to another chip
+            const br = chip.getBoundingClientRect();
+            const before = e.clientX < br.left + br.width / 2;
+            const range = document.createRange();
+            if (before) range.setStartBefore(chip);
+            else range.setStartAfter(chip);
+            range.collapse(true);
+            const moving = picked;
+            const ok = placeChipAtRange(moving, range);
+            clearPick();
+            if (ok) {
+              syncDraftTextFromRich();
+              try {
+                focusTplEditorField(ed);
+                placeCaretAfterNode(moving, ed);
+              } catch (_) {}
+              rememberTplCaret(ed);
+              updateTplCaretHint();
+              try { showAppToast(uiT('chipMoveDone'), 1200); } catch (_) {}
+            }
+            return;
           }
+          if (picked === chip) {
+            clearPick();
+            return;
+          }
+          pickChip(chip);
           return;
         }
-        e.preventDefault();
-        e.stopPropagation();
-        updateDropAt(x, y);
+
+        if (picked) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropAtPoint(e.clientX, e.clientY);
+        }
       };
-      const onDocUp = () => endDrag(false);
-      const onDocCancel = () => endDrag(true);
 
-      // Capture-phase touchstart + preventDefault is required on iOS contenteditable
-      // so Safari does not steal the long-press for text selection.
-      ed.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches.length > 1) return;
-        const chip = e.target.closest && e.target.closest('.tpl-chip');
-        if (!chip || !ed.contains(chip)) return;
-        if (drag) return;
-        e.preventDefault();
-        e.stopPropagation();
-        const { x, y } = clientXY(e);
-        ed.__ccChipDragPending = true;
-        drag = {
-          chip,
-          startX: x,
-          startY: y,
-          lastX: x,
-          lastY: y,
-          active: false,
-          timer: null,
-          ghost: null,
-          dropCaret: null,
-          savedEditable: null
-        };
-        bindDoc();
-        drag.timer = setTimeout(() => activateDrag(chip, drag.lastX, drag.lastY), LONG_MS);
-      }, { passive: false, capture: true });
+      ed.addEventListener('pointerdown', onPointerDown);
+      ed.addEventListener('pointerup', onPointerUp);
 
-      // Desktop / iPad pointer path
-      ed.addEventListener('pointerdown', (e) => {
-        if (e.pointerType === 'touch') return; // handled by touchstart
-        if (e.pointerType === 'mouse' && e.button !== 0) return;
-        const chip = e.target.closest && e.target.closest('.tpl-chip');
-        if (!chip || !ed.contains(chip)) return;
-        if (drag) return;
-        e.preventDefault();
-        const { x, y } = clientXY(e);
-        ed.__ccChipDragPending = true;
-        drag = {
-          chip,
-          pointerId: e.pointerId,
-          startX: x,
-          startY: y,
-          lastX: x,
-          lastY: y,
-          active: false,
-          timer: null,
-          ghost: null,
-          dropCaret: null,
-          savedEditable: null
-        };
-        bindDoc();
-        try { chip.setPointerCapture(e.pointerId); } catch (_) {}
-        drag.timer = setTimeout(() => activateDrag(chip, drag.lastX, drag.lastY), LONG_MS);
+      // Toolbar buttons
+      bar()?.addEventListener('click', (e) => {
+        const nudge = e.target.closest('[data-chip-nudge]');
+        if (nudge) {
+          e.preventDefault();
+          nudgeChip(Number(nudge.getAttribute('data-chip-nudge') || 0));
+          return;
+        }
+        if (e.target.closest('[data-chip-move-cancel]')) {
+          e.preventDefault();
+          clearPick();
+        }
       });
+
+      // Clear pick when leaving the text step / closing editor
+      const obs = new MutationObserver(() => {
+        if (!tplEditorState.open || tplEditorState.step !== 2) clearPick();
+      });
+      try {
+        const editor = $('tpl-editor');
+        if (editor) obs.observe(editor, { attributes: true, attributeFilter: ['class'] });
+      } catch (_) {}
     }
     function clearFieldPickShellOverrides() {
       // No-op: never mutate html/body/#tpl-editor geometry from the field picker.
@@ -8026,6 +7995,9 @@ The main requirement is that the car is in a washed condition. It must be photog
         tplRestored: 'შაბლონი აღდგა',
         caretHintWrite: 'დაწერე ტექსტი, კურსორი დააყენე სასურველ ადგილას, შემდეგ დაამატე ველი',
         caretHintHere: 'ველი ჩაჯდება აქ: …',
+        chipMoveHint: 'აირჩეულია — დააჭირე ტექსტში სადაც გინდა ჩასვა',
+        chipMoveDone: 'ველი გადაადგილდა',
+        chipTapToMove: 'ველზე დააჭირე გადასატანად',
         resumeBtn: 'განაგრძე ({a}/{b})',
         noNumberEnter: 'ნომერი არ არის — შეიყვანე ზემოთ',
         enterPhoneBang: 'შეიყვანე ტელეფონის ნომერი!',
@@ -8326,6 +8298,9 @@ The main requirement is that the car is in a washed condition. It must be photog
         tplRestored: 'Template restored',
         caretHintWrite: 'Write text, place the cursor, then add a field',
         caretHintHere: 'Field will insert here: …',
+        chipMoveHint: 'Selected — tap where you want it in the text',
+        chipMoveDone: 'Field moved',
+        chipTapToMove: 'Tap a field to move it',
         resumeBtn: 'Resume ({a}/{b})',
         noNumberEnter: 'No number — enter one above',
         enterPhoneBang: 'Enter a phone number!',
@@ -11711,7 +11686,7 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     });
     bindTplChipCaret($('tpl-ed-text'));
     bindTplChipCaret($('tpl-place-text'));
-    bindTplChipDrag($('tpl-ed-text'));
+    bindTplChipMove($('tpl-ed-text'));
     $('tpl-ed-text')?.addEventListener('input', () => {
       if (!tplEditorState.open) return;
       syncDraftTextFromRich();
