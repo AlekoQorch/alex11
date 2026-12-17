@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v502</title>
+  <title>Cold Caller v504</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v502.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v502.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v504.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v504.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v502.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v504.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '502';
+    window.__CC_VER = '504';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2205,7 +2205,7 @@
     .tpl-ed-foot #tpl-ed-next {
       flex: 1 1 0;
     }
-    /* Field pick: centered card over blurred dim overlay (same strip-hide trick as .overlay). */
+    /* Field pick: floating centered card — keep clear top/bottom inset, never edge-to-edge. */
     .tpl-field-pick {
       position: fixed;
       inset: 0;
@@ -2216,7 +2216,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(env(safe-area-inset-top, 0px) + 24px) 14px calc(env(safe-area-inset-bottom, 0px) + 24px);
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 56px)
+        16px
+        calc(env(safe-area-inset-bottom, 0px) + 56px);
       background: rgba(0, 0, 0, 0.55);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
@@ -2231,7 +2234,8 @@
       flex: 0 1 auto;
       align-self: center;
       width: min(420px, 100%);
-      max-height: 100%;
+      /* Leave breathing room above/below — scroll inside the card if needed */
+      max-height: min(68dvh, 560px);
       min-height: 0;
       margin: auto 0;
       padding: 14px;
@@ -4381,7 +4385,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v502</div>
+      <div class="ver" id="app-ver" title="განახლება">v504</div>
     </header>
 
     <div class="tabs">
@@ -4507,7 +4511,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v502</span>
+            <span id="settings-ver">v504</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6693,9 +6697,11 @@ ${ALDAGI_DETAILS}`;
       const vvH = vv ? Math.max(180, Math.round(vv.height || layoutH)) : layoutH;
       const kb = Math.max(0, layoutH - vvTop - vvH);
       const keyboardOpen = kb > 72;
-      // Keep the dialog band inside the visual viewport so flex centering is true center.
-      const padT = Math.max(24, Math.round(vvTop) + 12);
-      const padB = keyboardOpen ? Math.round(kb + 12) : 24;
+      const isPick = overlayId === 'tpl-field-pick';
+      // Field pick stays a floating window; other modals keep tighter padding.
+      const basePad = isPick ? 56 : 24;
+      const padT = Math.max(basePad, Math.round(vvTop) + (isPick ? 24 : 12));
+      const padB = keyboardOpen ? Math.round(kb + (isPick ? 24 : 12)) : basePad;
       overlay.style.paddingTop = padT + 'px';
       overlay.style.paddingBottom = padB + 'px';
 
@@ -6705,8 +6711,10 @@ ${ALDAGI_DETAILS}`;
           const pt = parseFloat(cs.paddingTop) || 0;
           const pb = parseFloat(cs.paddingBottom) || 0;
           const byOverlay = Math.max(140, (overlay.clientHeight || 0) - pt - pb);
-          const byVisible = Math.max(140, vvH - 20);
-          box.style.maxHeight = Math.min(byOverlay, byVisible) + 'px';
+          const visibleMargin = isPick ? 120 : 20;
+          const byVisible = Math.max(140, vvH - visibleMargin);
+          const capped = isPick ? Math.min(byOverlay, byVisible, Math.round(vvH * 0.68), 560) : Math.min(byOverlay, byVisible);
+          box.style.maxHeight = capped + 'px';
           box.style.height = '';
         };
         apply();
