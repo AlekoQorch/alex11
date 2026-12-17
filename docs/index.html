@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v505</title>
+  <title>Cold Caller v506</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v505.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v505.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v506.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v506.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v505.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v506.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '505';
+    window.__CC_VER = '506';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2205,7 +2205,7 @@
     .tpl-ed-foot #tpl-ed-next {
       flex: 1 1 0;
     }
-    /* Field pick: true floating card — equal top/bottom gaps, never a bottom sheet. */
+    /* Field pick: dim overlay; card is position:fixed + translate centered in JS. */
     .tpl-field-pick {
       position: fixed;
       inset: 0;
@@ -2213,13 +2213,8 @@
       height: 100%;
       min-height: 100%;
       min-height: 100dvh;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding:
-        max(72px, calc(env(safe-area-inset-top, 0px) + 48px))
-        18px
-        max(72px, calc(env(safe-area-inset-bottom, 0px) + 48px));
+      display: block;
+      padding: 0;
       background: rgba(0, 0, 0, 0.55);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
@@ -2231,18 +2226,17 @@
     }
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
-      flex: 0 1 auto !important;
-      flex-grow: 0 !important;
-      flex-shrink: 1 !important;
-      align-self: center !important;
-      width: min(400px, 100%);
-      max-width: 100%;
-      /* Short enough that top AND bottom gaps stay visible on iPhone */
-      max-height: 58vh;
-      max-height: min(58dvh, calc(100dvh - 160px), 500px);
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10051;
+      width: min(400px, calc(100vw - 36px));
+      max-width: calc(100vw - 36px);
+      max-height: min(58dvh, calc(100dvh - 160px), 480px);
       min-height: 0;
-      height: auto !important;
-      margin: 0 !important;
+      height: auto;
+      margin: 0;
       padding: 14px;
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -4390,7 +4384,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v505</div>
+      <div class="ver" id="app-ver" title="განახლება">v506</div>
     </header>
 
     <div class="tabs">
@@ -4516,7 +4510,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v505</span>
+            <span id="settings-ver">v506</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6741,7 +6735,7 @@ ${ALDAGI_DETAILS}`;
       if (!pick || pick.classList.contains('hide')) return;
       if (pick.parentElement !== document.body) document.body.appendChild(pick);
     }
-    /** Equal top/bottom gaps in the visual viewport — never a bottom sheet. */
+    /** Pin the card to the visual-viewport center (equal top/bottom gaps on iPhone). */
     function layoutFieldPickCentered() {
       const pick = $('tpl-field-pick');
       const box = pick && pick.querySelector('.tpl-field-pick-box');
@@ -6749,18 +6743,30 @@ ${ALDAGI_DETAILS}`;
       layoutFieldPickCover();
       const vv = window.visualViewport;
       const layoutH = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0) || 0;
+      const layoutW = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0) || 0;
       const vvTop = vv ? Math.max(0, vv.offsetTop || 0) : 0;
+      const vvLeft = vv ? Math.max(0, vv.offsetLeft || 0) : 0;
       const vvH = vv ? Math.max(200, Math.round(vv.height || layoutH)) : layoutH;
-      const kb = Math.max(0, layoutH - vvTop - vvH);
-      const gap = Math.max(72, Math.round(vvH * 0.11));
-      const maxBox = Math.min(500, Math.max(180, vvH - gap * 2));
-      pick.style.display = 'flex';
-      pick.style.alignItems = 'center';
-      pick.style.justifyContent = 'center';
-      pick.style.paddingLeft = '18px';
-      pick.style.paddingRight = '18px';
-      pick.style.paddingTop = Math.round(vvTop + gap) + 'px';
-      pick.style.paddingBottom = Math.round(kb + gap) + 'px';
+      const vvW = vv ? Math.max(200, Math.round(vv.width || layoutW)) : layoutW;
+      const gap = Math.max(64, Math.round(vvH * 0.1));
+      const maxBox = Math.min(480, Math.max(160, vvH - gap * 2));
+      const width = Math.min(400, Math.max(200, vvW - 36));
+      const cx = Math.round(vvLeft + vvW / 2);
+      const cy = Math.round(vvTop + vvH / 2);
+
+      pick.style.display = 'block';
+      pick.style.padding = '0px';
+      pick.style.alignItems = '';
+      pick.style.justifyContent = '';
+
+      box.style.position = 'fixed';
+      box.style.left = cx + 'px';
+      box.style.top = cy + 'px';
+      box.style.right = 'auto';
+      box.style.bottom = 'auto';
+      box.style.transform = 'translate(-50%, -50%)';
+      box.style.width = width + 'px';
+      box.style.maxWidth = 'calc(100vw - 36px)';
       box.style.margin = '0';
       box.style.height = 'auto';
       box.style.maxHeight = maxBox + 'px';
@@ -7333,6 +7339,7 @@ ${ALDAGI_DETAILS}`;
       overlay.style.paddingBottom = '';
       overlay.style.paddingLeft = '';
       overlay.style.paddingRight = '';
+      overlay.style.padding = '';
       overlay.style.alignItems = '';
       overlay.style.justifyContent = '';
       overlay.style.display = '';
@@ -7341,6 +7348,14 @@ ${ALDAGI_DETAILS}`;
         box.style.maxHeight = '';
         box.style.height = '';
         box.style.margin = '';
+        box.style.position = '';
+        box.style.left = '';
+        box.style.top = '';
+        box.style.right = '';
+        box.style.bottom = '';
+        box.style.transform = '';
+        box.style.width = '';
+        box.style.maxWidth = '';
       }
       syncModalScrollLockFromDom();
     }
