@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v501</title>
+  <title>Cold Caller v502</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v501.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v501.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v502.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v502.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v501.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v502.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '501';
+    window.__CC_VER = '502';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2211,7 +2211,8 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      min-height: 0;
+      min-height: 100%;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -2228,10 +2229,11 @@
     .tpl-field-pick.hide { display: none !important; }
     .tpl-field-pick-box {
       flex: 0 1 auto;
+      align-self: center;
       width: min(420px, 100%);
       max-height: 100%;
       min-height: 0;
-      margin: 0;
+      margin: auto 0;
       padding: 14px;
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -4379,7 +4381,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v501</div>
+      <div class="ver" id="app-ver" title="განახლება">v502</div>
     </header>
 
     <div class="tabs">
@@ -4505,7 +4507,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v501</span>
+            <span id="settings-ver">v502</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -6563,6 +6565,11 @@ ${ALDAGI_DETAILS}`;
       if (tplEditorState.insertAtCursor) {
         if (ed && (document.activeElement === ed || ed.contains(document.activeElement))) rememberTplCaret();
       }
+      // Dismiss keyboard so the card can sit in the true vertical center of the screen.
+      try {
+        const ae = document.activeElement;
+        if (ae && typeof ae.blur === 'function' && ae !== document.body) ae.blur();
+      } catch (_) {}
       const title = $('tpl-field-pick-title');
       if (title) {
         title.textContent = tplEditorState.insertAtCursor ? uiT('pickFieldHere') : uiT('pickFieldAdd');
@@ -6571,6 +6578,10 @@ ${ALDAGI_DETAILS}`;
       pick.setAttribute('aria-hidden', 'false');
       layoutFieldPickCover();
       syncTplPopupOpenClass();
+      bindTplPlaceKeyboard();
+      syncTplModalToKeyboard('tpl-field-pick', '.tpl-field-pick-box');
+      requestAnimationFrame(() => syncTplModalToKeyboard('tpl-field-pick', '.tpl-field-pick-box'));
+      setTimeout(() => syncTplModalToKeyboard('tpl-field-pick', '.tpl-field-pick-box'), 280);
     }
     function closeFieldPick() {
       const pick = $('tpl-field-pick');
@@ -6578,6 +6589,7 @@ ${ALDAGI_DETAILS}`;
       pick.classList.add('hide');
       pick.setAttribute('aria-hidden', 'true');
       tplEditorState.insertAtCursor = false;
+      clearTplModalKeyboardLayout('tpl-field-pick');
       clearFieldPickCover();
       syncTplPopupOpenClass();
     }
@@ -6649,6 +6661,7 @@ ${ALDAGI_DETAILS}`;
       showAppToast(uiTf('fieldAddedNamed', { name: field.label || field.id }), 1600);
     }
     const TPL_VIEWPORT_MODALS = [
+      { id: 'tpl-field-pick', box: '.tpl-field-pick-box' },
       { id: 'tpl-field-place', box: '.tpl-field-place-box' },
       { id: 'tpl-field-swap', box: '.tpl-field-place-box' },
       { id: 'tpl-field-name', box: '.tpl-field-name-box' },
@@ -6680,11 +6693,11 @@ ${ALDAGI_DETAILS}`;
       const vvH = vv ? Math.max(180, Math.round(vv.height || layoutH)) : layoutH;
       const kb = Math.max(0, layoutH - vvTop - vvH);
       const keyboardOpen = kb > 72;
-      if (keyboardOpen) {
-        overlay.style.paddingBottom = (kb + 10) + 'px';
-      } else {
-        overlay.style.paddingBottom = '';
-      }
+      // Keep the dialog band inside the visual viewport so flex centering is true center.
+      const padT = Math.max(24, Math.round(vvTop) + 12);
+      const padB = keyboardOpen ? Math.round(kb + 12) : 24;
+      overlay.style.paddingTop = padT + 'px';
+      overlay.style.paddingBottom = padB + 'px';
 
       if (box) {
         const apply = () => {
@@ -7102,8 +7115,9 @@ ${ALDAGI_DETAILS}`;
       overlay.style.height = '';
       overlay.style.width = '';
       overlay.style.transform = '';
+      overlay.style.paddingTop = '';
       overlay.style.paddingBottom = '';
-      const box = overlay.querySelector('.tpl-field-place-box, .tpl-field-name-box, .send-modal-inner, .box');
+      const box = overlay.querySelector('.tpl-field-pick-box, .tpl-field-place-box, .tpl-field-name-box, .send-modal-inner, .box');
       if (box) {
         box.style.maxHeight = '';
         box.style.height = '';
