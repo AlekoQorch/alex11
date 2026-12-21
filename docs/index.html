@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v510</title>
+  <title>Cold Caller v511</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v510.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v510.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v511.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v511.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v510.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v511.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '510';
+    window.__CC_VER = '511';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -1795,10 +1795,10 @@
       min-height: 36px;
       margin: 0;
       padding: 0;
-      border: 0;
-      border-radius: 10px;
-      background: var(--ghost-btn);
-      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--dim);
       display: grid;
       place-items: center;
       font-size: 0;
@@ -1814,8 +1814,8 @@
     .tpl-chip-move-cancel svg,
     .tpl-picker-del svg,
     .sms-card-head .sms-del-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       display: block;
     }
     .tpl-x-btn:active,
@@ -4451,10 +4451,10 @@
       max-width: 36px;
       max-height: 36px;
       padding: 0;
-      border: 0;
-      border-radius: 10px;
-      background: var(--ghost-btn);
-      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--dim);
       display: grid;
       place-items: center;
       font-size: 0;
@@ -4469,8 +4469,8 @@
     .tpl-chip-move-cancel svg,
     .tpl-picker-del svg,
     .sms-card-head .sms-del-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       display: block;
     }
     .tpl-ed-ico-btn.tpl-x-btn:disabled {
@@ -4489,7 +4489,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v510</div>
+      <div class="ver" id="app-ver" title="განახლება">v511</div>
     </header>
 
     <div class="tabs">
@@ -4615,7 +4615,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v510</span>
+            <span id="settings-ver">v511</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4716,7 +4716,7 @@
           <button type="button" data-chip-nudge="-1" aria-label="მარცხნივ">←</button>
           <div class="tpl-chip-move-msg" id="tpl-chip-move-msg" data-i18n="chipMoveHint">გაიწიე ველი, ან დააჭირე ახალ ადგილს</div>
           <button type="button" data-chip-nudge="1" aria-label="მარჯვნივ">→</button>
-          <button type="button" class="tpl-chip-move-cancel tpl-x-btn" data-chip-move-cancel aria-label="გაუქმება"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+          <button type="button" class="tpl-chip-move-cancel tpl-x-btn" data-chip-move-cancel aria-label="გაუქმება"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         </div>
         <button type="button" class="tpl-ed-add-main" id="tpl-ed-insert-field" style="margin-top:8px" data-i18n="addFieldAtCursor">＋ ველის დამატება</button>
         <div class="tpl-ed-tokens" id="tpl-ed-tokens"></div>
@@ -4757,7 +4757,7 @@
   <div id="tpl-field-pick" class="tpl-field-pick hide" aria-hidden="true">
       <div class="tpl-field-pick-box">
         <div class="tpl-field-pick-head">
-          <button type="button" class="tpl-field-pick-x tpl-x-btn" id="tpl-field-pick-x" aria-label="დახურვა" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+          <button type="button" class="tpl-field-pick-x tpl-x-btn" id="tpl-field-pick-x" aria-label="დახურვა" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
           <div class="tpl-field-pick-title" id="tpl-field-pick-title" data-i18n="pickFieldType">რა ტიპის ველი ჩავსვათ?</div>
           <span class="tpl-field-pick-head-spacer" aria-hidden="true"></span>
         </div>
@@ -4840,7 +4840,7 @@
       <div class="tpl-field-name-box">
         <div class="tpl-field-name-head">
           <div class="tpl-field-name-title" data-i18n="nameTheField">ველს სახელი დაარქვი</div>
-          <button type="button" class="tpl-field-name-x tpl-x-btn" id="tpl-field-name-x" aria-label="დახურვა"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+          <button type="button" class="tpl-field-name-x tpl-x-btn" id="tpl-field-name-x" aria-label="დახურვა"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         </div>
         <input id="tpl-field-name-inp" class="tpl-ed-inp" type="text" placeholder="მაგ: თანხა, სახელი, ქალაქი…" maxlength="80" autocomplete="off">
         <div class="tpl-field-name-actions">
@@ -4852,7 +4852,7 @@
       <div class="tpl-field-place-box tpl-field-swap-box">
         <div class="tpl-field-place-head">
           <div class="tpl-field-place-title" data-i18n="markSwapTitle">მონიშნე მონაკვეთი ტექსტიდან</div>
-          <button type="button" class="tpl-field-name-x tpl-x-btn" id="tpl-field-swap-x" aria-label="დახურვა"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+          <button type="button" class="tpl-field-name-x tpl-x-btn" id="tpl-field-swap-x" aria-label="დახურვა"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         </div>
         <div class="tpl-swap-scroll">
           <p class="tpl-ed-hint" data-i18n="swapHint">ღილაკის გააქტიურების შემთხვევაში ტექსტიდან, რომელ მონაკვეთსაც მონიშნავთ შეიცვლება თქვენთვის სასურველი მონაკვეთით. დანარჩენი ტექსტი უცვლელი რჩება.</p>
@@ -4876,7 +4876,7 @@
       <div class="tpl-field-place-box">
         <div class="tpl-field-place-head">
           <div class="tpl-field-place-title" data-i18n="whereInsert">სად ჩავამატოთ ტექსტში?</div>
-          <button type="button" class="tpl-field-name-x tpl-x-btn" id="tpl-field-place-x" aria-label="დახურვა"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+          <button type="button" class="tpl-field-name-x tpl-x-btn" id="tpl-field-place-x" aria-label="დახურვა"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
         </div>
         <p class="tpl-ed-hint" style="margin:0" data-i18n="whereInsertHint">კურსორი დააყენე იმ ადგილას, სადაც ველი გინდა — შემდეგ დააჭირე ჩასმას.</p>
         <div class="tpl-field-place-scroll">
@@ -5666,7 +5666,7 @@ ${ALDAGI_DETAILS}`;
         saveHiddenSms(hidden);
       }
     }
-    const SMS_DEL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>`;
+    const SMS_DEL_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>`;
     const TPL_X_ICON = SMS_DEL_ICON;
     function smsDelBtn(id) {
       return `<button type="button" class="sms-del-btn" data-del-tpl="${escapeHtml(id)}" aria-label="შაბლონის წაშლა" title="წაშლა">${SMS_DEL_ICON}</button>`;
