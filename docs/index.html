@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v513</title>
+  <title>Cold Caller v515</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v513.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v513.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v515.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v515.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v513.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v515.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '513';
+    window.__CC_VER = '515';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -413,17 +413,17 @@
       color: var(--dim);
       line-height: 1.35;
     }
-    .contacts-add {
+    .contacts-form {
       display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .contacts-add input { flex: 1; min-width: 0; margin: 0; }
-    .contacts-add button {
-      flex: 0 0 auto;
+    .contacts-form input { width: 100%; margin: 0; }
+    .contacts-form button {
       margin: 0;
-      padding: 0 14px;
-      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border: 1px solid transparent;
       border-radius: 12px;
       background: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
@@ -431,6 +431,12 @@
       font-weight: 700;
       min-height: 44px;
     }
+    .contacts-form #contact-edit-cancel {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .contacts-row { cursor: pointer; }
     .contacts-list { display: flex; flex-direction: column; gap: 8px; }
     .contacts-row {
       display: flex;
@@ -4545,7 +4551,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v513</div>
+      <div class="ver" id="app-ver" title="განახლება">v515</div>
     </header>
 
     <div class="tabs">
@@ -4612,20 +4618,14 @@
       </div>
 
       <div class="page" id="p-contacts">
-        <h2 class="contacts-h" data-i18n="contactsNumsTitle">არსებული ნომრები</h2>
-        <div class="contacts-add">
-          <input type="tel" id="contact-num-inp" inputmode="tel" placeholder="ტელეფონის ნომერი" data-i18n-placeholder="phonePlaceholder" autocomplete="off">
-          <button type="button" id="contact-num-add" data-i18n="contactsAdd">დამატება</button>
-        </div>
-        <div id="contact-num-list" class="contacts-list"></div>
-
         <h2 class="contacts-h" data-i18n="contactsListTitle">კონტაქტები</h2>
-        <p class="contacts-hint" data-i18n="contactsMarkHint">მონიშნე ნომერი ზემოთ, დაარქვი სახელი და შეინახე.</p>
-        <div class="contacts-add">
+        <p class="contacts-hint" data-i18n="contactsMarkHint">სახელი და ნომერი ერთად ჩაწერე. ერთ-ერთის გარეშე არ დაემატება.</p>
+        <div class="contacts-form">
           <input type="text" id="contact-name-inp" placeholder="სახელი" data-i18n-placeholder="contactsNamePh" maxlength="60" autocomplete="off">
-          <button type="button" id="contact-save" data-i18n="contactsSave">შენახვა</button>
+          <input type="tel" id="contact-num-inp" inputmode="tel" placeholder="ტელეფონის ნომერი" data-i18n-placeholder="phonePlaceholder" autocomplete="off">
+          <button type="button" id="contact-save" data-i18n="contactsAdd">დამატება</button>
+          <button type="button" id="contact-edit-cancel" class="hide" data-i18n="contactsCancelEdit">გაუქმება</button>
         </div>
-        <div id="contact-picked" class="contacts-picked hide"></div>
         <div id="contact-list" class="contacts-list"></div>
       </div>
 
@@ -4690,7 +4690,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v513</span>
+            <span id="settings-ver">v515</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -8609,10 +8609,12 @@ The main requirement is that the car is in a washed condition. It must be photog
         tabContacts: 'კონტაქტები',
         contactsNumsTitle: 'არსებული ნომრები',
         contactsListTitle: 'კონტაქტები',
-        contactsMarkHint: 'მონიშნე ნომერი ზემოთ, დაარქვი სახელი და შეინახე.',
+        contactsMarkHint: 'სახელი და ნომერი ერთად ჩაწერე. ერთ-ერთის გარეშე არ დაემატება.',
         contactsAdd: 'დამატება',
         contactsNamePh: 'სახელი',
         contactsSave: 'შენახვა',
+        contactsCancelEdit: 'გაუქმება',
+        contactsUpdated: 'კონტაქტი განახლდა',
         contactsEmptyNums: 'ნომრები ჯერ არაა',
         contactsEmptyList: 'კონტაქტები ჯერ არაა',
         contactsNeedNum: 'ჩაწერე ნომერი',
@@ -8928,10 +8930,12 @@ The main requirement is that the car is in a washed condition. It must be photog
         tabContacts: 'Contacts',
         contactsNumsTitle: 'Saved numbers',
         contactsListTitle: 'Contacts',
-        contactsMarkHint: 'Mark a number above, name it, and save.',
+        contactsMarkHint: 'Enter name and number together. It will not save if either is missing.',
         contactsAdd: 'Add',
         contactsNamePh: 'Name',
         contactsSave: 'Save',
+        contactsCancelEdit: 'Cancel',
+        contactsUpdated: 'Contact updated',
         contactsEmptyNums: 'No numbers yet',
         contactsEmptyList: 'No contacts yet',
         contactsNeedNum: 'Enter a number',
@@ -9621,7 +9625,7 @@ The main requirement is that the car is in a washed condition. It must be photog
 
     const CONTACT_NUMS_KEY = 'cc_contact_nums';
     const CONTACTS_KEY = 'cc_contacts';
-    let contactPickNum = '';
+    let contactEditId = '';
 
     function contactDigits(raw) {
       return String(raw || '').replace(/\D/g, '');
@@ -9645,118 +9649,110 @@ The main requirement is that the car is in a washed condition. It must be photog
       try { localStorage.setItem(CONTACTS_KEY, JSON.stringify(list || [])); } catch (_) {}
     }
     function renderContactsPage() {
-      const numsBox = $('contact-num-list');
       const listBox = $('contact-list');
-      const picked = $('contact-picked');
-      if (!numsBox || !listBox) return;
-      const nums = loadContactNums();
+      if (!listBox) return;
       const contacts = loadContacts();
-      if (!nums.length) {
-        numsBox.innerHTML = `<p class="contacts-empty">${uiT('contactsEmptyNums')}</p>`;
-      } else {
-        numsBox.innerHTML = nums.map((n) => {
-          const on = contactDigits(n) === contactDigits(contactPickNum) ? ' on' : '';
-          return `<div class="contacts-row${on}" data-contact-num="${escapeHtml(n)}">
-            <div class="contacts-row-main"><div class="contacts-row-num">${escapeHtml(formatPhoneDisplay(n) || n)}</div></div>
-            <button type="button" class="sms-del-btn tpl-x-btn" data-del-contact-num="${escapeHtml(n)}" aria-label="${uiT('delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-          </div>`;
-        }).join('');
-      }
-      if (picked) {
-        if (contactPickNum) {
-          picked.classList.remove('hide');
-          picked.textContent = uiT('contactsPicked') + ': ' + (formatPhoneDisplay(contactPickNum) || contactPickNum);
-        } else {
-          picked.classList.add('hide');
-          picked.textContent = '';
-        }
-      }
       if (!contacts.length) {
         listBox.innerHTML = `<p class="contacts-empty">${uiT('contactsEmptyList')}</p>`;
-      } else {
-        listBox.innerHTML = contacts.map((c) => {
-          return `<div class="contacts-row">
-            <div class="contacts-row-main">
-              <div class="contacts-row-name">${escapeHtml(c.name || '')}</div>
-              <div class="contacts-row-num">${escapeHtml(formatPhoneDisplay(c.num) || c.num)}</div>
-            </div>
-            <button type="button" class="sms-del-btn tpl-x-btn" data-del-contact="${escapeHtml(c.id)}" aria-label="${uiT('delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-          </div>`;
-        }).join('');
+        return;
       }
+      listBox.innerHTML = contacts.map((c) => {
+        const on = c.id === contactEditId ? ' on' : '';
+        return `<div class="contacts-row${on}" data-edit-contact="${escapeHtml(c.id)}">
+          <div class="contacts-row-main">
+            <div class="contacts-row-name">${escapeHtml(c.name || '')}</div>
+            <div class="contacts-row-num">${escapeHtml(formatPhoneDisplay(c.num) || c.num)}</div>
+          </div>
+          <button type="button" class="sms-del-btn tpl-x-btn" data-del-contact="${escapeHtml(c.id)}" aria-label="${uiT('delete')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
+        </div>`;
+      }).join('');
+      syncContactFormMode();
     }
-    function addContactNum() {
-      const inp = $('contact-num-inp');
-      const raw = (inp && inp.value || '').trim();
-      const digits = contactDigits(raw);
-      if (digits.length < 5) {
-        showAppToast(uiT('contactsNeedNum'), 1400);
-        return;
+    function syncContactFormMode() {
+      const save = $('contact-save');
+      const cancel = $('contact-edit-cancel');
+      if (save) {
+        save.textContent = contactEditId ? uiT('contactsSave') : uiT('contactsAdd');
+        save.setAttribute('data-i18n', contactEditId ? 'contactsSave' : 'contactsAdd');
       }
-      const nums = loadContactNums();
-      if (nums.some(n => contactDigits(n) === digits)) {
-        showAppToast(uiT('contactsDup'), 1400);
-        return;
-      }
-      nums.unshift(raw);
-      saveContactNums(nums);
-      if (inp) inp.value = '';
+      if (cancel) cancel.classList.toggle('hide', !contactEditId);
+    }
+    function startContactEdit(id) {
+      const c = loadContacts().find(x => x.id === id);
+      if (!c) return;
+      contactEditId = id;
+      if ($('contact-name-inp')) $('contact-name-inp').value = c.name || '';
+      if ($('contact-num-inp')) $('contact-num-inp').value = c.num || '';
+      renderContactsPage();
+      try { $('contact-name-inp')?.focus(); } catch (_) {}
+    }
+    function cancelContactEdit() {
+      contactEditId = '';
+      if ($('contact-name-inp')) $('contact-name-inp').value = '';
+      if ($('contact-num-inp')) $('contact-num-inp').value = '';
       renderContactsPage();
     }
     function saveMarkedContact() {
       const name = (($('contact-name-inp') && $('contact-name-inp').value) || '').trim();
-      if (!contactPickNum) {
-        showAppToast(uiT('contactsNeedPick'), 1400);
-        return;
-      }
+      const raw = (($('contact-num-inp') && $('contact-num-inp').value) || '').trim();
+      const digits = contactDigits(raw);
       if (!name) {
         showAppToast(uiT('contactsNeedName'), 1400);
         return;
       }
-      const contacts = loadContacts();
-      const digits = contactDigits(contactPickNum);
-      const existing = contacts.find(c => contactDigits(c.num) === digits);
-      if (existing) {
-        existing.name = name;
-      } else {
-        contacts.unshift({ id: 'c' + Date.now(), name, num: contactPickNum });
+      if (digits.length < 5) {
+        showAppToast(uiT('contactsNeedNum'), 1400);
+        return;
       }
+      const contacts = loadContacts();
+      if (contacts.some(c => contactDigits(c.num) === digits && c.id !== contactEditId)) {
+        showAppToast(uiT('contactsDup'), 1400);
+        return;
+      }
+      if (contactEditId) {
+        const row = contacts.find(c => c.id === contactEditId);
+        if (!row) {
+          contactEditId = '';
+        } else {
+          row.name = name;
+          row.num = raw;
+          saveContacts(contacts);
+          contactEditId = '';
+          if ($('contact-name-inp')) $('contact-name-inp').value = '';
+          if ($('contact-num-inp')) $('contact-num-inp').value = '';
+          renderContactsPage();
+          showAppToast(uiT('contactsUpdated'), 1400);
+          return;
+        }
+      }
+      contacts.unshift({ id: 'c' + Date.now(), name, num: raw });
       saveContacts(contacts);
-      contactPickNum = '';
       if ($('contact-name-inp')) $('contact-name-inp').value = '';
+      if ($('contact-num-inp')) $('contact-num-inp').value = '';
       renderContactsPage();
       showAppToast(uiT('contactsSaved'), 1400);
     }
     function bindContactsPage() {
       if (window.__ccContactsBound) return;
       window.__ccContactsBound = true;
-      $('contact-num-add')?.addEventListener('click', addContactNum);
-      $('contact-num-inp')?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); addContactNum(); }
-      });
       $('contact-save')?.addEventListener('click', saveMarkedContact);
+      $('contact-edit-cancel')?.addEventListener('click', cancelContactEdit);
+      ['contact-name-inp', 'contact-num-inp'].forEach((id) => {
+        $(id)?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); saveMarkedContact(); }
+        });
+      });
       $('p-contacts')?.addEventListener('click', (e) => {
-        const delNum = e.target.closest('[data-del-contact-num]');
-        if (delNum) {
-          const key = contactDigits(delNum.getAttribute('data-del-contact-num'));
-          saveContactNums(loadContactNums().filter(n => contactDigits(n) !== key));
-          if (contactDigits(contactPickNum) === key) contactPickNum = '';
-          renderContactsPage();
-          return;
-        }
         const delC = e.target.closest('[data-del-contact]');
         if (delC) {
           const id = delC.getAttribute('data-del-contact');
           saveContacts(loadContacts().filter(c => c.id !== id));
-          renderContactsPage();
+          if (contactEditId === id) cancelContactEdit();
+          else renderContactsPage();
           return;
         }
-        const row = e.target.closest('[data-contact-num]');
-        if (row) {
-          contactPickNum = row.getAttribute('data-contact-num') || '';
-          renderContactsPage();
-          try { $('contact-name-inp')?.focus(); } catch (_) {}
-        }
+        const row = e.target.closest('[data-edit-contact]');
+        if (row) startContactEdit(row.getAttribute('data-edit-contact'));
       });
     }
 
