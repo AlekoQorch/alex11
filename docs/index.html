@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v508</title>
+  <title>Cold Caller v509</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v508.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v508.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v509.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v509.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v508.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v509.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '508';
+    window.__CC_VER = '509';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -2237,7 +2237,7 @@
       min-height: 0;
       height: auto;
       margin: 0;
-      padding: 14px;
+      padding: 0 14px 14px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--elevated);
@@ -2247,8 +2247,44 @@
       box-sizing: border-box;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
+    .tpl-field-pick-head {
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0 -14px 8px;
+      padding: 8px 8px 8px 6px;
+      background: var(--elevated);
+      border-radius: 16px 16px 0 0;
+    }
+    .tpl-field-pick-x {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: var(--ghost-btn);
+      color: var(--text);
+      font-size: 24px;
+      line-height: 1;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .tpl-field-pick-x:active {
+      background: var(--ghost-btn-2);
+    }
+    .tpl-field-pick-head-spacer {
+      flex: 0 0 36px;
+      width: 36px;
+      height: 36px;
+    }
     .tpl-field-pick-title {
-      margin: 0 0 10px;
+      flex: 1 1 auto;
+      margin: 0;
       font-size: 14px;
       font-weight: 700;
       color: var(--text);
@@ -2604,7 +2640,7 @@
     .tpl-field-pick-title {
       font-size: 14px;
       font-weight: 700;
-      margin: 0 0 4px;
+      margin: 0;
       text-align: center;
     }
     .tpl-field-pick-box > button[data-add-field] {
@@ -4169,6 +4205,9 @@
       box-shadow: var(--menu-shadow);
       border: 1px solid var(--card-border);
     }
+    html[data-theme="light"] .tpl-field-pick-head {
+      background: #ffffff;
+    }
     html[data-theme="light"] .tpl-field-pick-box > button[data-add-field] {
       background: var(--soft-fill);
       border-color: var(--border);
@@ -4384,7 +4423,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v508</div>
+      <div class="ver" id="app-ver" title="განახლება">v509</div>
     </header>
 
     <div class="tabs">
@@ -4510,7 +4549,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v508</span>
+            <span id="settings-ver">v509</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -4651,7 +4690,11 @@
     <!-- field pick: outside #tpl-editor so iOS cannot clip it via overflow:hidden -->
   <div id="tpl-field-pick" class="tpl-field-pick hide" aria-hidden="true">
       <div class="tpl-field-pick-box">
-        <div class="tpl-field-pick-title" id="tpl-field-pick-title" data-i18n="pickFieldType">რა ტიპის ველი ჩავსვათ?</div>
+        <div class="tpl-field-pick-head">
+          <button type="button" class="tpl-field-pick-x" id="tpl-field-pick-x" aria-label="დახურვა" data-i18n-aria="close">×</button>
+          <div class="tpl-field-pick-title" id="tpl-field-pick-title" data-i18n="pickFieldType">რა ტიპის ველი ჩავსვათ?</div>
+          <span class="tpl-field-pick-head-spacer" aria-hidden="true"></span>
+        </div>
         <button type="button" data-add-field="text">
           <div class="tpl-pick-head"><strong data-i18n="typeText">ტექსტი</strong><span data-i18n="typeTextDesc">სახელი, ქალაქი, შენიშვნა…</span></div>
           <div class="tpl-pick-demo" aria-hidden="true">
@@ -12219,6 +12262,11 @@ ${extrasBlock ? extrasBlock : '\n'}${buildAldagiBenefits(isElectric)}`;
     });
     $('tpl-field-pick-cancel')?.addEventListener('click', e => {
       e.preventDefault();
+      closeFieldPick();
+    });
+    $('tpl-field-pick-x')?.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
       closeFieldPick();
     });
     $('tpl-field-pick')?.addEventListener('click', e => {
