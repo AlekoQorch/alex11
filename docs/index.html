@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v516</title>
+  <title>Cold Caller v517</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v516.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v516.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v517.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v517.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v516.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v517.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '516';
+    window.__CC_VER = '517';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -622,14 +622,25 @@
     }
     .num-contact-name {
       display: none;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.25;
       padding-top: 6px;
       color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      overflow: visible;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .num-row.has-contact {
+      align-items: flex-start;
+      padding-top: 2px;
+      padding-bottom: 2px;
+    }
+    .num-row.has-contact .num-lbl,
+    .num-row.has-contact .num-mark,
+    .num-row.has-contact .num-row-actions {
+      margin-top: 6px;
     }
     .num-row.has-contact .num-contact-name { display: block; }
     .num-row.has-contact .num-inp {
@@ -4579,7 +4590,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v516</div>
+      <div class="ver" id="app-ver" title="განახლება">v517</div>
     </header>
 
     <div class="tabs">
@@ -4718,7 +4729,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v516</span>
+            <span id="settings-ver">v517</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
