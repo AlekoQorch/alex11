@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v515</title>
+  <title>Cold Caller v516</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v515.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v515.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v516.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v516.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v515.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v516.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '515';
+    window.__CC_VER = '516';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -612,6 +612,34 @@
       font-size: 13px;
       color: var(--dim);
       text-align: right;
+    }
+    .num-id {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .num-contact-name {
+      display: none;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding-top: 6px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .num-row.has-contact .num-contact-name { display: block; }
+    .num-row.has-contact .num-inp {
+      font-size: 12px;
+      padding: 1px 0 7px !important;
+      color: var(--dim);
+    }
+    .num-row.called.has-contact .num-contact-name {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
     .num-inp {
       flex: 1 1 auto;
@@ -4551,7 +4579,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v515</div>
+      <div class="ver" id="app-ver" title="განახლება">v516</div>
     </header>
 
     <div class="tabs">
@@ -4690,7 +4718,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v515</span>
+            <span id="settings-ver">v516</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -9721,6 +9749,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           if ($('contact-name-inp')) $('contact-name-inp').value = '';
           if ($('contact-num-inp')) $('contact-num-inp').value = '';
           renderContactsPage();
+          try { markNumRows(); } catch (_) {}
           showAppToast(uiT('contactsUpdated'), 1400);
           return;
         }
@@ -9730,6 +9759,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       if ($('contact-name-inp')) $('contact-name-inp').value = '';
       if ($('contact-num-inp')) $('contact-num-inp').value = '';
       renderContactsPage();
+      try { markNumRows(); } catch (_) {}
       showAppToast(uiT('contactsSaved'), 1400);
     }
     function bindContactsPage() {
@@ -9749,6 +9779,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           saveContacts(loadContacts().filter(c => c.id !== id));
           if (contactEditId === id) cancelContactEdit();
           else renderContactsPage();
+          try { markNumRows(); } catch (_) {}
           return;
         }
         const row = e.target.closest('[data-edit-contact]');
@@ -9776,7 +9807,10 @@ The main requirement is that the car is in a washed condition. It must be photog
         updateBulkPreview();
         updateBulkBar();
       }
-      if (v === 'dial') updateStartBtn();
+      if (v === 'dial') {
+        updateStartBtn();
+        markNumRows();
+      }
       if (v === 'settings') {
         syncThemeToggle();
         applyUiLang();
@@ -9847,6 +9881,25 @@ The main requirement is that the car is in a washed condition. It must be photog
       return tel((n || '').trim().replace(/[\s\-()]/g, ''));
     }
 
+    function contactNameForNum(raw) {
+      const d = String(raw || '').replace(/\D/g, '');
+      if (d.length < 5) return '';
+      const hit = loadContacts().find((c) => {
+        const cd = String(c.num || '').replace(/\D/g, '');
+        if (!cd) return false;
+        if (cd === d) return true;
+        return cd.length >= 9 && d.length >= 9 && cd.slice(-9) === d.slice(-9);
+      });
+      return hit && hit.name ? String(hit.name).trim() : '';
+    }
+    function paintNumContact(row, val) {
+      if (!row) return;
+      const name = contactNameForNum(val);
+      const el = row.querySelector('.num-contact-name');
+      row.classList.toggle('has-contact', !!name);
+      if (el) el.textContent = name;
+    }
+
     function markNumRows() {
       $('num-list').querySelectorAll('.num-row').forEach(row => {
         const inp = row.querySelector('.num-inp');
@@ -9854,6 +9907,7 @@ The main requirement is that the car is in a washed condition. It must be photog
         const mark = row.querySelector('.num-mark');
         const digits = localDigitCount(val);
         row.classList.toggle('has-num', digits >= 9);
+        paintNumContact(row, val);
         // ცარიელ ხაზს → / ✓ არ უნდა ჰქონდეს
         if (!digits) {
           row.classList.remove('on', 'called');
@@ -9942,7 +9996,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       const row = document.createElement('div');
       row.className = 'num-row';
       const id = `ccn-${stamp}-${i}`;
-      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${uiT('numberWord')}" data-i18n-placeholder="numberWord"><span class="num-mark"></span><span class="num-row-actions"><button type="button" class="row-sms" data-row-send="sms">${channelLabel('sms', 'SMS')}</button>${chatDropdownHtml(true)}</span>`;
+      row.innerHTML = `<span class="num-lbl">${i + 1}.</span><span class="num-id"><span class="num-contact-name"></span><input class="num-inp" id="${id}" name="${id}" type="tel" inputmode="tel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="${uiT('numberWord')}" data-i18n-placeholder="numberWord"></span><span class="num-mark"></span><span class="num-row-actions"><button type="button" class="row-sms" data-row-send="sms">${channelLabel('sms', 'SMS')}</button>${chatDropdownHtml(true)}</span>`;
       return row;
     }
 
