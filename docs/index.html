@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v517</title>
+  <title>Cold Caller v518</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v517.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v517.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v518.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v518.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v517.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v518.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '517';
+    window.__CC_VER = '518';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -366,22 +366,24 @@
       border: none;
       border-radius: 14px;
       box-shadow: none;
-      overflow: hidden;
+      overflow: visible;
+      flex-wrap: wrap;
     }
     .tabs button {
-      flex: 1;
+      flex: 1 1 calc(33.333% - 3px);
       position: relative;
       border: none;
       background: transparent;
       color: var(--dim);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       font-family: inherit;
       letter-spacing: -0.015em;
-      padding: 9px 6px;
+      padding: 9px 10px;
       min-height: 36px;
       border-radius: 11px;
       box-shadow: none;
+      white-space: nowrap;
       transition: color .15s ease, background .15s ease, box-shadow .15s ease;
     }
     .tabs button::after { display: none; }
@@ -4590,7 +4592,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v517</div>
+      <div class="ver" id="app-ver" title="განახლება">v518</div>
     </header>
 
     <div class="tabs">
@@ -4729,7 +4731,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v517</span>
+            <span id="settings-ver">v518</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
