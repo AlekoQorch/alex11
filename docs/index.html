@@ -29,18 +29,18 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>Cold Caller v518</title>
+  <title>Cold Caller v521</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="apple-touch-icon-v518.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v518.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon-v521.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-v521.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v518.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192-v521.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <script>
     /* ავტო-განახლება: ძველი SW/კეში იძულებით იშლება */
-    window.__CC_VER = '518';
+    window.__CC_VER = '521';
     (function () {
       function bustCaches() {
         var jobs = [];
@@ -366,20 +366,20 @@
       border: none;
       border-radius: 14px;
       box-shadow: none;
-      overflow: visible;
-      flex-wrap: wrap;
+      overflow: hidden;
+      flex-wrap: nowrap;
     }
     .tabs button {
-      flex: 1 1 calc(33.333% - 3px);
+      flex: 1;
       position: relative;
       border: none;
       background: transparent;
       color: var(--dim);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       font-family: inherit;
       letter-spacing: -0.015em;
-      padding: 9px 10px;
+      padding: 9px 6px;
       min-height: 36px;
       border-radius: 11px;
       box-shadow: none;
@@ -408,7 +408,7 @@
       font-weight: 700;
     }
     .contacts-h + .contacts-add { margin-bottom: 10px; }
-    #p-contacts .contacts-h:nth-of-type(2) { margin-top: 18px; }
+    .dial-contacts { margin-top: 18px; padding-bottom: calc(var(--bar, 72px) + 28px); }
     .contacts-hint {
       margin: 0 0 8px;
       font-size: 13px;
@@ -4592,7 +4592,7 @@
         </svg>
       </button>
       <h1>Cold Caller</h1>
-      <div class="ver" id="app-ver" title="განახლება">v518</div>
+      <div class="ver" id="app-ver" title="განახლება">v521</div>
     </header>
 
     <div class="tabs">
@@ -4600,7 +4600,6 @@
       <button data-v="sms" type="button" data-i18n="tabSms">შაბლონები</button>
       <button data-v="bulk" type="button" data-i18n="tabBulk">მასობრივი</button>
       <button data-v="history" type="button" data-i18n="tabHistory">ისტორია</button>
-      <button data-v="contacts" type="button" data-i18n="tabContacts">კონტაქტები</button>
     </div>
 
     <div class="body">
@@ -4615,6 +4614,17 @@
             <button class="red" id="clear" type="button" data-i18n="clear">გასუფთავება</button>
             <button id="paste" type="button" data-i18n="paste">ჩასმა</button>
           </div>
+        </div>
+        <div id="dial-contacts" class="dial-contacts">
+          <h2 class="contacts-h" data-i18n="contactsListTitle">კონტაქტები</h2>
+          <p class="contacts-hint" data-i18n="contactsMarkHint">სახელი და ნომერი ერთად ჩაწერე. ერთ-ერთის გარეშე არ დაემატება.</p>
+          <div class="contacts-form">
+            <input type="text" id="contact-name-inp" placeholder="სახელი" data-i18n-placeholder="contactsNamePh" maxlength="60" autocomplete="off">
+            <input type="tel" id="contact-num-inp" inputmode="tel" placeholder="ტელეფონის ნომერი" data-i18n-placeholder="phonePlaceholder" autocomplete="off">
+            <button type="button" id="contact-save" data-i18n="contactsAdd">დამატება</button>
+            <button type="button" id="contact-edit-cancel" class="hide" data-i18n="contactsCancelEdit">გაუქმება</button>
+          </div>
+          <div id="contact-list" class="contacts-list"></div>
         </div>
       </div>
 
@@ -4656,18 +4666,6 @@
             <button id="bulk-paste" type="button" data-i18n="paste">ჩასმა</button>
           </div>
         </div>
-      </div>
-
-      <div class="page" id="p-contacts">
-        <h2 class="contacts-h" data-i18n="contactsListTitle">კონტაქტები</h2>
-        <p class="contacts-hint" data-i18n="contactsMarkHint">სახელი და ნომერი ერთად ჩაწერე. ერთ-ერთის გარეშე არ დაემატება.</p>
-        <div class="contacts-form">
-          <input type="text" id="contact-name-inp" placeholder="სახელი" data-i18n-placeholder="contactsNamePh" maxlength="60" autocomplete="off">
-          <input type="tel" id="contact-num-inp" inputmode="tel" placeholder="ტელეფონის ნომერი" data-i18n-placeholder="phonePlaceholder" autocomplete="off">
-          <button type="button" id="contact-save" data-i18n="contactsAdd">დამატება</button>
-          <button type="button" id="contact-edit-cancel" class="hide" data-i18n="contactsCancelEdit">გაუქმება</button>
-        </div>
-        <div id="contact-list" class="contacts-list"></div>
       </div>
 
       <div class="page" id="p-history">
@@ -4731,7 +4729,7 @@
           <div class="settings-label" data-i18n="secApp">აპლიკაცია</div>
           <div class="settings-row">
             <span data-i18n="version">ვერსია</span>
-            <span id="settings-ver">v518</span>
+            <span id="settings-ver">v521</span>
           </div>
           <div class="settings-actions" style="margin-top:10px">
             <button type="button" id="settings-refresh" data-i18n="refreshApp">აპის განახლების შემოწმება</button>
@@ -9634,7 +9632,7 @@ The main requirement is that the car is in a washed condition. It must be photog
     function currentTab() {
       return document.querySelector('.tabs button.on')?.dataset.v || 'dial';
     }
-    const TAB_IDS = ['dial', 'sms', 'bulk', 'history', 'contacts', 'settings'];
+    const TAB_IDS = ['dial', 'sms', 'bulk', 'history', 'settings'];
     const THEME_KEY = 'cc_theme';
 
     function currentTheme() {
@@ -9785,7 +9783,7 @@ The main requirement is that the car is in a washed condition. It must be photog
           if (e.key === 'Enter') { e.preventDefault(); saveMarkedContact(); }
         });
       });
-      $('p-contacts')?.addEventListener('click', (e) => {
+      $('dial-contacts')?.addEventListener('click', (e) => {
         const delC = e.target.closest('[data-del-contact]');
         if (delC) {
           const id = delC.getAttribute('data-del-contact');
@@ -9810,7 +9808,7 @@ The main requirement is that the car is in a washed condition. It must be photog
       $('action-bar').classList.toggle('hide', v !== 'dial' && v !== 'bulk');
       $('open-settings')?.classList.toggle('on', v === 'settings');
       try { localStorage.setItem('last_tab', v); } catch {}
-      if (v === 'contacts') renderContactsPage();
+      if (v === 'dial') renderContactsPage();
       if (v === 'sms') fillSmsTarget();
       if (v === 'bulk') {
         paintBulkChannelButtons();
